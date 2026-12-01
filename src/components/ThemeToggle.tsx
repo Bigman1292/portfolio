@@ -21,7 +21,7 @@ function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={`Switch to ${next} theme`}
-      className="inline-flex size-9 items-center justify-center border-2 border-foreground hover:bg-highlight hover:text-highlight-foreground"
+      className="y2k-button y2k-button-chrome size-10 min-h-0 justify-center px-0"
     >
       {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
     </button>

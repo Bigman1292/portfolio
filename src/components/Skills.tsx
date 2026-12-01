@@ -23,14 +23,16 @@ const groups = [
 function Skills() {
   return (
     <Section id="skills" title="Skills">
-      {/* Group name in the left column, skills on the right: same grid as Projects. */}
-      <div className="divide-y-2 divide-border border-y-2 border-border">
+      {/* One frosted panel per group, skills as glossy pills. */}
+      <div className="grid gap-6 sm:grid-cols-2">
         {groups.map((group) => (
-          <div key={group.name} className="reveal grid gap-x-10 gap-y-2 py-6 md:grid-cols-4">
-            <h3 className="font-black uppercase">{group.name}</h3>
-            <ul className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-sm md:col-span-3">
+          <div key={group.name} className="reveal y2k-panel p-6">
+            <h3 className="font-display text-sm font-bold tracking-wider uppercase">{group.name}</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
               {group.skills.map((skill) => (
-                <li key={skill}>{skill}</li>
+                <li key={skill} className="y2k-pill">
+                  {skill}
+                </li>
               ))}
             </ul>
           </div>

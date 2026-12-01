@@ -13,13 +13,12 @@ function App() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-20 focus:border-3 focus:border-foreground focus:bg-highlight focus:px-4 focus:py-2 focus:font-bold focus:text-highlight-foreground focus:uppercase"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-20 focus:rounded-full focus:bg-highlight focus:px-5 focus:py-2 focus:font-bold focus:text-highlight-foreground"
       >
         Skip to content
       </a>
       <Header />
-      {/* Thick side borders frame the content column on wider screens: brutalism's visible structure. */}
-      <main id="main" className="mx-auto max-w-5xl border-foreground px-6 md:border-x-4">
+      <main id="main" className="mx-auto max-w-5xl px-6">
         <Hero />
         <About />
         <Projects />

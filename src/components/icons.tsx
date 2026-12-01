@@ -54,6 +54,13 @@ export const MoonIcon = () => (
   </Icon>
 )
 
+// Four-point Y2K sparkle (filled, sized and colored by the caller). Decorative.
+export const Sparkle = ({ className = '' }: { className?: string }) => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z" />
+  </svg>
+)
+
 export const ArrowLeftIcon = () => (
   <Icon>
     <path d="M19 12H5M12 19l-7-7 7-7" />

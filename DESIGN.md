@@ -1,148 +1,131 @@
-# Design System: Nicholas's Portfolio
+# Design System: Nicholas's Portfolio (branch `style-y2k`)
 
 This file is the single source of truth for how the site looks. Components follow it; changes to it are deliberate.
 
-## Where this came from
+**Branches:** `main` holds the Brutalism version (with its own DESIGN.md). This branch, `style-y2k`, is the Y2K version, started 2026-12-01 at "full Y2K" so the user can decide what to tone down.
 
-Built with the ui-ux-pro-max skill (v2.15.0), then changed several times at the user's request on 2026-12-01.
+## Where this came from
 
 | Part | Source |
 |------|--------|
-| **Style: Brutalism** (current) | ui-ux-pro-max style database, style ID `brutalism`, chosen by the user. Replaced, in order: Minimalism & Swiss (database), then a "Swiss poster" variant |
-| Palette | Brutalism's stark black and white. The database's pure red/blue/yellow were **replaced by George Mason colors** at the user's request: green `#005239` (Pantone 357C) and gold `#FFCC33` |
-| Font | System default (brutalism: "default fonts"). Replaced Inter, which is no longer installed |
-| Page pattern | Database suggestions rejected (product landing page, scroll storytelling). The section list below replaces them |
-| Motion | Brutalism says "no smooth transitions". The user had asked for animations, so motion stays but moves in hard `steps()` instead of gliding, and hovers are instant. See Motion |
+| **Style: Y2K Aesthetic** | ui-ux-pro-max style database, style ID `y2k-aesthetic`, chosen by the user |
+| Palette | The database's neon pink `#FF69B4`, cyan `#00FFFF`, silver `#C0C0C0`, purple `#9400D3` (the user said colors could change). Text colors are darker or lighter versions of them, so they pass contrast |
+| Font | Orbitron (display, self-hosted with `@fontsource-variable/orbitron`, OFL license) + Trebuchet MS / Verdana (body, ship with Windows and macOS: the classic early-2000s web fonts) |
+| Page pattern | Same sections as `main` |
 
-What Brutalism means here (from the database): raw and stark, high contrast, sharp 0px corners, bold 700+ type, visible 2-4px borders, visible grid, large blocks, intentional asymmetry. Requirements it lists, all kept: 4.5:1 text contrast, keyboard access, visible focus, reduced motion.
+What Y2K means here (from the database): neon pink and cyan, chrome and metallic gradients, glossy bubble buttons, iridescent gradients, glow, bubble shapes, sparkles, retro-futurism. Requirements it lists, all kept: 4.5:1 text contrast, keyboard access, visible focus, reduced motion.
+
+Full Y2K **brings back rounded shapes** (bubble buttons, pills, rounded panels). The no-rounded-corners rule belongs to the Brutalism design on `main`.
 
 ## Principles
 
-1. **Content first.** A recruiter scans the page in under a minute. Loud styling frames the content; it never replaces it.
+1. **Content first.** A recruiter scans the page in under a minute. Decoration frames the content; it never hides it.
 2. **Professional, not "hacker".** No Matrix green, terminal cosplay, glitch effects, or hooded-figure imagery.
-3. **Accessible by default.** WCAG 2.2 AA is the minimum.
+3. **Accessible by default.** WCAG 2.2 AA is the minimum. Neon colors are for glows and decoration; text uses the contrast-checked tokens.
 4. **Security shapes the design.** Everything is self-hosted, the page makes no third-party requests, and the HTML has no inline scripts or styles, so a strict Content Security Policy works.
 
 ## Page structure
 
-Single page, in this order: Hero, About, Projects, Skills, Certifications, Experience, Contact, then a footer (copyright, link to the site's source on GitHub, "Back to top"). A separate `404.html` (second Vite entry, same CSS) is served by CloudFront for missing paths.
+Single page: Hero, About, Projects, Skills, Certifications, Experience, Contact, then a footer. A separate `404.html` (second Vite entry, same CSS) is served by CloudFront for missing paths.
 
-- **Header:** 4px black bottom rule, solid background. Name in mono bold uppercase with a green square; nav links in mono bold uppercase. Hover inverts to black instantly; the current section's link is a solid green block (`aria-current="location"`, set by a small scroll listener in `Header.tsx`). Sticky from `md` up only (on phones the links wrap and a tall sticky bar would cover too much). Theme toggle at the right end.
-- **Frame:** on `md` and up, the content column has 4px black side borders (`main`), and each section's 4px top rule runs into them.
-- A "Skip to content" link (gold block when focused) is the first focusable element and jumps to `#main`.
+- **Header:** frosted translucent bar (blur) with a small orb logo and Orbitron name. Nav links are pills: soft fill on hover, glowing highlight pill for the current section (`aria-current="location"`). Sticky from `md` up. Chrome bubble theme toggle at the right end.
+- A "Skip to content" link (highlight pill when focused) is the first focusable element and jumps to `#main`.
 - Each section is `<section id="about" aria-labelledby="about-heading">` with one `h2`. The page has exactly one `h1` (the name).
 
 ## Color tokens
 
-Components use semantic tokens only, through Tailwind utilities such as `bg-background`, `text-muted-foreground`, `bg-signal`. Never raw hex values or palette classes like `text-blue-600` in components.
+Components use semantic tokens through Tailwind utilities (`bg-background`, `text-accent`, `bg-highlight`) or the Y2K classes in `index.css`. No raw hex in components.
 
-The theme starts from the visitor's OS setting (`prefers-color-scheme`). The header toggle overrides it, and the choice is saved in `localStorage`. `public/theme.js` sets `data-theme` on `<html>` before the first paint, so the page never flashes the wrong theme. It is an external file rather than an inline script, so the CSP can still forbid inline scripts. Dark tokens live under `:root[data-theme="dark"]` in `index.css`.
+The theme starts from the visitor's OS setting; the header toggle overrides it and is saved in `localStorage`. `public/theme.js` sets `data-theme` before the first paint (external file, so the CSP can forbid inline scripts).
 
-| Token | Light | Dark | Used for |
+| Token | Light ("pastel iridescent") | Dark ("cyber night") | Used for |
 |-------|-------|------|----------|
-| `background` | `#FFFFFF` | `#000000` | Page background |
-| `foreground` | `#000000` | `#FFFFFF` | Text, rules, borders, hard shadows |
-| `muted` | `#EDEDED` | `#1F1F1F` | Rare subtle fills |
-| `muted-foreground` | `#3D3D3D` | `#C2C2C2` | Secondary text: locations, captions, diagram details |
-| `border` | `#000000` | `#FFFFFF` | Rules between entries (same as foreground: borders are meant to be seen) |
-| `primary` / `primary-foreground` | `#000000` / `#FFFFFF` | `#FFFFFF` / `#000000` | Reserved |
-| `accent` | `#005239` | `#33A673` | Link text, "Architecture" toggle, focus ring |
-| `status-progress` | `#005239` | `#33A673` | Reserved for status text |
-| `signal` | `#005239` | `#33A673` | GMU green blocks: project numbers, current nav item, primary button, bars, markers, Contact panel |
-| `signal-foreground` | `#FFFFFF` | `#000000` | Text on `signal` |
-| `highlight` | `#FFCC33` | `#FFCC33` | GMU gold: hero sticker, "In progress" stickers, Experience dates, Back button, secondary button hover, text selection |
-| `highlight-foreground` | `#000000` | `#000000` | Text on `highlight` |
+| `background` | `#F7F3FF` | `#0D0221` | Base under the iridescent glows |
+| `foreground` | `#1B0B3A` | `#F5F0FF` | Text |
+| `muted` / `muted-foreground` | `#ECE6F7` / `#4A3F66` | `#1E1240` / `#C3B8E6` | Hover fills / secondary text |
+| `border` | `#C9C2DD` | `#3D2A6E` | Planned-step dashes |
+| `accent` | `#C2185B` | `#FF69B4` | Links, "Architecture" toggle, focus ring, list markers |
+| `signal` / `signal-foreground` | `#7B1FA2` / `#FFFFFF` | `#00FFFF` / `#0D0221` | Project number pills |
+| `highlight` / `highlight-foreground` | `#00E5FF` / `#1B0B3A` | `#FF69B4` / `#0D0221` | Hero sticker, "In progress" pills, dates, current nav item |
+| Effects (CSS variables only) | | | `--neon-pink`, `--neon-cyan`, `--neon-purple`, `--panel`, `--panel-border`, `--blob-*`, `--chrome` |
 
-GMU green is too dark to read on black, so dark mode uses a lighter tint of it (`#33A673`).
+Buttons and the Contact block are light bubblegum/chrome objects in both themes, so their text is always dark `#1B0B3A` (`--button-ink`).
 
-**Contrast (checked 2026-12-01 with a script):** all pairs pass in both themes. Light: black/white 21, muted text/white 10.9, green/white 9.3, white on green 9.3, black on gold 13.9. Dark: white/black 21, muted text/black 11.8, green/black 6.8, black on green 6.8, black on gold 13.9. Re-run the check before changing any value.
+**Contrast (checked 2026-12-01 with a script):** all pass. Light: text 16.6, muted 8.8, pink links 5.4, purple 7.5, white on purple 8.2, dark ink on bubblegum pink 8.4, on pastel cyan 14.6, on silver 10.0, on cyan sticker 11.8, chrome name stops 3.3 and up (large text). Dark: text 17.9, muted 10.8, neon pink 7.6, neon cyan 16.0, chrome stops 6.1 and up.
 
 ## Typography
 
-- **Sans:** the system default stack (Tailwind's `font-sans`: Segoe UI on Windows, San Francisco on Apple). No web font, so nothing to download and no third-party request.
-- **Mono:** the system monospace stack (`font-mono`) for nav, labels, numbers, tech lists, captions, and exam codes such as `SY0-701`.
-
 | Element | Classes |
 |---------|---------|
-| Name (`h1`) | `text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter leading-none` |
-| Section heading (`h2`) | `text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-none` |
-| Project title (`h3`) | `text-2xl md:text-3xl font-black uppercase tracking-tight` |
-| Body | `text-base leading-relaxed`, paragraphs capped at `max-w-prose`. Body text stays sentence case for readability |
-| Labels and metadata | `font-mono text-sm font-bold`, often `uppercase` |
+| Name (`h1`) | `chrome-text font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-wide leading-none` |
+| Section heading (`h2`) | `chrome-text font-display text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-wide` |
+| Project title (`h3`) | `font-display text-2xl md:text-3xl font-bold uppercase tracking-wide` |
+| Body | Trebuchet MS, `text-base leading-relaxed`, `max-w-prose` |
+| Labels | `font-display text-xs font-bold uppercase tracking-wider` |
 
-Heading sizes step up per breakpoint so the longest words ("HERNANDEZ", "CERTIFICATIONS") never overflow a 375px screen. Nothing smaller than `text-xs` (12px), and `text-xs` only for diagram details.
+Orbitron is very wide, so heading sizes step up per breakpoint; "HERNANDEZ" and "CERTIFICATIONS" fit a 375px screen. `chrome-text` is a gradient clipped to the text: dark chrome in light mode (readable on pale backgrounds), bright chrome in dark mode. In Windows High Contrast mode it falls back to the system text color.
 
-## Layout and spacing
+## Components (classes in `index.css`)
 
-- Container: `mx-auto max-w-5xl px-6`, with `md:border-x-4` as the frame.
-- Sections: `py-12 md:py-16`, separated by 4px black rules (`border-t-4`).
-- Index grid (Projects, Skills, Certifications): `grid gap-x-10 md:grid-cols-4`, label column on the left, content in `md:col-span-3`, 2px black rules between rows. Stacks to one column on phones.
-- Mobile-first. Check 375, 768, 1024, and 1440px widths. No horizontal scrolling (checked 2026-12-01: 0px overflow at 390 and 1280).
-- Tailwind's spacing scale only; no arbitrary values like `mt-[13px]`.
-
-## Components
-
-- **Corners:** square everywhere. No `rounded-*` classes (also the user's earlier call).
-- **No soft cards or pill tags** (the user rejected them as generic and AI-made). Content sits in ruled rows; solid blocks are used only where they carry meaning (numbers, stickers, the Contact panel).
-- **Section header:** the number in a solid black block (`bg-foreground text-background font-mono`, from a CSS counter, hidden from screen readers), then the huge uppercase `h2`.
-- **Hero:** visible grid background (`bg-grid`, lines at 12% of the text color), a tilted gold sticker "Open to Summer 2027 internships" with a hard shadow, the name huge and uppercase on two lines ending in a green square, a green bar, the intro with a 4px green left border, then the buttons.
-- **Buttons:** 3px black border, bold uppercase, at least 48px tall (`min-h-12 px-5`), hard 5px offset shadow (`brutal-shadow`). On hover they press 2px into the shadow; on click they press flat (`brutal-press`). Instant, no transition. Primary is green (`bg-signal`); secondary is white and turns gold on hover.
-- **Project entry:** left column has the number in a green block and an "In progress" gold sticker; right column has the uppercase title, description, a bold mono tech list, photos, and the diagram.
-- **Status label:** the words "In progress" on a gold sticker. The word carries the meaning; color is never the only signal.
-- **Links:** `link-underline`: always underlined (2px), and inverted (black block, white text) on hover. External links open in the same tab.
-- **Skills:** one ruled row per group: group name (`font-black uppercase`) on the left, skills in mono on the right. No bars or percentages.
-- **Certifications and awards:** label on the left, ruled list on the right; each row has the name in bold, with issuer or detail in mono uppercase on the far right.
-- **Timeline (Experience):** 4px black line with 16px green squares (black border) on it; role and org in `font-black uppercase`; dates on a gold block.
-- **Contact panel:** the one big solid block: green, 4px black border, hard shadow, huge uppercase statement, contact links underlined. Links inside use a `signal-foreground` focus ring, since the green ring would not show on green.
-- **Architecture diagram:** a native `<details>` disclosure ("Architecture", mono uppercase, underlined) containing an ordered list of boxes joined by down arrows. Built steps: 2px black border with an 8px green left edge. Planned steps: dashed black border plus the word "(planned)", never style alone. Real text, so it is accessible and follows the theme.
-- **Icons:** SVG only, never emoji, inlined in `components/icons.tsx` (Lucide paths, ISC license; no icon package or CDN). Decorative icons get `aria-hidden="true"`, and every link keeps a visible text label.
-- **Focus:** never removed. One global `:focus-visible` style: 3px solid `accent`, offset 3px.
-- **Favicon and link-preview image:** same palette, square; the preview image uses the system font.
+- **Page background:** pink, cyan, and purple radial glows over the base color, fixed while scrolling. Hero adds a faint purple "cyberspace" grid.
+- **`y2k-panel`:** frosted glossy plastic: translucent white, 1px white border, inner top highlight, soft purple shadow, background blur, 28px radius. Used for project entries, About, Skills groups, badges, Experience entries, the intro text, the lightbox.
+- **`y2k-button`:** glossy bubble pill: bubblegum gradient (pink, lavender, cyan), white gloss on the top half, pink glow, dark text. `y2k-button-chrome` is the silver version. At least 48px tall.
+- **`y2k-pill`:** small glossy tag for tech and skill names.
+- **`y2k-orb`:** iridescent sphere: decorative orbs in the Hero and Contact, logo mark, badge icons, timeline markers.
+- **`y2k-iridescent`:** the bubblegum gradient block (Contact panel), dark text.
+- **`chrome-rule` / `y2k-line`:** chrome-to-neon divider above each section; neon gradient timeline line.
+- **Sparkles:** four-point star SVG (`Sparkle` in `icons.tsx`), decorative, `aria-hidden`.
+- **Section header:** chrome rule, the number in a glossy bubble, chrome title, a pink sparkle.
+- **Project entry:** `y2k-panel` with a number pill, an "In progress" highlight pill with a sparkle, Orbitron title, description, tech pills, photos, diagram.
+- **Certifications and awards:** each item is a frosted badge with a small orb.
+- **Experience:** neon gradient line with an orb per job; each job in a `y2k-panel`, dates in a highlight pill.
+- **Contact:** big `y2k-iridescent` block with an orb and sparkle; links have dark underlines and a dark focus ring (pink ones would not show on the gradient).
+- **Links:** `link-underline`: pink wavy underline, neon glow on hover.
+- **Architecture diagram:** `<details>` with rounded boxes; built steps glossy with a pink glow, planned steps dashed plus the word "(planned)".
+- **Icons:** SVG only, never emoji, inlined in `components/icons.tsx` (Lucide paths, ISC license). Decorative icons get `aria-hidden="true"`.
+- **Focus:** 3px solid `accent`, offset 3px; it follows the rounded shapes.
+- **Favicon and link-preview image:** iridescent orb with "NH"; the preview image uses Orbitron, chrome text, orbs, and glossy pills.
 
 ## Motion
 
-All motion is pure CSS in `index.css`: no animation library, no JavaScript.
+All motion is pure CSS in `index.css`: no animation library, no JavaScript. Every animation sits behind `prefers-reduced-motion: no-preference`.
 
-- **Hover and click:** instant (no transitions), per brutalism. Buttons and photo thumbnails press into their hard shadow; links and nav items invert to black.
-- **Page load:** the Hero's children drop in one after another in 4 hard steps (`stagger`: `steps(4)`, 400ms, 100ms apart).
-- **Scroll:** section headings and items appear in 4 hard steps as they enter the viewport (`reveal`). This uses CSS scroll-driven animations (`animation-timeline: view()`), tied to scroll position. Browsers without support (Firefox as of 2026) show the content without animation.
-- **Lightbox:** snaps open in 3 steps (fade + zoom from 92%, 180ms) with the backdrop darkening, and reverses on close (`@starting-style` plus `transition-behavior: allow-discrete`). Browsers without support open and close instantly.
-- **Reduced motion:** every animation sits behind `prefers-reduced-motion: no-preference`. With reduced motion on, content appears instantly.
-- **Print:** animations are switched off for print, or unrevealed sections would print blank (verified 2026-12-01).
-- Animate only `opacity` and `transform`. No parallax, no autoplay, nothing that loops.
-- Smooth scrolling for anchor links only under `motion-safe`.
+- **Buttons:** springy lift and grow on hover with a pulsing pink glow (only while hovered), squish on click.
+- **Sparkles:** twinkle 5 times after load, then stay still (no endless blinking).
+- **Orbs:** drift slowly up and down (decorative, loops; off under reduced motion).
+- **Hero:** children float up one after another with a slight overshoot (`stagger`).
+- **Scroll:** sections and panels fade and rise in as they enter the viewport (`reveal`, scroll-driven, no JavaScript). Browsers without support show the content without animation.
+- **Photos:** thumbnails lift and zoom slightly on hover; the lightbox pops open with a springy zoom (`@starting-style`, `allow-discrete`) and reverses on close. Measured 2026-12-01: about 140 fps, fully open at 280ms.
+- **Print:** animations are switched off so unrevealed sections do not print blank.
 
 ## Images
 
-If you add a headshot or screenshots: WebP or AVIF, explicit `width` and `height` (prevents layout shift), `loading="lazy"` below the fold, and meaningful `alt` text.
-
-- Project photos live in `src/assets/<project>/` as `name.webp` (long side 1600px) and `name-thumb.webp` (short side 480px). They are converted with Pillow, which re-encodes them and drops all EXIF metadata (GPS, device, timestamps). Check every photo for faces, addresses, screens, and labels before adding it.
-- In a project entry, several images show as a 2-column (4 from `sm`) grid of 4:3 thumbnails with a 3px black border, a hard shadow, and mono captions. A single image shows uncropped at its own shape, up to `max-w-xl`. Every image records its real `width` and `height` in `projects.ts`.
-- Clicking a thumbnail opens a lightbox (`Gallery.tsx`, native `<dialog>`): a 4px-bordered panel with a gold "Back" button and the caption. Esc, a click on the dark backdrop, and the browser/phone back button also close it (opening pushes a history entry). Focus is trapped while open and returns to the thumbnail after; the page behind cannot scroll. Ctrl/Cmd/middle-click still opens the raw image in a new tab.
+- Project photos live in `src/assets/<project>/` as `name.webp` (long side 1600px) and `name-thumb.webp` (short side 480px), converted with Pillow, which drops all EXIF metadata. Check every photo for faces, addresses, screens, and labels before adding it.
+- Several images show as a grid of rounded 4:3 thumbnails; a single image shows uncropped up to `max-w-xl`. Every image records its real `width` and `height` in `projects.ts`.
+- Clicking a thumbnail opens the lightbox (`Gallery.tsx`, native `<dialog>`) with a glossy "Back" button. Esc, a backdrop click, and the browser/phone back button also close it. Focus is trapped and returned; the page behind cannot scroll.
 - The Hero has a "Résumé (PDF)" button linking to `public/Nicholas_Hernandez_Resume.pdf`. Only a phone-free version may go there.
 
 ## Security constraints (for the Phase 3 CSP)
 
 - No inline `<script>`, no `onclick=""` attributes, no `style=""` attributes in HTML.
 - No `dangerouslySetInnerHTML`.
-- No third-party origins: no CDN fonts, icon CDNs, analytics, or embeds.
+- No third-party origins: no CDN fonts, icon CDNs, analytics, or embeds. (Orbitron is self-hosted.)
 - Contact shows email, LinkedIn, and GitHub only. No phone number, no address.
 
 ## Anti-patterns
 
 - Matrix green, terminal or glitch aesthetics, hacker stock imagery.
 - Emoji used as icons.
-- Soft rounded cards, pill-shaped tags, rounded corners, blurred or soft shadows.
-- Smooth "gliding" transitions (brutalism: instant, or hard steps).
+- Neon pink or cyan as body-size text on the light background (fails contrast). Use `accent`, `signal`, or dark text on neon.
+- Endless blinking or flashing. Sparkles stop after a few twinkles.
 - Raw hex or Tailwind palette classes inside components.
-- Skill bars or percentage meters ("Python 80%"). They mean nothing to a recruiter.
-- Carousels or anything that plays automatically.
+- Skill bars or percentage meters. Carousels or autoplay.
 
 ## Pre-delivery checklist
 
 - [ ] Tab through the whole page: focus is always visible and the skip link works.
 - [ ] Any new color pair passes the contrast check.
-- [ ] Both themes (light and dark) look right.
-- [ ] 375, 768, 1024, 1440px: no horizontal scrolling.
+- [ ] Both themes look right.
+- [ ] 375, 768, 1024, 1440px: no horizontal scrolling (checked 2026-12-01: 0px at 390 and 1280).
 - [ ] Lighthouse accessibility score of 95 or higher.
 - [ ] No console errors, and DevTools Network shows no requests to other origins.

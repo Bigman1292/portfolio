@@ -5,7 +5,7 @@ import Section from './Section'
 function Projects() {
   return (
     <Section id="projects" title="Projects">
-      <ol className="divide-y-2 divide-border border-y-2 border-border">
+      <ol className="space-y-8">
         {projects.map((project, index) => (
           <ProjectEntry key={project.id} project={project} index={index} />
         ))}

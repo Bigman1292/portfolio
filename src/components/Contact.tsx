@@ -1,4 +1,4 @@
-import { GitHubIcon, LinkedInIcon, MailIcon } from './icons'
+import { GitHubIcon, LinkedInIcon, MailIcon, Sparkle } from './icons'
 import Section from './Section'
 
 const contacts = [
@@ -18,27 +18,29 @@ const contacts = [
   { label: 'GitHub', text: 'github.com/Bigman1292', href: 'https://github.com/Bigman1292', Icon: GitHubIcon },
 ]
 
-// The one big solid block: GMU green, thick black frame, hard shadow. Text on it is 9.3:1 light, 6.8:1 dark.
+// The big bubblegum block. Text on it is always dark (8.4:1 or more), in both themes.
 function Contact() {
   return (
     <Section id="contact" title="Contact">
-      <div className="reveal brutal-shadow border-4 border-foreground bg-signal p-8 text-signal-foreground md:p-12">
-        <p className="max-w-3xl text-3xl leading-none font-black tracking-tight uppercase md:text-6xl">
+      <div className="reveal y2k-iridescent relative overflow-hidden p-8 md:p-12">
+        <div aria-hidden="true" className="y2k-orb absolute -top-8 -right-8 size-32 opacity-80" />
+        <Sparkle className="sparkle absolute right-10 bottom-8 size-6 text-white" />
+        <p className="relative max-w-3xl font-display text-2xl leading-tight font-black tracking-wide uppercase md:text-4xl">
           I’m looking for Summer 2027 internships.
         </p>
-        <p className="mt-6 font-mono text-lg font-bold">Email is the best way to reach me.</p>
-        <dl className="mt-10 grid gap-6 sm:grid-cols-2">
+        <p className="relative mt-4 text-lg font-bold">Email is the best way to reach me.</p>
+        <dl className="relative mt-10 grid gap-6 sm:grid-cols-2">
           {contacts.map(({ label, text, href, Icon }) => (
             <div key={label}>
-              <dt className="flex items-center gap-2 font-mono text-sm font-bold uppercase">
+              <dt className="flex items-center gap-2 font-display text-xs font-bold tracking-wider uppercase">
                 <Icon />
                 {label}
               </dt>
               <dd>
-                {/* Focus ring in the panel's text color: the default green ring would vanish on the green panel. */}
+                {/* Dark underline and focus ring: pink ones would not show on the pink-cyan background. */}
                 <a
                   href={href}
-                  className="link-underline text-lg font-bold break-words focus-visible:outline-signal-foreground"
+                  className="text-lg font-bold break-words underline decoration-2 underline-offset-4 hover:decoration-4 focus-visible:outline-(--button-ink)"
                 >
                   {text}
                 </a>

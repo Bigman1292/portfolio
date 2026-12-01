@@ -42,7 +42,7 @@ function Gallery({ images }: { images: ProjectImage[] }) {
                 href={image.full}
                 aria-haspopup="dialog"
                 onClick={(event) => open(event, image)}
-                className="brutal-shadow brutal-press block cursor-zoom-in overflow-hidden border-3 border-foreground"
+                className="group block cursor-zoom-in overflow-hidden rounded-2xl border-2 border-(--panel-border) shadow-[0_10px_24px_-12px_var(--neon-purple)] transition hover:shadow-[0_0_26px_var(--neon-pink)] motion-safe:hover:-translate-y-1"
               >
                 <img
                   src={image.thumb}
@@ -51,10 +51,10 @@ function Gallery({ images }: { images: ProjectImage[] }) {
                   height={image.height}
                   loading="lazy"
                   decoding="async"
-                  className={`w-full ${grid ? 'aspect-4/3 object-cover' : 'h-auto'}`}
+                  className={`w-full transition duration-300 motion-safe:group-hover:scale-105 ${grid ? 'aspect-4/3 object-cover' : 'h-auto'}`}
                 />
               </a>
-              <figcaption className="mt-2 font-mono text-sm text-muted-foreground">{image.caption}</figcaption>
+              <figcaption className="mt-2 text-sm text-muted-foreground">{image.caption}</figcaption>
             </figure>
           </li>
         ))}
@@ -71,24 +71,20 @@ function Gallery({ images }: { images: ProjectImage[] }) {
         }}
       >
         {current && (
-          <div className="border-4 border-foreground bg-background p-3 text-foreground md:p-4">
+          <div className="y2k-panel bg-background p-3 text-foreground md:p-4">
             <div className="mb-4 flex items-center justify-between gap-4">
-              <button
-                type="button"
-                onClick={() => dialogRef.current?.close()}
-                className="brutal-shadow brutal-press inline-flex min-h-11 items-center gap-2 border-3 border-foreground bg-highlight px-4 font-bold text-highlight-foreground uppercase"
-              >
+              <button type="button" onClick={() => dialogRef.current?.close()} className="y2k-button min-h-11">
                 <ArrowLeftIcon />
                 Back
               </button>
-              <p className="text-right font-mono text-sm font-bold uppercase">{current.caption}</p>
+              <p className="text-right font-display text-xs font-bold tracking-wider uppercase">{current.caption}</p>
             </div>
             <img
               src={current.full}
               alt={current.alt}
               width={current.width}
               height={current.height}
-              className="mx-auto block border-3 border-foreground"
+              className="mx-auto block rounded-2xl"
             />
           </div>
         )}

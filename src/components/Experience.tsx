@@ -28,29 +28,29 @@ const jobs = [
 function Experience() {
   return (
     <Section id="experience" title="Experience">
-      {/* Timeline: the list's left border is the line, each entry's square marker sits on it. */}
-      <ol className="space-y-12 border-l-4 border-foreground">
+      {/* Timeline: a neon gradient line (12px in, 4px wide) with a glossy orb on it for each job. */}
+      <ol className="relative space-y-8 pl-10">
+        <span aria-hidden="true" className="y2k-line absolute top-2 bottom-2 left-3 w-1 rounded-full" />
         {jobs.map((job) => (
-          <li key={job.org} className="reveal relative pl-8">
-            {/* 16px square centered on the 4px line. */}
-            <span
-              aria-hidden="true"
-              className="absolute top-1.5 -left-2.5 size-4 border-2 border-foreground bg-signal"
-            />
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-              <h3 className="text-xl font-black uppercase">
-                {job.role}, {job.org}
-              </h3>
-              <p className="bg-highlight px-2 py-0.5 font-mono text-sm font-bold text-highlight-foreground">
-                {job.dates}
-              </p>
+          <li key={job.org} className="reveal relative">
+            {/* 20px orb centered on the line: line center is 14px from the list edge, the item starts at 40px. */}
+            <span aria-hidden="true" className="y2k-orb absolute top-6 -left-9 size-5 animate-none" />
+            <div className="y2k-panel p-5 md:p-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+                <h3 className="font-display text-base font-bold tracking-wide uppercase md:text-lg">
+                  {job.role}, {job.org}
+                </h3>
+                <p className="rounded-full bg-highlight px-3 py-0.5 text-sm font-bold text-highlight-foreground">
+                  {job.dates}
+                </p>
+              </div>
+              <p className="mt-1 text-sm text-muted-foreground">{job.location}</p>
+              <ul className="mt-3 max-w-prose list-disc space-y-1 pl-5 leading-relaxed marker:text-accent">
+                {job.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
             </div>
-            <p className="mt-1 font-mono text-sm text-muted-foreground">{job.location}</p>
-            <ul className="mt-3 max-w-prose list-disc space-y-1 pl-5 leading-relaxed">
-              {job.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
           </li>
         ))}
       </ol>

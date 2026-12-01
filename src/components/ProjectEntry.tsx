@@ -1,38 +1,39 @@
 import type { Project } from '../projects'
 import Architecture from './Architecture'
 import Gallery from './Gallery'
+import { Sparkle } from './icons'
 
-// One project as a row: number block and status sticker in a narrow left column, content on the right.
-// Rows are separated by thick black rules from the parent list.
+// One project as a frosted, glossy Y2K panel.
 function ProjectEntry({ project, index }: { project: Project; index: number }) {
   return (
-    <li className="reveal grid gap-x-10 gap-y-4 py-10 md:grid-cols-4">
-      <div className="flex flex-wrap items-start gap-3 md:flex-col">
-        <span className="bg-signal px-2 py-0.5 font-mono text-2xl font-bold text-signal-foreground">
+    <li className="reveal y2k-panel p-6 md:p-8">
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="rounded-full bg-signal px-3 py-0.5 font-display text-sm font-bold text-signal-foreground">
           {String(index + 1).padStart(2, '0')}
         </span>
         {project.status === 'in-progress' && (
-          <span className="border-2 border-foreground bg-highlight px-2 py-0.5 font-mono text-sm font-bold text-highlight-foreground uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-highlight px-3 py-0.5 font-display text-xs font-bold tracking-wider text-highlight-foreground uppercase">
+            <Sparkle className="size-3" />
             In progress
           </span>
         )}
       </div>
-      <div className="md:col-span-3">
-        <h3 className="text-2xl font-black tracking-tight uppercase md:text-3xl">{project.title}</h3>
-        <p className="mt-3 max-w-prose leading-relaxed">{project.description}</p>
-        <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-sm font-bold">
-          {project.technologies.map((tech) => (
-            <li key={tech}>{tech}</li>
-          ))}
-        </ul>
-        {project.images && <Gallery images={project.images} />}
-        {project.architecture && <Architecture flows={project.architecture} />}
-        {project.githubUrl && (
-          <a href={project.githubUrl} className="link-underline mt-4 inline-block font-bold text-accent">
-            Source code
-          </a>
-        )}
-      </div>
+      <h3 className="mt-4 font-display text-2xl font-bold tracking-wide uppercase md:text-3xl">{project.title}</h3>
+      <p className="mt-3 max-w-prose leading-relaxed">{project.description}</p>
+      <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">
+        {project.technologies.map((tech) => (
+          <li key={tech} className="y2k-pill">
+            {tech}
+          </li>
+        ))}
+      </ul>
+      {project.images && <Gallery images={project.images} />}
+      {project.architecture && <Architecture flows={project.architecture} />}
+      {project.githubUrl && (
+        <a href={project.githubUrl} className="link-underline mt-4 inline-block font-bold text-accent">
+          Source code
+        </a>
+      )}
     </li>
   )
 }

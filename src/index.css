@@ -1,43 +1,66 @@
 @import "tailwindcss";
+@import "@fontsource-variable/orbitron";
 
 /* Only scan the site's own files for class names, not the AI skill docs in .claude/. */
 @source not "../.claude";
 
-/* Design tokens: Brutalism (ui-ux-pro-max style "brutalism"): stark black and white, with George Mason
-   green (#005239) and gold (#FFCC33) as the only colors. Font is the system default (no web font).
+/* Design tokens: Y2K Aesthetic (ui-ux-pro-max style "y2k-aesthetic"): neon pink, cyan, purple, chrome silver,
+   iridescent gradients, glossy bubbles. Light mode is "pastel iridescent", dark mode is "cyber night".
    Values and contrast checks are documented in DESIGN.md: change both together. */
 :root {
-  --background: #ffffff;
-  --foreground: #000000;
-  --muted: #ededed;
-  --muted-foreground: #3d3d3d;
-  --border: #000000;
-  --primary: #000000;
+  --background: #f7f3ff;
+  --foreground: #1b0b3a;
+  --muted: #ece6f7;
+  --muted-foreground: #4a3f66;
+  --border: #c9c2dd;
+  --primary: #1b0b3a;
   --primary-foreground: #ffffff;
-  --accent: #005239; /* GMU green, 9.3:1 on white */
-  --status-progress: #005239;
-  --signal: #005239; /* green blocks, numbers, markers */
+  --accent: #c2185b; /* deep hot pink: links, 5.4:1 */
+  --status-progress: #7b1fa2;
+  --signal: #7b1fa2; /* purple: numbers, markers */
   --signal-foreground: #ffffff;
-  --highlight: #ffcc33; /* GMU gold: stickers, text selection, hover fills */
-  --highlight-foreground: #000000;
+  --highlight: #00e5ff; /* cyan stickers */
+  --highlight-foreground: #1b0b3a;
+
+  /* Y2K effects (decorative, not text colors) */
+  --neon-pink: #ff69b4;
+  --neon-cyan: #00ffff;
+  --neon-purple: #9400d3;
+  --panel: rgb(255 255 255 / 0.6);
+  --panel-border: rgb(255 255 255 / 0.95);
+  --panel-shadow: rgb(123 31 162 / 0.22);
+  --blob-pink: rgb(255 105 180 / 0.35);
+  --blob-cyan: rgb(0 255 255 / 0.3);
+  --blob-purple: rgb(148 0 211 / 0.16);
+  /* "Dark chrome" so the name stays readable on the pale background (every stop is 3.3:1 or more). */
+  --chrome: linear-gradient(180deg, #2a1b4f 0%, #6b5b95 38%, #1b0b3a 52%, #8e7cc3 76%, #2a1b4f 100%);
+  --button-ink: #1b0b3a; /* text on the light glossy buttons, both themes */
 }
 
 /* public/theme.js sets data-theme before first paint: the visitor's saved choice, else their OS setting. */
 :root[data-theme="dark"] {
-  --background: #000000;
-  --foreground: #ffffff;
-  --muted: #1f1f1f;
-  --muted-foreground: #c2c2c2;
-  --border: #ffffff;
-  --primary: #ffffff;
-  --primary-foreground: #000000;
-  /* GMU green is too dark on black, so dark mode uses a lighter tint of it (6.8:1). */
-  --accent: #33a673;
-  --status-progress: #33a673;
-  --signal: #33a673;
-  --signal-foreground: #000000;
-  --highlight: #ffcc33;
-  --highlight-foreground: #000000;
+  --background: #0d0221;
+  --foreground: #f5f0ff;
+  --muted: #1e1240;
+  --muted-foreground: #c3b8e6;
+  --border: #3d2a6e;
+  --primary: #f5f0ff;
+  --primary-foreground: #0d0221;
+  --accent: #ff69b4; /* neon pink, 7.6:1 */
+  --status-progress: #00ffff;
+  --signal: #00ffff;
+  --signal-foreground: #0d0221;
+  --highlight: #ff69b4;
+  --highlight-foreground: #0d0221;
+
+  --panel: rgb(255 255 255 / 0.06);
+  --panel-border: rgb(255 255 255 / 0.2);
+  --panel-shadow: rgb(0 0 0 / 0.55);
+  --blob-pink: rgb(255 105 180 / 0.22);
+  --blob-cyan: rgb(0 255 255 / 0.14);
+  --blob-purple: rgb(148 0 211 / 0.38);
+  /* Classic bright chrome on the dark background. */
+  --chrome: linear-gradient(180deg, #ffffff 0%, #c0c0c0 38%, #7f8fa6 52%, #e6e6f0 76%, #ffffff 100%);
 }
 
 /* Exposes the tokens as Tailwind utilities: bg-background, text-muted-foreground, bg-signal, ... */
@@ -57,6 +80,12 @@
   --color-highlight-foreground: var(--highlight-foreground);
 }
 
+@theme {
+  /* Early-2000s web body font (ships with Windows and macOS), Orbitron for display. */
+  --font-sans: "Trebuchet MS", Verdana, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Orbitron Variable", "Trebuchet MS", ui-sans-serif, sans-serif;
+}
+
 @layer base {
   html {
     color-scheme: light;
@@ -68,19 +97,25 @@
     color-scheme: dark;
   }
 
+  /* Iridescent page: soft pink, cyan, and purple glows over the base color. */
   body {
-    @apply bg-background text-foreground;
+    color: var(--foreground);
+    background:
+      radial-gradient(55rem 40rem at 5% -5%, var(--blob-pink), transparent 65%),
+      radial-gradient(50rem 40rem at 100% 15%, var(--blob-cyan), transparent 65%),
+      radial-gradient(60rem 45rem at 50% 105%, var(--blob-purple), transparent 65%),
+      var(--background);
+    background-attachment: fixed;
   }
 
-  /* Thick, square focus ring: visible on every background. */
   :focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--highlight);
-    color: var(--highlight-foreground);
+    background: var(--neon-pink);
+    color: #1b0b3a;
   }
 
   /* Numbers the section headings 01, 02, ... in page order. */
@@ -95,39 +130,159 @@
   }
 }
 
-/* Motion: brutalism says no smooth transitions, so hovers are instant and the animations that remain
-   move in hard steps (steps()) instead of gliding. Everything that moves is gated on prefers-reduced-motion. */
 @keyframes enter {
   from {
     opacity: 0;
-    transform: translateY(1.5rem);
+    transform: translateY(1.25rem) scale(0.97);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.6) rotate(45deg);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes glow-pulse {
+  50% {
+    box-shadow:
+      inset 0 -3px 6px rgb(0 0 0 / 0.12),
+      0 0 26px 2px var(--neon-pink),
+      0 0 0 1px rgb(27 11 58 / 0.15);
   }
 }
 
 @layer components {
-  /* Links: always underlined (thick), inverted on hover. Never color alone. */
-  .link-underline {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
+  /* Chrome / metallic text for the name and section titles. */
+  .chrome-text {
+    background: var(--chrome);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--neon-pink) 45%, transparent));
   }
-  .link-underline:hover {
-    background: var(--foreground);
-    color: var(--background);
-    text-decoration: none;
+  /* Windows High Contrast: drop the gradient so text uses the system color. */
+  @media (forced-colors: active) {
+    .chrome-text {
+      background: none;
+      color: CanvasText;
+      filter: none;
+    }
   }
 
-  /* Hard offset shadow for buttons and big blocks. Hover pushes the element into its shadow. */
-  .brutal-shadow {
-    box-shadow: 5px 5px 0 0 var(--foreground);
+  /* Frosted, glossy "Aqua plastic" panel. */
+  .y2k-panel {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 1.75rem;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.7),
+      0 14px 40px -16px var(--panel-shadow);
+    backdrop-filter: blur(14px) saturate(140%);
   }
-  .brutal-press:hover {
-    transform: translate(2px, 2px);
-    box-shadow: 3px 3px 0 0 var(--foreground);
+
+  /* Glossy bubble button: bubblegum gradient, white gloss on the top half, pink glow. Text is always dark. */
+  .y2k-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.95);
+    color: var(--button-ink);
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff8ac8 0%, #d4a8ff 50%, #7df9ff 100%);
+    box-shadow:
+      inset 0 -3px 6px rgb(0 0 0 / 0.12),
+      0 8px 20px -8px var(--neon-pink),
+      0 0 0 1px rgb(27 11 58 / 0.15);
   }
-  .brutal-press:active {
-    transform: translate(5px, 5px);
-    box-shadow: none;
+  .y2k-button::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 2px 6px 50% 6px;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.15));
+  }
+  /* Silver chrome variant. */
+  .y2k-button-chrome {
+    background: linear-gradient(180deg, #ffffff 0%, #dcdce6 45%, #b6b6c8 55%, #f0f0f6 100%);
+    box-shadow:
+      inset 0 -3px 6px rgb(0 0 0 / 0.1),
+      0 8px 20px -8px var(--neon-cyan),
+      0 0 0 1px rgb(27 11 58 / 0.18);
+  }
+
+  /* Small glossy pill for tech and skill names. */
+  .y2k-pill {
+    display: inline-block;
+    border-radius: 9999px;
+    border: 1px solid var(--panel-border);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--neon-pink) 18%, transparent),
+      color-mix(in srgb, var(--neon-cyan) 18%, transparent)
+    );
+    padding: 0.125rem 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--foreground);
+  }
+
+  /* Bubblegum iridescent block (Contact panel). Text on it is always dark: 8.4:1 or more on every stop. */
+  .y2k-iridescent {
+    color: var(--button-ink);
+    border: 1px solid rgb(255 255 255 / 0.95);
+    border-radius: 2rem;
+    background:
+      radial-gradient(circle at 15% 0%, rgb(255 255 255 / 0.7), transparent 40%),
+      linear-gradient(135deg, #ff8ac8 0%, #d4a8ff 50%, #7df9ff 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.8),
+      0 20px 50px -20px var(--neon-pink);
+  }
+
+  /* Iridescent orb (decorative bubble). */
+  .y2k-orb {
+    border-radius: 9999px;
+    background:
+      radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.95), transparent 28%),
+      radial-gradient(circle at 70% 75%, rgb(0 255 255 / 0.55), transparent 55%),
+      radial-gradient(circle at 50% 50%, #ff8ac8, #9400d3 75%);
+    box-shadow: inset -6px -10px 20px rgb(27 11 58 / 0.3), 0 0 40px rgb(255 105 180 / 0.45);
+  }
+
+  /* Gradient line (timeline, dividers). */
+  .y2k-line {
+    background: linear-gradient(180deg, var(--neon-pink), var(--neon-purple), var(--neon-cyan));
+  }
+  .chrome-rule {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c0c0c0, var(--neon-pink), var(--neon-cyan), #c0c0c0, transparent);
+  }
+
+  /* Links: pink wavy underline, neon glow on hover. Never color alone. */
+  .link-underline {
+    text-decoration: underline wavy;
+    text-decoration-color: var(--neon-pink);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+  .link-underline:hover {
+    text-shadow: 0 0 10px var(--neon-pink);
   }
 
   .section-number::before {
@@ -146,7 +301,7 @@
     overflow: visible;
   }
   .lightbox::backdrop {
-    background-color: rgb(0 0 0 / 0.85);
+    background-color: rgb(13 2 33 / 0.8);
   }
   .lightbox img {
     width: auto;
@@ -159,19 +314,50 @@
     overflow: hidden;
   }
 
-  /* Visible structural grid behind the Hero. Decorative only. */
+  /* Faint grid behind the Hero, like a 2000s "cyberspace" floor. Decorative only. */
   .bg-grid {
-    --grid-line: color-mix(in srgb, var(--foreground) 12%, transparent);
+    --grid-line: color-mix(in srgb, var(--neon-purple) 14%, transparent);
     background-image:
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     background-size: 2.5rem 2.5rem;
+    mask-image: radial-gradient(ellipse at 30% 40%, black, transparent 75%);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    /* Hero: children drop in one after another, in 4 hard steps. */
+    .y2k-button {
+      transition:
+        transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 200ms ease-out,
+        filter 200ms ease-out;
+    }
+    .y2k-button:hover {
+      transform: translateY(-2px) scale(1.03);
+      animation: glow-pulse 1.6s ease-in-out infinite;
+    }
+    .y2k-button:active {
+      transform: scale(0.97);
+    }
+
+    /* Sparkles twinkle a few times after load, then stay still (no endless blinking). */
+    .sparkle {
+      animation: twinkle 2.4s ease-in-out 5;
+    }
+    .sparkle:nth-of-type(2n) {
+      animation-delay: 0.8s;
+    }
+    .sparkle:nth-of-type(3n) {
+      animation-delay: 1.6s;
+    }
+
+    /* Orbs drift slowly up and down. */
+    .y2k-orb {
+      animation: float 7s ease-in-out infinite;
+    }
+
+    /* Hero: children float up one after another on page load. */
     .stagger > * {
-      animation: enter 400ms steps(4, end) both;
+      animation: enter 700ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
     }
     .stagger > :nth-child(2) {
       animation-delay: 100ms;
@@ -186,39 +372,39 @@
       animation-delay: 400ms;
     }
 
-    /* Lightbox snaps open in 3 steps (fade + zoom from 92%) and reverses on close.
+    /* Lightbox pops open with a springy zoom and reverses on close.
        @starting-style gives the "before open" values; allow-discrete keeps the dialog visible while it
        animates out. Browsers without support just open and close instantly. */
     .lightbox,
     .lightbox::backdrop {
       transition:
-        opacity 180ms steps(3, end),
-        transform 180ms steps(3, end),
-        background-color 180ms steps(3, end),
-        overlay 180ms allow-discrete,
-        display 180ms allow-discrete;
+        opacity 280ms ease-out,
+        transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 280ms ease-out,
+        overlay 320ms allow-discrete,
+        display 320ms allow-discrete;
     }
     .lightbox:not([open]) {
       opacity: 0;
-      transform: scale(0.92);
+      transform: scale(0.85);
     }
     .lightbox:not([open])::backdrop {
-      background-color: rgb(0 0 0 / 0);
+      background-color: rgb(13 2 33 / 0);
     }
     @starting-style {
       .lightbox[open] {
         opacity: 0;
-        transform: scale(0.92);
+        transform: scale(0.85);
       }
       .lightbox[open]::backdrop {
-        background-color: rgb(0 0 0 / 0);
+        background-color: rgb(13 2 33 / 0);
       }
     }
 
-    /* Scroll reveal tied to scroll position, in hard steps. Browsers without support simply show the content. */
+    /* Scroll reveal tied to scroll position. Browsers without support simply show the content. */
     @supports (animation-timeline: view()) {
       .reveal {
-        animation: enter steps(4, end) both;
+        animation: enter linear both;
         animation-timeline: view();
         animation-range: entry 0% entry 70%;
       }
