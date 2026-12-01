@@ -59,19 +59,3 @@ export function Changelog() {
     </Widget>
   )
 }
-
-// 88x31 web buttons that describe how the site is built. True once Phase 3 hosting is live (HTTPS, CSP).
-export function Badges() {
-  const badges = ['NO COOKIES', 'NO TRACKERS', 'STRICT CSP', 'HTTPS ONLY', 'SELF-HOSTED', 'WCAG AA']
-  return (
-    <Widget id="badges-heading" title="Site buttons">
-      <ul className="flex flex-wrap gap-2">
-        {badges.map((badge) => (
-          <li key={badge} className="badge-88">
-            {badge}
-          </li>
-        ))}
-      </ul>
-    </Widget>
-  )
-}

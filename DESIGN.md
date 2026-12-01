@@ -36,7 +36,7 @@ One framed page (`.site-frame`, max-w-6xl) floating over a sky:
 3. **Nav bar:** glossy lime pill links (About, Projects, Skills, Certifications, Experience, Contact, Résumé), aqua on hover, plus the theme toggle. Not sticky (the banner is tall); the old scroll-spy highlight was removed because a non-sticky nav cannot show it.
 4. **Three columns** on large screens (`lg:grid-cols-[14rem_minmax(0,1fr)_15rem]`), stacked on phones. DOM order is main, left rail, right rail, so phones and screen readers get the main content first:
    - **Main:** Welcome window (intro + low-poly drone "mascot" + buttons), About, Projects, Experience.
-   - **Left rail** (`aside`): Contact, Certs and awards, 88x31 site buttons.
+   - **Left rail** (`aside`): Contact, Certs and awards.
    - **Right rail** (`aside`): System status, Skills, Changelog.
 5. **Footer** bar inside the frame.
 
@@ -86,7 +86,6 @@ Orbitron is very wide, so heading sizes step up per breakpoint; "HERNANDEZ" and 
 - **`banner` / `logo-text` / `sticker`:** blue banner with radar rings; the name in white Orbitron 900 with an 8-direction navy outline and a stepped navy extrusion (text-shadow), skewed 8 degrees; a gold rotated sticker.
 - **`ticker`:** lime gel bar; `ticker-track` holds the text twice for a seamless loop (the copy is `aria-hidden`).
 - **`navbar` / `nav-pill`:** glossy lime pills with dark text, aqua on hover, at least 36px tall.
-- **`badge-88`:** 88x31 web buttons in blue, lime, and gold gel, 12px bold mono text: NO COOKIES, NO TRACKERS, STRICT CSP, HTTPS ONLY, SELF-HOSTED, WCAG AA. They describe how the site is built (CSP and HTTPS become true when Phase 3 hosting is live).
 - **Widgets (`Widgets.tsx`):** System status (green "online" light, status, studies, graduation, region), Changelog (real dated entries plus a "Next" line), Site buttons.
 - **3D renders:** `src/assets/lowpoly/{jet,drone,satellite,rack}.webp` (20-44 KB each), rendered from the `.glb` files in `scripts/models/` by `scripts/render_models.py`: flat per-face lighting (key + fill + a little specular) for the faceted low-poly look, a depth buffer, textures sampled per pixel, 3x supersampling, transparent background. `--preview` writes 8-angle turntables for choosing each model's angle. The rack's texture carried a hosting company's logo, which the script paints out. Placement: rack in the banner, drone in the Welcome window, jet (left) and satellite (right) in `SkyDecor.tsx`, sized to the sky margin beside the frame (`calc((100vw - 72rem)/2 - 2rem)`) and shown from `2xl` (1536px) only. Hidden ones use `loading="lazy"`, so phones download only the drone. All decorative: `alt=""` / `aria-hidden`.
 - **Model credits (footer):** CC BY 3.0 needs title, author, source, license, and a note of changes; the footer lists all four with links, says they were re-rendered, and notes the removed logo.

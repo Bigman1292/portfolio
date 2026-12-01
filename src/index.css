@@ -330,29 +330,6 @@
     box-shadow: 0 0 10px #22c55e;
   }
 
-  /* 88x31 web buttons (a 2000s homepage staple). Dark text on light gradients. */
-  .badge-88 {
-    display: inline-flex;
-    width: 88px;
-    height: 31px;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid #0b1a3a;
-    background: linear-gradient(180deg, #ffffff 0%, #cfe4ff 50%, #9fc6ff 51%, #d6e8ff 100%);
-    color: #0b1a3a;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    box-shadow: inset 0 0 0 1px #ffffff;
-  }
-  .badge-88:nth-child(3n + 2) {
-    background: linear-gradient(180deg, #f7fee7 0%, #d9f99d 50%, #bef264 51%, #e2fbb0 100%);
-  }
-  .badge-88:nth-child(3n) {
-    background: linear-gradient(180deg, #fffbe6 0%, #ffe58a 50%, #ffcc33 51%, #ffe08a 100%);
-  }
-
   /* ---------- Y2K pieces carried over ---------- */
   /* Chrome / metallic display text (404 page). */
   .chrome-text {
