@@ -482,32 +482,6 @@
     background: repeating-linear-gradient(-45deg, #ffcc33 0 10px, #0b1a3a 10px 20px);
   }
 
-  /* ---------- Mission patches (MissionPatch.tsx) ---------- */
-  .patch-bg {
-    fill: #0b1a3a;
-  }
-  .patch-rim {
-    fill: none;
-    stroke: #ffcc33;
-  }
-  .patch-stitch {
-    fill: none;
-    stroke: #ffe08a;
-    stroke-dasharray: 3 3;
-  }
-  .patch-text {
-    fill: #ffffff;
-    font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: 0.08em;
-  }
-  .patch-icon {
-    fill: none;
-    stroke: #00e5ff;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
   /* ---------- Visitor terminal (Widgets.tsx) ---------- */
   /* Light text on deep navy in both themes: 9:1 or more. */
   .terminal {

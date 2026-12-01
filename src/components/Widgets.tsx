@@ -152,7 +152,7 @@ export function Changelog() {
     ['12/01/26', 'Built the site in React + TypeScript'],
     ['12/01/26', 'Added InfraSentry bench photos'],
     ['12/01/26', 'Added 3D models: jet, drone, satellite, server rack'],
-    ['12/01/26', 'Added a terminal, radar HUD, and mission patches'],
+    ['12/01/26', 'Added a terminal and radar HUD'],
     ['Next', 'AWS hosting: S3, CloudFront, strict security headers'],
   ]
   return (
