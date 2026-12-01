@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+/* Only scan the site's own files for class names, not the AI skill docs in .claude/. */
+@source not "../.claude";
+
+/* Design tokens: Brutalism (ui-ux-pro-max style "brutalism"): stark black and white, with George Mason
+   green (#005239) and gold (#FFCC33) as the only colors. Font is the system default (no web font).
+   Values and contrast checks are documented in DESIGN.md: change both together. */
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  --muted: #ededed;
+  --muted-foreground: #3d3d3d;
+  --border: #000000;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --accent: #005239; /* GMU green, 9.3:1 on white */
+  --status-progress: #005239;
+  --signal: #005239; /* green blocks, numbers, markers */
+  --signal-foreground: #ffffff;
+  --highlight: #ffcc33; /* GMU gold: stickers, text selection, hover fills */
+  --highlight-foreground: #000000;
+}
+
+/* public/theme.js sets data-theme before first paint: the visitor's saved choice, else their OS setting. */
+:root[data-theme="dark"] {
+  --background: #000000;
+  --foreground: #ffffff;
+  --muted: #1f1f1f;
+  --muted-foreground: #c2c2c2;
+  --border: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  /* GMU green is too dark on black, so dark mode uses a lighter tint of it (6.8:1). */
+  --accent: #33a673;
+  --status-progress: #33a673;
+  --signal: #33a673;
+  --signal-foreground: #000000;
+  --highlight: #ffcc33;
+  --highlight-foreground: #000000;
+}
+
+/* Exposes the tokens as Tailwind utilities: bg-background, text-muted-foreground, bg-signal, ... */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-status-progress: var(--status-progress);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    /* Keeps anchor targets and tabbed-to elements from hiding under the sticky header. */
+    scroll-padding-top: 5rem;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Thick, square focus ring: visible on every background. */
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--highlight);
+    color: var(--highlight-foreground);
+  }
+
+  /* Numbers the section headings 01, 02, ... in page order. */
+  main {
+    counter-reset: section;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Motion: brutalism says no smooth transitions, so hovers are instant and the animations that remain
+   move in hard steps (steps()) instead of gliding. Everything that moves is gated on prefers-reduced-motion. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@layer components {
+  /* Links: always underlined (thick), inverted on hover. Never color alone. */
+  .link-underline {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .link-underline:hover {
+    background: var(--foreground);
+    color: var(--background);
+    text-decoration: none;
+  }
+
+  /* Hard offset shadow for buttons and big blocks. Hover pushes the element into its shadow. */
+  .brutal-shadow {
+    box-shadow: 5px 5px 0 0 var(--foreground);
+  }
+  .brutal-press:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 0 var(--foreground);
+  }
+  .brutal-press:active {
+    transform: translate(5px, 5px);
+    box-shadow: none;
+  }
+
+  .section-number::before {
+    counter-increment: section;
+    content: counter(section, decimal-leading-zero);
+  }
+
+  /* Lightbox for project photos (native <dialog>, see Gallery.tsx). */
+  .lightbox {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: min(72rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: visible;
+  }
+  .lightbox::backdrop {
+    background-color: rgb(0 0 0 / 0.85);
+  }
+  .lightbox img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 9rem); /* leaves room for the Back bar */
+  }
+  /* Stop the page behind the lightbox from scrolling. */
+  html:has(.lightbox[open]) {
+    overflow: hidden;
+  }
+
+  /* Visible structural grid behind the Hero. Decorative only. */
+  .bg-grid {
+    --grid-line: color-mix(in srgb, var(--foreground) 12%, transparent);
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 2.5rem 2.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Hero: children drop in one after another, in 4 hard steps. */
+    .stagger > * {
+      animation: enter 400ms steps(4, end) both;
+    }
+    .stagger > :nth-child(2) {
+      animation-delay: 100ms;
+    }
+    .stagger > :nth-child(3) {
+      animation-delay: 200ms;
+    }
+    .stagger > :nth-child(4) {
+      animation-delay: 300ms;
+    }
+    .stagger > :nth-child(n + 5) {
+      animation-delay: 400ms;
+    }
+
+    /* Lightbox snaps open in 3 steps (fade + zoom from 92%) and reverses on close.
+       @starting-style gives the "before open" values; allow-discrete keeps the dialog visible while it
+       animates out. Browsers without support just open and close instantly. */
+    .lightbox,
+    .lightbox::backdrop {
+      transition:
+        opacity 180ms steps(3, end),
+        transform 180ms steps(3, end),
+        background-color 180ms steps(3, end),
+        overlay 180ms allow-discrete,
+        display 180ms allow-discrete;
+    }
+    .lightbox:not([open]) {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    .lightbox:not([open])::backdrop {
+      background-color: rgb(0 0 0 / 0);
+    }
+    @starting-style {
+      .lightbox[open] {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      .lightbox[open]::backdrop {
+        background-color: rgb(0 0 0 / 0);
+      }
+    }
+
+    /* Scroll reveal tied to scroll position, in hard steps. Browsers without support simply show the content. */
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: enter steps(4, end) both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+    }
+  }
+
+  /* Printing (or saving as PDF) has no scrolling, so unrevealed content would print blank. */
+  @media print {
+    .reveal,
+    .stagger > * {
+      animation: none;
+    }
+  }
+}
