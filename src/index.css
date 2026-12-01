@@ -315,6 +315,24 @@
     overflow: hidden;
   }
 
+  /* Scroll-typed source code behind the page (CodeBackdrop.tsx). Decorative: faint, and faded at the
+     top and bottom edges so it never competes with the content. */
+  .code-backdrop {
+    color: var(--neon-blue);
+    opacity: 0.11;
+    mask-image: linear-gradient(transparent, black 18%, black 82%, transparent);
+  }
+  :root[data-theme="dark"] .code-backdrop {
+    opacity: 0.17;
+  }
+  .code-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    vertical-align: -0.2em;
+    background: currentColor;
+  }
+
   /* Faint grid behind the Hero, like a 2000s "cyberspace" floor. Decorative only. */
   .bg-grid {
     --grid-line: color-mix(in srgb, var(--neon-violet) 14%, transparent);

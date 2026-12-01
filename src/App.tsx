@@ -1,5 +1,6 @@
 import About from './components/About'
 import Certifications from './components/Certifications'
+import CodeBackdrop from './components/CodeBackdrop'
 import Contact from './components/Contact'
 import Experience from './components/Experience'
 import Footer from './components/Footer'
@@ -17,6 +18,7 @@ function App() {
       >
         Skip to content
       </a>
+      <CodeBackdrop />
       <Header />
       <main id="main" className="mx-auto max-w-5xl px-6">
         <Hero />

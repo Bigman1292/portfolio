@@ -74,6 +74,7 @@ Orbitron is very wide, so heading sizes step up per breakpoint; "HERNANDEZ" and 
 - **`y2k-orb`:** iridescent sphere: decorative orbs in the Hero and Contact, logo mark, badge icons, timeline markers.
 - **`y2k-iridescent`:** the sky-to-aqua gradient block (Contact panel), dark text.
 - **`chrome-rule` / `y2k-line`:** chrome-to-neon divider above each section; neon gradient timeline line.
+- **Code background (`CodeBackdrop.tsx`):** a fixed, faint layer (blue, 11% opacity light / 17% dark, faded at the top and bottom edges) showing this site's own source code (Header, Gallery, and CodeBackdrop itself, imported as plain text with Vite's `?raw`). Scroll progress decides how much is typed: scrolling down types it out, scrolling up erases it, and the newest line stays in view like a terminal, with a solid block cursor (no blinking). It updates at most once per frame and writes straight to the DOM, so scrolling never re-renders React. `aria-hidden`, ignores clicks, hidden when printing. Under reduced motion it shows the code still.
 - **Sparkles:** four-point star SVG (`Sparkle` in `icons.tsx`), decorative, `aria-hidden`.
 - **Section header:** chrome rule, the number in a glossy bubble, chrome title, a blue sparkle.
 - **Project entry:** `y2k-panel` with a number pill, an "In progress" highlight pill with a sparkle, Orbitron title, description, tech pills, photos, diagram.
@@ -96,6 +97,7 @@ All motion is pure CSS in `index.css`: no animation library, no JavaScript. Ever
 - **Hero:** children float up one after another with a slight overshoot (`stagger`).
 - **Scroll:** sections and panels fade and rise in as they enter the viewport (`reveal`, scroll-driven, no JavaScript). Browsers without support show the content without animation.
 - **Photos:** thumbnails lift and zoom slightly on hover; the lightbox pops open with a springy zoom (`@starting-style`, `allow-discrete`) and reverses on close. Measured 2026-12-01: about 140 fps, fully open at 280ms.
+- **Code background:** typing is tied to scroll position (down types, up erases); nothing moves on its own. Tested 2026-12-01: 0 chars at the top, 2,295 at 25%, 5,507 at 60%, back to 2,295 when scrolling up, all 9,179 at the bottom.
 - **Print:** animations are switched off so unrevealed sections do not print blank.
 
 ## Images
