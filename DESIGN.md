@@ -1,8 +1,8 @@
-# Design System: Nicholas's Portfolio (branch `style-neocities`)
+# Design System: Nicholas's Portfolio
 
 This file is the single source of truth for how the site looks. Components follow it; changes to it are deliberate.
 
-**Branches:** `main` = Brutalism. `style-y2k` = Y2K in electric blue (single column). **This branch, `style-neocities`** (2026-12-01), keeps the blue Y2K palette and turns the page into a 2000s Neocities-style homepage, at the user's request, using a personal Neocities site they showed as a reference for the *genre* (sky background, framed page, chunky logo banner, ticker, glossy nav pills, side columns, big low-poly 3D decorations). Nothing is copied from that site: all art and code here are original. The reference's palm tree and characters are replaced with low-poly renders related to defense, cyber, and electronics.
+**Chosen style (2026-12-01):** the user picked this Neocities-style Y2K design over Brutalism, and `main` now holds it. Earlier versions stay in git: tag `style-brutalism` (Brutalism) and branch `style-y2k` (single-column blue Y2K). This design keeps the blue Y2K palette and turns the page into a 2000s Neocities-style homepage, at the user's request, using a personal Neocities site they showed as a reference for the *genre* (sky background, framed page, chunky logo banner, ticker, glossy nav pills, side columns, big low-poly 3D decorations). Nothing is copied from that site: all art and code here are original. The reference's palm tree and characters are replaced with low-poly renders related to defense, cyber, and electronics.
 
 **3D models (2026-12-01):** the first hand-made renders were replaced, at the user's request, with four free models the user picked from Poly Pizza (all CC BY 3.0): a fighter jet, a quadcopter drone, a satellite, and a server rack. Credits are in the site footer and `scripts/models/CREDITS.md`.
 
