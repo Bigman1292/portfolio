@@ -4,18 +4,18 @@
 /* Only scan the site's own files for class names, not the AI skill docs in .claude/. */
 @source not "../.claude";
 
-/* Design tokens: Y2K Aesthetic (ui-ux-pro-max style "y2k-aesthetic") in electric blue: cobalt, aqua cyan,
-   periwinkle, chrome silver, glossy bubbles. Light mode is "icy iridescent", dark mode is "cyber night".
+/* Design tokens: Y2K "Neocities portal" in electric blue: a sky background, a framed page of glossy window
+   panels, lime nav pills, and low-poly 3D renders (jet, satellite, drone, chip).
    Values and contrast checks are documented in DESIGN.md: change both together. */
 :root {
-  --background: #f2f6ff;
+  --background: #e8f7ff;
   --foreground: #0b1a3a;
   --muted: #e3ebfa;
   --muted-foreground: #3f4d6b;
   --border: #c2cde6;
   --primary: #0b1a3a;
   --primary-foreground: #ffffff;
-  --accent: #1d4ed8; /* deep blue: links, 6.2:1 */
+  --accent: #1d4ed8; /* deep blue: links, 5.9:1 on panels */
   --status-progress: #1e40af;
   --signal: #1e40af; /* royal blue: number pills */
   --signal-foreground: #ffffff;
@@ -23,18 +23,23 @@
   --highlight-foreground: #0b1a3a;
 
   /* Y2K effects (decorative, not text colors) */
-  --neon-blue: #2f6bff; /* the main neon: electric cobalt */
+  --neon-blue: #2f6bff;
   --neon-cyan: #00ffff;
-  --neon-violet: #6c5ce7; /* periwinkle-violet, keeps a little iridescence */
-  --panel: rgb(255 255 255 / 0.6);
-  --panel-border: rgb(255 255 255 / 0.95);
-  --panel-shadow: rgb(30 64 175 / 0.22);
-  --blob-blue: rgb(47 107 255 / 0.28);
-  --blob-cyan: rgb(0 255 255 / 0.3);
-  --blob-violet: rgb(108 92 231 / 0.16);
-  /* "Dark chrome" so the name stays readable on the pale background (every stop is 3.2:1 or more). */
-  --chrome: linear-gradient(180deg, #1b2a4f 0%, #5b6e99 38%, #0b1a3a 52%, #7088c0 76%, #1b2a4f 100%);
+  --neon-violet: #6c5ce7;
   --button-ink: #0b1a3a; /* text on the light glossy buttons, both themes */
+  /* "Dark chrome" for large display text on pale backgrounds (every stop 3.2:1 or more). */
+  --chrome: linear-gradient(180deg, #1b2a4f 0%, #5b6e99 38%, #0b1a3a 52%, #7088c0 76%, #1b2a4f 100%);
+
+  /* Sky, frame, and window panels */
+  --sky: linear-gradient(180deg, #4aa8ff 0%, #9bd4ff 45%, #e6f6ff 100%);
+  --cloud: rgb(255 255 255 / 0.92);
+  --stars: none;
+  --frame-bg: rgb(255 255 255 / 0.5);
+  --win-bg: linear-gradient(180deg, #f3faff, #e4f3ff);
+  --win-border: #8ecbff;
+  --title-bg: linear-gradient(180deg, #eef8ff 0%, #c6e6ff 50%, #9fd3ff 51%, #c3e5ff 100%);
+  --title-text: #0b3a8c;
+  --sub-bg: rgb(255 255 255 / 0.65);
 }
 
 /* public/theme.js sets data-theme before first paint: the visitor's saved choice, else their OS setting. */
@@ -46,21 +51,32 @@
   --border: #22346b;
   --primary: #eef4ff;
   --primary-foreground: #030b24;
-  --accent: #7db4ff; /* bright sky blue, 9.1:1 */
+  --accent: #7db4ff; /* bright sky blue, 7.2:1 on panels */
   --status-progress: #00e5ff;
   --signal: #00e5ff;
   --signal-foreground: #030b24;
   --highlight: #00e5ff;
   --highlight-foreground: #030b24;
-
-  --panel: rgb(255 255 255 / 0.06);
-  --panel-border: rgb(255 255 255 / 0.2);
-  --panel-shadow: rgb(0 0 0 / 0.55);
-  --blob-blue: rgb(47 107 255 / 0.3);
-  --blob-cyan: rgb(0 255 255 / 0.14);
-  --blob-violet: rgb(108 92 231 / 0.3);
-  /* Classic bright chrome on the dark background. */
+  /* Classic bright chrome on dark backgrounds. */
   --chrome: linear-gradient(180deg, #ffffff 0%, #c0c0c0 38%, #7f8fa6 52%, #e6e6f0 76%, #ffffff 100%);
+
+  /* Night sky with stars */
+  --sky: linear-gradient(180deg, #020617 0%, #0b1f4a 60%, #13306e 100%);
+  --cloud: rgb(125 180 255 / 0.07);
+  --stars:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 62%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 47% 9%, #cfe4ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 37%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 81% 72%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 92% 24%, #cfe4ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 84%, #fff 50%, transparent 51%);
+  --frame-bg: rgb(3 11 36 / 0.55);
+  --win-bg: linear-gradient(180deg, #0b1a3d, #0e2350);
+  --win-border: #2f6bff;
+  --title-bg: linear-gradient(180deg, #3a6ae0 0%, #2556d8 50%, #1740b8 51%, #2050d0 100%);
+  --title-text: #ffffff;
+  --sub-bg: rgb(255 255 255 / 0.05);
 }
 
 /* Exposes the tokens as Tailwind utilities: bg-background, text-muted-foreground, bg-signal, ... */
@@ -89,22 +105,25 @@
 @layer base {
   html {
     color-scheme: light;
-    /* Keeps anchor targets and tabbed-to elements from hiding under the sticky header. */
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 1rem;
   }
 
   html[data-theme="dark"] {
     color-scheme: dark;
   }
 
-  /* Iridescent page: soft blue, cyan, and violet glows over the base color. */
+  /* Sky with soft clouds (light) or stars (dark), fixed while the page scrolls. */
   body {
     color: var(--foreground);
     background:
-      radial-gradient(55rem 40rem at 5% -5%, var(--blob-blue), transparent 65%),
-      radial-gradient(50rem 40rem at 100% 15%, var(--blob-cyan), transparent 65%),
-      radial-gradient(60rem 45rem at 50% 105%, var(--blob-violet), transparent 65%),
-      var(--background);
+      var(--stars),
+      radial-gradient(ellipse 24rem 7rem at 10% 20%, var(--cloud), transparent 70%),
+      radial-gradient(ellipse 16rem 5rem at 18% 16%, var(--cloud), transparent 70%),
+      radial-gradient(ellipse 30rem 8rem at 88% 14%, var(--cloud), transparent 70%),
+      radial-gradient(ellipse 26rem 7rem at 75% 58%, var(--cloud), transparent 70%),
+      radial-gradient(ellipse 24rem 7rem at 14% 78%, var(--cloud), transparent 70%),
+      radial-gradient(ellipse 40rem 10rem at 50% 102%, var(--cloud), transparent 70%),
+      var(--sky);
     background-attachment: fixed;
   }
 
@@ -117,11 +136,6 @@
   ::selection {
     background: #a9c8ff;
     color: #0b1a3a;
-  }
-
-  /* Numbers the section headings 01, 02, ... in page order. */
-  main {
-    counter-reset: section;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -153,6 +167,11 @@
     transform: translateY(-14px);
   }
 }
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
 @keyframes glow-pulse {
   50% {
     box-shadow:
@@ -163,7 +182,179 @@
 }
 
 @layer components {
-  /* Chrome / metallic text for the name and section titles. */
+  /* ---------- Page frame and window panels ---------- */
+  .site-frame {
+    border: 3px solid var(--win-border);
+    border-radius: 1.25rem;
+    background: var(--frame-bg);
+    box-shadow:
+      0 0 0 4px rgb(255 255 255 / 0.45),
+      0 24px 60px -24px rgb(11 26 58 / 0.55);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+  }
+  .panel {
+    border: 2px solid var(--win-border);
+    border-radius: 0.875rem;
+    background: var(--win-bg);
+    box-shadow:
+      inset 0 0 0 3px rgb(255 255 255 / 0.5),
+      0 6px 18px -10px rgb(11 26 58 / 0.5);
+    overflow: hidden;
+  }
+  /* Glossy title bar (the hard stop at 50% is the classic early-2000s "gel" highlight). */
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-bottom: 2px solid var(--win-border);
+    background: var(--title-bg);
+    color: var(--title-text);
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  /* Dashed inner border, like a 2000s homepage box. */
+  .panel-body {
+    padding: 1.25rem;
+    outline: 1px dashed color-mix(in srgb, var(--win-border) 75%, transparent);
+    outline-offset: -0.5rem;
+  }
+  .subpanel {
+    border: 1.5px solid color-mix(in srgb, var(--win-border) 70%, transparent);
+    border-radius: 0.75rem;
+    background: var(--sub-bg);
+  }
+
+  /* ---------- Header: banner logo, ticker, nav ---------- */
+  .banner {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid var(--win-border);
+    background:
+      repeating-radial-gradient(circle at 80% 55%, rgb(255 255 255 / 0.16) 0 2px, transparent 3px 30px),
+      linear-gradient(135deg, #1740b8 0%, #2f6bff 45%, #5cc8ff 100%);
+  }
+  /* Chunky outlined, extruded logo text. White fill, navy outline and 3D drop (readable on every banner color). */
+  .logo-text {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: #ffffff;
+    transform: skewX(-8deg);
+    text-shadow:
+      -3px -3px 0 #0b3a8c, 3px -3px 0 #0b3a8c, -3px 3px 0 #0b3a8c, 3px 3px 0 #0b3a8c,
+      0 -3px 0 #0b3a8c, 0 3px 0 #0b3a8c, -3px 0 0 #0b3a8c, 3px 0 0 #0b3a8c,
+      5px 5px 0 #0b3a8c, 7px 7px 0 #0b3a8c, 9px 9px 0 #0b2a66, 12px 12px 14px rgb(3 11 36 / 0.45);
+  }
+  .sticker {
+    display: inline-block;
+    transform: rotate(-2deg);
+    border: 2px solid #ffffff;
+    border-radius: 9999px;
+    background: #ffcc33; /* gold sticker, dark text 11.4:1 */
+    color: #0b1a3a;
+    padding: 0.25rem 0.875rem;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 0 rgb(11 26 58 / 0.35);
+  }
+  /* Lime scrolling ticker. Text is dark on lime (11.4:1 or more). */
+  .ticker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.375rem 0.75rem;
+    border-bottom: 3px solid var(--win-border);
+    background: linear-gradient(180deg, #f7fee7 0%, #d9f99d 50%, #bef264 51%, #a3e635 100%);
+    color: #0b1a3a;
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    white-space: nowrap;
+  }
+  .ticker-button {
+    flex-shrink: 0;
+    border: 1px solid #4d7c0f;
+    border-radius: 9999px;
+    background: #ffffff;
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    border-bottom: 3px solid var(--win-border);
+    background: var(--title-bg);
+  }
+  /* Glossy lime pill buttons; aqua on hover. Dark text on every state (11:1 or more). */
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.9rem;
+    border: 1px solid #4d7c0f;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #f7fee7 0%, #d9f99d 50%, #bef264 51%, #d9f99d 100%);
+    color: #0b1a3a;
+    font-size: 0.875rem;
+    font-weight: 700;
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 2px 4px rgb(11 26 58 / 0.25);
+  }
+  .nav-pill:hover {
+    border-color: #0e7490;
+    background: linear-gradient(180deg, #ecfeff 0%, #a5f3fc 50%, #67e8f9 51%, #a5f3fc 100%);
+  }
+
+  /* Glowing green "online" light in the status widget. Decorative: the word "Online" carries the meaning. */
+  .status-dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 9999px;
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+  }
+
+  /* 88x31 web buttons (a 2000s homepage staple). Dark text on light gradients. */
+  .badge-88 {
+    display: inline-flex;
+    width: 88px;
+    height: 31px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #0b1a3a;
+    background: linear-gradient(180deg, #ffffff 0%, #cfe4ff 50%, #9fc6ff 51%, #d6e8ff 100%);
+    color: #0b1a3a;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    box-shadow: inset 0 0 0 1px #ffffff;
+  }
+  .badge-88:nth-child(3n + 2) {
+    background: linear-gradient(180deg, #f7fee7 0%, #d9f99d 50%, #bef264 51%, #e2fbb0 100%);
+  }
+  .badge-88:nth-child(3n) {
+    background: linear-gradient(180deg, #fffbe6 0%, #ffe58a 50%, #ffcc33 51%, #ffe08a 100%);
+  }
+
+  /* ---------- Y2K pieces carried over ---------- */
+  /* Chrome / metallic display text (404 page). */
   .chrome-text {
     background: var(--chrome);
     -webkit-background-clip: text;
@@ -171,24 +362,16 @@
     color: transparent;
     filter: drop-shadow(0 0 10px color-mix(in srgb, var(--neon-blue) 45%, transparent));
   }
-  /* Windows High Contrast: drop the gradient so text uses the system color. */
+  /* Windows High Contrast: drop the effects so text uses the system color. */
   @media (forced-colors: active) {
     .chrome-text {
       background: none;
       color: CanvasText;
       filter: none;
     }
-  }
-
-  /* Frosted, glossy "Aqua plastic" panel. */
-  .y2k-panel {
-    background: var(--panel);
-    border: 1px solid var(--panel-border);
-    border-radius: 1.75rem;
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.7),
-      0 14px 40px -16px var(--panel-shadow);
-    backdrop-filter: blur(14px) saturate(140%);
+    .logo-text {
+      text-shadow: none;
+    }
   }
 
   /* Glossy bubble button: sky-to-aqua gradient, white gloss on the top half, blue glow. Text is always dark. */
@@ -232,28 +415,15 @@
   .y2k-pill {
     display: inline-block;
     border-radius: 9999px;
-    border: 1px solid var(--panel-border);
+    border: 1px solid color-mix(in srgb, var(--win-border) 80%, transparent);
     background: linear-gradient(
       135deg,
-      color-mix(in srgb, var(--neon-blue) 18%, transparent),
-      color-mix(in srgb, var(--neon-cyan) 18%, transparent)
+      color-mix(in srgb, var(--neon-blue) 16%, transparent),
+      color-mix(in srgb, var(--neon-cyan) 16%, transparent)
     );
     padding: 0.125rem 0.75rem;
     font-size: 0.8125rem;
     color: var(--foreground);
-  }
-
-  /* Sky-to-aqua iridescent block (Contact panel). Text on it is always dark: 7.1:1 or more on every stop. */
-  .y2k-iridescent {
-    color: var(--button-ink);
-    border: 1px solid rgb(255 255 255 / 0.95);
-    border-radius: 2rem;
-    background:
-      radial-gradient(circle at 15% 0%, rgb(255 255 255 / 0.7), transparent 40%),
-      linear-gradient(135deg, #6fa8ff 0%, #a9c8ff 50%, #7df9ff 100%);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.8),
-      0 20px 50px -20px var(--neon-blue);
   }
 
   /* Iridescent orb (decorative bubble). */
@@ -263,16 +433,12 @@
       radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.95), transparent 28%),
       radial-gradient(circle at 70% 75%, rgb(0 255 255 / 0.55), transparent 55%),
       radial-gradient(circle at 50% 50%, #7db4ff, #2f3fd8 75%);
-    box-shadow: inset -6px -10px 20px rgb(11 26 58 / 0.3), 0 0 40px rgb(47 107 255 / 0.45);
+    box-shadow: inset -6px -10px 20px rgb(11 26 58 / 0.3), 0 0 30px rgb(47 107 255 / 0.45);
   }
 
-  /* Gradient line (timeline, dividers). */
+  /* Gradient line (timeline). */
   .y2k-line {
     background: linear-gradient(180deg, var(--neon-blue), var(--neon-violet), var(--neon-cyan));
-  }
-  .chrome-rule {
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #c0c0c0, var(--neon-blue), var(--neon-cyan), #c0c0c0, transparent);
   }
 
   /* Links: electric-blue wavy underline, neon glow on hover. Never color alone. */
@@ -284,11 +450,6 @@
   }
   .link-underline:hover {
     text-shadow: 0 0 10px var(--neon-blue);
-  }
-
-  .section-number::before {
-    counter-increment: section;
-    content: counter(section, decimal-leading-zero);
   }
 
   /* Lightbox for project photos (native <dialog>, see Gallery.tsx). */
@@ -333,16 +494,6 @@
     background: currentColor;
   }
 
-  /* Faint grid behind the Hero, like a 2000s "cyberspace" floor. Decorative only. */
-  .bg-grid {
-    --grid-line: color-mix(in srgb, var(--neon-violet) 14%, transparent);
-    background-image:
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 2.5rem 2.5rem;
-    mask-image: radial-gradient(ellipse at 30% 40%, black, transparent 75%);
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     .y2k-button {
       transition:
@@ -357,6 +508,22 @@
     .y2k-button:active {
       transform: scale(0.97);
     }
+    .nav-pill {
+      transition: transform 150ms ease-out;
+    }
+    .nav-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Ticker scrolls left forever; it pauses on hover, on keyboard focus inside it, or with its button. */
+    .ticker-track {
+      animation: ticker 40s linear infinite;
+    }
+    .ticker:hover .ticker-track,
+    .ticker:focus-within .ticker-track,
+    .ticker[data-paused="true"] .ticker-track {
+      animation-play-state: paused;
+    }
 
     /* Sparkles twinkle a few times after load, then stay still (no endless blinking). */
     .sparkle {
@@ -369,26 +536,10 @@
       animation-delay: 1.6s;
     }
 
-    /* Orbs drift slowly up and down. */
-    .y2k-orb {
-      animation: float 7s ease-in-out infinite;
-    }
-
-    /* Hero: children float up one after another on page load. */
-    .stagger > * {
-      animation: enter 700ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
-    }
-    .stagger > :nth-child(2) {
-      animation-delay: 100ms;
-    }
-    .stagger > :nth-child(3) {
-      animation-delay: 200ms;
-    }
-    .stagger > :nth-child(4) {
-      animation-delay: 300ms;
-    }
-    .stagger > :nth-child(n + 5) {
-      animation-delay: 400ms;
+    /* Low-poly renders and orbs drift slowly up and down. */
+    .y2k-orb,
+    .sky-float {
+      animation: float 8s ease-in-out infinite;
     }
 
     /* Lightbox pops open with a springy zoom and reverses on close.
@@ -425,15 +576,14 @@
       .reveal {
         animation: enter linear both;
         animation-timeline: view();
-        animation-range: entry 0% entry 70%;
+        animation-range: entry 0% entry 60%;
       }
     }
   }
 
   /* Printing (or saving as PDF) has no scrolling, so unrevealed content would print blank. */
   @media print {
-    .reveal,
-    .stagger > * {
+    .reveal {
       animation: none;
     }
   }

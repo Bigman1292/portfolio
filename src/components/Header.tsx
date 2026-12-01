@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import chip from '../assets/lowpoly/chip.svg'
 import ThemeToggle from './ThemeToggle'
 
 const links = [
@@ -8,56 +9,64 @@ const links = [
   { href: '#certifications', label: 'Certifications' },
   { href: '#experience', label: 'Experience' },
   { href: '#contact', label: 'Contact' },
+  { href: '/Nicholas_Hernandez_Resume.pdf', label: 'Résumé' },
 ]
-const ids = links.map((link) => link.href.slice(1))
 
-// Sticky only from md up: on phones the links wrap to extra rows and a sticky bar would eat the screen.
-function Header() {
-  const [active, setActive] = useState('')
+const tickerText =
+  'Welcome to my corner of the web /// Open to Summer 2027 internships /// Security+ · Network+ · A+ · GFACT /// Now building: InfraSentry, signed sensor telemetry in Go /// '
 
-  // Current section = the last one whose top has passed 40% of the viewport, or the last section at the page bottom.
-  useEffect(() => {
-    function update() {
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
-      let current = ''
-      for (const id of ids) {
-        const top = document.getElementById(id)?.getBoundingClientRect().top
-        if (top !== undefined && top <= window.innerHeight * 0.4) current = id
-      }
-      setActive(atBottom ? ids[ids.length - 1] : current)
-    }
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
-  }, [])
-
+// Scrolling ticker. Moving content needs a way to stop it (WCAG 2.2.2): it pauses on hover and focus,
+// and the button pauses it for good. Under reduced motion it never moves, so the button is hidden.
+function Ticker() {
+  const [paused, setPaused] = useState(false)
   return (
-    <header className="border-b border-(--panel-border) bg-(--panel) shadow-[0_8px_30px_-18px_var(--neon-violet)] backdrop-blur-md md:sticky md:top-0 md:z-10">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-3">
-        <a href="#top" className="flex items-center gap-2 font-display text-sm font-bold tracking-wider uppercase">
-          <span aria-hidden="true" className="y2k-orb size-5 animate-none" />
-          Nicholas Hernandez
-        </a>
-        <div className="flex items-center gap-3">
-          <nav aria-label="Main">
-            {/* Y2K nav: soft pill on hover, glowing cyan pill for the current section. */}
-            <ul className="flex flex-wrap gap-1 text-sm font-bold">
-              {links.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    aria-current={active === link.href.slice(1) ? 'location' : undefined}
-                    className="block rounded-full px-3 py-1 hover:bg-muted aria-[current=location]:bg-highlight aria-[current=location]:text-highlight-foreground aria-[current=location]:shadow-[0_0_14px_var(--highlight)]"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <ThemeToggle />
+    <div className="ticker" data-paused={paused}>
+      <div className="min-w-0 flex-1 overflow-hidden">
+        <p className="ticker-track font-display text-xs font-bold tracking-wider uppercase">
+          <span>{tickerText}</span>
+          <span aria-hidden="true">{tickerText}</span>
+        </p>
+      </div>
+      <button type="button" onClick={() => setPaused(!paused)} className="ticker-button motion-reduce:hidden">
+        {paused ? 'Play ticker' : 'Pause ticker'}
+      </button>
+    </div>
+  )
+}
+
+function Header() {
+  return (
+    <header>
+      <div className="banner">
+        <img
+          src={chip}
+          alt=""
+          width={600}
+          height={397}
+          className="absolute top-1/2 -right-6 hidden w-64 -translate-y-1/2 sm:block md:right-4 md:w-80"
+        />
+        <div className="relative px-5 py-8 md:px-10 md:py-12">
+          <p className="sticker">IT + Cybersecurity @ George Mason</p>
+          <h1 className="logo-text mt-5 text-4xl sm:text-6xl md:text-7xl">
+            Nicholas
+            <br />
+            Hernandez
+          </h1>
         </div>
       </div>
+      <Ticker />
+      <nav aria-label="Main" className="navbar">
+        <ul className="flex flex-wrap justify-center gap-2">
+          {links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} className="nav-pill">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <ThemeToggle />
+      </nav>
     </header>
   )
 }

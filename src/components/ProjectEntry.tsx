@@ -6,7 +6,7 @@ import { Sparkle } from './icons'
 // One project as a frosted, glossy Y2K panel.
 function ProjectEntry({ project, index }: { project: Project; index: number }) {
   return (
-    <li className="reveal y2k-panel p-6 md:p-8">
+    <li className="reveal subpanel p-6 md:p-8">
       <div className="flex flex-wrap items-center gap-3">
         <span className="rounded-full bg-signal px-3 py-0.5 font-display text-sm font-bold text-signal-foreground">
           {String(index + 1).padStart(2, '0')}

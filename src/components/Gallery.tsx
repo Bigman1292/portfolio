@@ -71,7 +71,7 @@ function Gallery({ images }: { images: ProjectImage[] }) {
         }}
       >
         {current && (
-          <div className="y2k-panel bg-background p-3 text-foreground md:p-4">
+          <div className="subpanel bg-background p-3 text-foreground md:p-4">
             <div className="mb-4 flex items-center justify-between gap-4">
               <button type="button" onClick={() => dialogRef.current?.close()} className="y2k-button min-h-11">
                 <ArrowLeftIcon />
@@ -84,6 +84,7 @@ function Gallery({ images }: { images: ProjectImage[] }) {
               alt={current.alt}
               width={current.width}
               height={current.height}
+              decoding="async" // decode the big image off the main thread so the open animation stays smooth
               className="mx-auto block rounded-2xl"
             />
           </div>

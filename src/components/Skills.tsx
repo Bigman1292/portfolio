@@ -23,12 +23,12 @@ const groups = [
 function Skills() {
   return (
     <Section id="skills" title="Skills">
-      {/* One frosted panel per group, skills as glossy pills. */}
-      <div className="grid gap-6 sm:grid-cols-2">
+      {/* One group after another (right rail), skills as glossy pills. */}
+      <div className="space-y-5">
         {groups.map((group) => (
-          <div key={group.name} className="reveal y2k-panel p-6">
-            <h3 className="font-display text-sm font-bold tracking-wider uppercase">{group.name}</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
+          <div key={group.name}>
+            <h3 className="font-display text-xs font-bold tracking-wider uppercase">{group.name}</h3>
+            <ul className="mt-2 flex flex-wrap gap-1.5">
               {group.skills.map((skill) => (
                 <li key={skill} className="y2k-pill">
                   {skill}

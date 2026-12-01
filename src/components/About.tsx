@@ -3,7 +3,7 @@ import Section from './Section'
 function About() {
   return (
     <Section id="about" title="About">
-      <div className="reveal y2k-panel max-w-3xl space-y-4 p-6 leading-relaxed md:p-8">
+      <div className="max-w-prose space-y-4 leading-relaxed">
         <p>
           I’m an Information Technology student at George Mason University, concentrating in Cybersecurity and
           graduating in May 2028. I’m working toward a cybersecurity career in the D.C. region and am most interested in
