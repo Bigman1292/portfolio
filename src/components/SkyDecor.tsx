@@ -1,24 +1,32 @@
-import jet from '../assets/lowpoly/jet.svg'
-import satellite from '../assets/lowpoly/satellite.svg'
+import jet from '../assets/lowpoly/jet.webp'
+import satellite from '../assets/lowpoly/satellite.webp'
+
+// Each render fills the sky margin beside the 72rem frame (minus a gap), so it never hides behind the page.
+const margin = 'w-[calc((100vw-72rem)/2-2rem)] max-w-[420px]'
 
 // Big low-poly renders flying around the framed page, like 2000s homepage decorations.
-// Fixed behind the frame; only on large screens, where there is sky to show them in.
+// Fixed behind the frame; only from 2xl (1536px), where the margins are wide enough to show them.
+// loading="lazy": while the container is hidden, the images are never downloaded.
 function SkyDecor() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 hidden overflow-hidden lg:block">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 hidden overflow-hidden 2xl:block">
       <img
         src={jet}
         alt=""
-        width={600}
-        height={391}
-        className="sky-float absolute top-[14%] left-[1%] w-[21vw] max-w-[440px] -rotate-[18deg]"
+        width={1000}
+        height={456}
+        loading="lazy"
+        decoding="async"
+        className={`sky-float absolute top-[16%] left-4 -rotate-6 ${margin}`}
       />
       <img
         src={satellite}
         alt=""
-        width={600}
-        height={209}
-        className="sky-float absolute top-[52%] right-[1%] w-[20vw] max-w-[400px] rotate-[8deg] [animation-delay:-3s]"
+        width={900}
+        height={403}
+        loading="lazy"
+        decoding="async"
+        className={`sky-float absolute top-[55%] right-4 rotate-6 [animation-delay:-3s] ${margin}`}
       />
     </div>
   )

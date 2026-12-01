@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import chip from '../assets/lowpoly/chip.svg'
+import rack from '../assets/lowpoly/rack.webp'
 import ThemeToggle from './ThemeToggle'
 
 const links = [
@@ -38,12 +38,15 @@ function Header() {
   return (
     <header>
       <div className="banner">
+        {/* Server rack standing at the bottom-right of the banner (decorative). Lazy: phones hide it, so skip the download. */}
         <img
-          src={chip}
+          src={rack}
           alt=""
-          width={600}
-          height={397}
-          className="absolute top-1/2 -right-6 hidden w-64 -translate-y-1/2 sm:block md:right-4 md:w-80"
+          width={560}
+          height={893}
+          loading="lazy"
+          decoding="async"
+          className="absolute right-6 bottom-0 hidden h-56 w-auto sm:block md:right-12 md:h-64"
         />
         <div className="relative px-5 py-8 md:px-10 md:py-12">
           <p className="sticker">IT + Cybersecurity @ George Mason</p>

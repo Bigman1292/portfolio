@@ -1,4 +1,4 @@
-import drone from '../assets/lowpoly/drone.svg'
+import drone from '../assets/lowpoly/drone.webp'
 import { Sparkle } from './icons'
 
 // The welcome window at the top of the center column. The low-poly drone is the "mascot".
@@ -13,8 +13,9 @@ function Hero() {
         <img
           src={drone}
           alt=""
-          width={600}
-          height={297}
+          width={640}
+          height={318}
+          decoding="async"
           className="sky-float float-right mb-2 ml-4 w-40 sm:w-56"
         />
         <p className="text-lg leading-relaxed">
