@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { flashSection } from '../flash'
 import { projects } from '../projects'
 import { Sparkle } from './icons'
 
@@ -63,6 +64,7 @@ function run(input: string): Omit<Line, 'id'>[] {
   const say = (text: string, href?: string) => [{ kind: 'out' as const, text, href }]
   const jump = (section: string) => {
     location.hash = `#${section}`
+    flashSection(section)
     return say(`jumping to /${section} ...`)
   }
   switch (command) {

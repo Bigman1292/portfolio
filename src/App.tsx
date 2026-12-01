@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import About from './components/About'
 import Certifications from './components/Certifications'
 import ClickSparkles from './components/ClickSparkles'
@@ -11,11 +12,23 @@ import Projects from './components/Projects'
 import Skills from './components/Skills'
 import SkyDecor from './components/SkyDecor'
 import { Changelog, StatusWidget, Terminal } from './components/Widgets'
+import { flashSection } from './flash'
 
 // 2000s homepage layout: one framed page over a sky, with a left rail, the main column, and a right rail.
 // DOM order is main, left rail, right rail, so phones and screen readers get the main content first;
 // the grid places the rails beside it on large screens.
 function App() {
+  // Highlight the section window a link jumps to (and the one in the URL when the page opens).
+  useEffect(() => {
+    function onClick(event: MouseEvent) {
+      const link = (event.target as Element).closest?.('a[href^="#"]')
+      if (link) flashSection(link.getAttribute('href')!.slice(1))
+    }
+    if (location.hash) flashSection(location.hash.slice(1))
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [])
+
   return (
     <>
       <a
