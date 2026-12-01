@@ -428,14 +428,15 @@
   }
 
   /* ---------- Sun and moon (SkyDecor.tsx) ---------- */
-  /* Centered in the right-hand sky margin beside the 72rem frame. The theme toggle sets one and raises the
+  /* Top right of the sky margin beside the 72rem frame. The theme toggle sets one and raises the
      other: `transform` carries the sideways drift and `translate` the climb, each with its own easing, so the
      path curves like a real sunrise. A transition takes its timing from the state it moves *to*. */
   .celestial {
     --size: clamp(3.5rem, calc((100vw - 72rem) / 2 - 2.5rem), 6.5rem);
     position: absolute;
-    top: 6vh;
-    right: calc((100vw - 72rem) / 4 - var(--size) / 2);
+    top: 2.5vh;
+    /* 3rem right of the margin's middle, but never closer than 1rem to the screen edge. */
+    right: max(1rem, calc((100vw - 72rem) / 4 - var(--size) / 2 - 3rem));
     width: var(--size);
     height: var(--size);
     border-radius: 9999px;
