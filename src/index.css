@@ -141,7 +141,7 @@
   /* Targeting-reticle cursor (public/cursor.svg) for mouse users; the usual cursors where they carry meaning. */
   @media (pointer: fine) {
     html {
-      cursor: url("/cursor.svg") 16 16, crosshair;
+      cursor: url("/cursor.svg") 10 10, crosshair; /* 20x20 image, hotspot at its center */
     }
     a,
     button,
