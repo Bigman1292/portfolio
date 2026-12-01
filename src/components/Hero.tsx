@@ -11,8 +11,8 @@ function Hero() {
         className="y2k-orb absolute right-44 bottom-16 -z-10 hidden size-14 [animation-delay:-3.5s] md:block"
       />
       <Sparkle className="sparkle absolute top-4 right-36 size-6 text-(--neon-cyan) md:right-64" />
-      <Sparkle className="sparkle absolute top-48 right-6 size-4 text-(--neon-pink) md:right-24 md:size-6" />
-      <Sparkle className="sparkle absolute bottom-6 left-1/2 size-5 text-(--neon-purple)" />
+      <Sparkle className="sparkle absolute top-48 right-6 size-4 text-(--neon-blue) md:right-24 md:size-6" />
+      <Sparkle className="sparkle absolute bottom-6 left-1/2 size-5 text-(--neon-violet)" />
 
       <div className="stagger">
         <p className="inline-flex -rotate-2 items-center gap-2 rounded-full border border-white/90 bg-highlight px-4 py-1.5 font-display text-xs font-bold tracking-wider text-highlight-foreground uppercase shadow-[0_0_22px_var(--neon-cyan)]">

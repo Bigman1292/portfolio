@@ -18,7 +18,7 @@ const contacts = [
   { label: 'GitHub', text: 'github.com/Bigman1292', href: 'https://github.com/Bigman1292', Icon: GitHubIcon },
 ]
 
-// The big bubblegum block. Text on it is always dark (8.4:1 or more), in both themes.
+// The big sky-to-aqua block. Text on it is always dark (7.1:1 or more), in both themes.
 function Contact() {
   return (
     <Section id="contact" title="Contact">
@@ -37,7 +37,7 @@ function Contact() {
                 {label}
               </dt>
               <dd>
-                {/* Dark underline and focus ring: pink ones would not show on the pink-cyan background. */}
+                {/* Dark underline and focus ring: blue ones would not show on the blue-cyan background. */}
                 <a
                   href={href}
                   className="text-lg font-bold break-words underline decoration-2 underline-offset-4 hover:decoration-4 focus-visible:outline-(--button-ink)"

@@ -25,7 +25,7 @@ function Architecture({ flows }: { flows: Flow[] }) {
                     className={
                       step.planned
                         ? 'rounded-2xl border-2 border-dashed border-muted-foreground/60 px-4 py-2.5'
-                        : 'rounded-2xl border border-(--panel-border) bg-(--panel) px-4 py-2.5 shadow-[0_0_16px_-4px_var(--neon-pink)]'
+                        : 'rounded-2xl border border-(--panel-border) bg-(--panel) px-4 py-2.5 shadow-[0_0_16px_-4px_var(--neon-blue)]'
                     }
                   >
                     <p className="text-sm font-bold">

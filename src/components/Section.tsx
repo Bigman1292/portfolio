@@ -19,7 +19,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
         >
           {title}
         </h2>
-        <Sparkle className="sparkle size-6 text-(--neon-pink)" />
+        <Sparkle className="sparkle size-6 text-(--neon-blue)" />
       </div>
       <div className="mt-10">{children}</div>
     </section>

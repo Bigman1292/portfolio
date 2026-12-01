@@ -9,11 +9,11 @@ This file is the single source of truth for how the site looks. Components follo
 | Part | Source |
 |------|--------|
 | **Style: Y2K Aesthetic** | ui-ux-pro-max style database, style ID `y2k-aesthetic`, chosen by the user |
-| Palette | The database's neon pink `#FF69B4`, cyan `#00FFFF`, silver `#C0C0C0`, purple `#9400D3` (the user said colors could change). Text colors are darker or lighter versions of them, so they pass contrast |
+| Palette | Started with the database's neon pink `#FF69B4`, cyan, silver, and purple. **The user then asked for blue instead of hot pink as the main color** (2026-12-01): the main neon is now electric cobalt `#2F6BFF`, with aqua cyan `#00FFFF`, periwinkle `#A9C8FF`, violet `#6C5CE7`, and chrome silver. Pink was removed entirely. Text colors are darker or lighter versions, so they pass contrast |
 | Font | Orbitron (display, self-hosted with `@fontsource-variable/orbitron`, OFL license) + Trebuchet MS / Verdana (body, ship with Windows and macOS: the classic early-2000s web fonts) |
 | Page pattern | Same sections as `main` |
 
-What Y2K means here (from the database): neon pink and cyan, chrome and metallic gradients, glossy bubble buttons, iridescent gradients, glow, bubble shapes, sparkles, retro-futurism. Requirements it lists, all kept: 4.5:1 text contrast, keyboard access, visible focus, reduced motion.
+What Y2K means here (from the database, with blue in place of pink): neon blue and cyan, chrome and metallic gradients, glossy bubble buttons, iridescent gradients, glow, bubble shapes, sparkles, retro-futurism. Requirements it lists, all kept: 4.5:1 text contrast, keyboard access, visible focus, reduced motion.
 
 Full Y2K **brings back rounded shapes** (bubble buttons, pills, rounded panels). The no-rounded-corners rule belongs to the Brutalism design on `main`.
 
@@ -40,18 +40,18 @@ The theme starts from the visitor's OS setting; the header toggle overrides it a
 
 | Token | Light ("pastel iridescent") | Dark ("cyber night") | Used for |
 |-------|-------|------|----------|
-| `background` | `#F7F3FF` | `#0D0221` | Base under the iridescent glows |
-| `foreground` | `#1B0B3A` | `#F5F0FF` | Text |
-| `muted` / `muted-foreground` | `#ECE6F7` / `#4A3F66` | `#1E1240` / `#C3B8E6` | Hover fills / secondary text |
-| `border` | `#C9C2DD` | `#3D2A6E` | Planned-step dashes |
-| `accent` | `#C2185B` | `#FF69B4` | Links, "Architecture" toggle, focus ring, list markers |
-| `signal` / `signal-foreground` | `#7B1FA2` / `#FFFFFF` | `#00FFFF` / `#0D0221` | Project number pills |
-| `highlight` / `highlight-foreground` | `#00E5FF` / `#1B0B3A` | `#FF69B4` / `#0D0221` | Hero sticker, "In progress" pills, dates, current nav item |
-| Effects (CSS variables only) | | | `--neon-pink`, `--neon-cyan`, `--neon-purple`, `--panel`, `--panel-border`, `--blob-*`, `--chrome` |
+| `background` | `#F2F6FF` | `#030B24` | Base under the iridescent glows (icy white / deep navy) |
+| `foreground` | `#0B1A3A` | `#EEF4FF` | Text |
+| `muted` / `muted-foreground` | `#E3EBFA` / `#3F4D6B` | `#0E1A3D` / `#B4C3E6` | Hover fills / secondary text |
+| `border` | `#C2CDE6` | `#22346B` | Planned-step dashes |
+| `accent` | `#1D4ED8` | `#7DB4FF` | Links, "Architecture" toggle, focus ring, list markers |
+| `signal` / `signal-foreground` | `#1E40AF` / `#FFFFFF` | `#00E5FF` / `#030B24` | Project number pills |
+| `highlight` / `highlight-foreground` | `#00E5FF` / `#0B1A3A` | `#00E5FF` / `#030B24` | Hero sticker, "In progress" pills, dates, current nav item |
+| Effects (CSS variables only) | | | `--neon-blue` (`#2F6BFF`), `--neon-cyan`, `--neon-violet`, `--panel`, `--panel-border`, `--blob-*`, `--chrome` |
 
-Buttons and the Contact block are light bubblegum/chrome objects in both themes, so their text is always dark `#1B0B3A` (`--button-ink`).
+Buttons and the Contact block are light sky-blue/chrome objects in both themes, so their text is always dark `#0B1A3A` (`--button-ink`).
 
-**Contrast (checked 2026-12-01 with a script):** all pass. Light: text 16.6, muted 8.8, pink links 5.4, purple 7.5, white on purple 8.2, dark ink on bubblegum pink 8.4, on pastel cyan 14.6, on silver 10.0, on cyan sticker 11.8, chrome name stops 3.3 and up (large text). Dark: text 17.9, muted 10.8, neon pink 7.6, neon cyan 16.0, chrome stops 6.1 and up.
+**Contrast (checked 2026-12-01 with a script, blue palette):** all pass. Light: text 15.9, muted 7.8, blue links 6.2, royal blue 8.1, white on royal blue 8.7, dark ink on sky blue 7.1, on periwinkle 10.1, on aqua 13.8, on silver 9.4, on cyan sticker 11.2, chrome name stops 3.2 and up (large text; one stop was darkened from `#7C93C9`, 2.8:1, to `#7088C0`). Dark: text 17.7, muted 11.0, sky-blue links 9.1, cyan 12.7, dark on cyan 12.7, chrome stops 5.9 and up. Text selection: dark on periwinkle 10.1.
 
 ## Typography
 
@@ -67,21 +67,21 @@ Orbitron is very wide, so heading sizes step up per breakpoint; "HERNANDEZ" and 
 
 ## Components (classes in `index.css`)
 
-- **Page background:** pink, cyan, and purple radial glows over the base color, fixed while scrolling. Hero adds a faint purple "cyberspace" grid.
-- **`y2k-panel`:** frosted glossy plastic: translucent white, 1px white border, inner top highlight, soft purple shadow, background blur, 28px radius. Used for project entries, About, Skills groups, badges, Experience entries, the intro text, the lightbox.
-- **`y2k-button`:** glossy bubble pill: bubblegum gradient (pink, lavender, cyan), white gloss on the top half, pink glow, dark text. `y2k-button-chrome` is the silver version. At least 48px tall.
+- **Page background:** blue, cyan, and violet radial glows over the base color, fixed while scrolling. Hero adds a faint blue-violet "cyberspace" grid.
+- **`y2k-panel`:** frosted glossy plastic: translucent white, 1px white border, inner top highlight, soft blue shadow, background blur, 28px radius. Used for project entries, About, Skills groups, badges, Experience entries, the intro text, the lightbox.
+- **`y2k-button`:** glossy bubble pill: sky-to-aqua gradient (sky blue, periwinkle, aqua), white gloss on the top half, electric-blue glow, dark text. `y2k-button-chrome` is the silver version. At least 48px tall.
 - **`y2k-pill`:** small glossy tag for tech and skill names.
 - **`y2k-orb`:** iridescent sphere: decorative orbs in the Hero and Contact, logo mark, badge icons, timeline markers.
-- **`y2k-iridescent`:** the bubblegum gradient block (Contact panel), dark text.
+- **`y2k-iridescent`:** the sky-to-aqua gradient block (Contact panel), dark text.
 - **`chrome-rule` / `y2k-line`:** chrome-to-neon divider above each section; neon gradient timeline line.
 - **Sparkles:** four-point star SVG (`Sparkle` in `icons.tsx`), decorative, `aria-hidden`.
-- **Section header:** chrome rule, the number in a glossy bubble, chrome title, a pink sparkle.
+- **Section header:** chrome rule, the number in a glossy bubble, chrome title, a blue sparkle.
 - **Project entry:** `y2k-panel` with a number pill, an "In progress" highlight pill with a sparkle, Orbitron title, description, tech pills, photos, diagram.
 - **Certifications and awards:** each item is a frosted badge with a small orb.
 - **Experience:** neon gradient line with an orb per job; each job in a `y2k-panel`, dates in a highlight pill.
-- **Contact:** big `y2k-iridescent` block with an orb and sparkle; links have dark underlines and a dark focus ring (pink ones would not show on the gradient).
-- **Links:** `link-underline`: pink wavy underline, neon glow on hover.
-- **Architecture diagram:** `<details>` with rounded boxes; built steps glossy with a pink glow, planned steps dashed plus the word "(planned)".
+- **Contact:** big `y2k-iridescent` block with an orb and sparkle; links have dark underlines and a dark focus ring (blue ones would not show on the gradient).
+- **Links:** `link-underline`: electric-blue wavy underline, neon glow on hover.
+- **Architecture diagram:** `<details>` with rounded boxes; built steps glossy with a blue glow, planned steps dashed plus the word "(planned)".
 - **Icons:** SVG only, never emoji, inlined in `components/icons.tsx` (Lucide paths, ISC license). Decorative icons get `aria-hidden="true"`.
 - **Focus:** 3px solid `accent`, offset 3px; it follows the rounded shapes.
 - **Favicon and link-preview image:** iridescent orb with "NH"; the preview image uses Orbitron, chrome text, orbs, and glossy pills.
@@ -90,7 +90,7 @@ Orbitron is very wide, so heading sizes step up per breakpoint; "HERNANDEZ" and 
 
 All motion is pure CSS in `index.css`: no animation library, no JavaScript. Every animation sits behind `prefers-reduced-motion: no-preference`.
 
-- **Buttons:** springy lift and grow on hover with a pulsing pink glow (only while hovered), squish on click.
+- **Buttons:** springy lift and grow on hover with a pulsing electric-blue glow (only while hovered), squish on click.
 - **Sparkles:** twinkle 5 times after load, then stay still (no endless blinking).
 - **Orbs:** drift slowly up and down (decorative, loops; off under reduced motion).
 - **Hero:** children float up one after another with a slight overshoot (`stagger`).
@@ -116,7 +116,7 @@ All motion is pure CSS in `index.css`: no animation library, no JavaScript. Ever
 
 - Matrix green, terminal or glitch aesthetics, hacker stock imagery.
 - Emoji used as icons.
-- Neon pink or cyan as body-size text on the light background (fails contrast). Use `accent`, `signal`, or dark text on neon.
+- Electric blue `#2F6BFF` or cyan as body-size text on the light background (fails or is marginal). Pink of any kind (removed at the user's request). Use `accent`, `signal`, or dark text on neon.
 - Endless blinking or flashing. Sparkles stop after a few twinkles.
 - Raw hex or Tailwind palette classes inside components.
 - Skill bars or percentage meters. Carousels or autoplay.

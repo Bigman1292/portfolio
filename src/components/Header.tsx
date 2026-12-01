@@ -32,7 +32,7 @@ function Header() {
   }, [])
 
   return (
-    <header className="border-b border-(--panel-border) bg-(--panel) shadow-[0_8px_30px_-18px_var(--neon-purple)] backdrop-blur-md md:sticky md:top-0 md:z-10">
+    <header className="border-b border-(--panel-border) bg-(--panel) shadow-[0_8px_30px_-18px_var(--neon-violet)] backdrop-blur-md md:sticky md:top-0 md:z-10">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-3">
         <a href="#top" className="flex items-center gap-2 font-display text-sm font-bold tracking-wider uppercase">
           <span aria-hidden="true" className="y2k-orb size-5 animate-none" />
@@ -40,7 +40,7 @@ function Header() {
         </a>
         <div className="flex items-center gap-3">
           <nav aria-label="Main">
-            {/* Y2K nav: soft pill on hover, glossy cyan/pink pill for the current section. */}
+            {/* Y2K nav: soft pill on hover, glowing cyan pill for the current section. */}
             <ul className="flex flex-wrap gap-1 text-sm font-bold">
               {links.map((link) => (
                 <li key={link.href}>

@@ -42,7 +42,7 @@ function Gallery({ images }: { images: ProjectImage[] }) {
                 href={image.full}
                 aria-haspopup="dialog"
                 onClick={(event) => open(event, image)}
-                className="group block cursor-zoom-in overflow-hidden rounded-2xl border-2 border-(--panel-border) shadow-[0_10px_24px_-12px_var(--neon-purple)] transition hover:shadow-[0_0_26px_var(--neon-pink)] motion-safe:hover:-translate-y-1"
+                className="group block cursor-zoom-in overflow-hidden rounded-2xl border-2 border-(--panel-border) shadow-[0_10px_24px_-12px_var(--neon-violet)] transition hover:shadow-[0_0_26px_var(--neon-blue)] motion-safe:hover:-translate-y-1"
               >
                 <img
                   src={image.thumb}
