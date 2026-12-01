@@ -28,7 +28,7 @@ function Hud() {
       <span className="hud-corner bottom-3 left-3 border-b-2 border-l-2" />
       <span className="hud-corner right-3 bottom-3 border-r-2 border-b-2" />
       <p className="hud-readout absolute bottom-4 left-5 hidden sm:block md:left-10">
-        LAT 38.83°N · LON 77.31°W · FAIRFAX, VA · SIGNAL OK
+        LAT 38.83°N · LON 77.31°W · FAIRFAX, VA
       </p>
     </div>
   )
@@ -61,11 +61,10 @@ function Header() {
           height={893}
           loading="lazy"
           decoding="async"
-          className="absolute right-6 bottom-0 hidden h-56 w-auto sm:block md:right-12 md:h-64"
+          className="absolute right-6 bottom-0 hidden h-44 w-auto sm:block md:right-12 md:h-56"
         />
         <div className="relative px-5 pt-8 pb-12 md:px-10 md:pt-12 md:pb-14">
-          <p className="sticker">IT + Cybersecurity @ George Mason</p>
-          <h1 className="logo-text mt-5 text-4xl sm:text-6xl md:text-7xl">
+          <h1 className="logo-text text-4xl sm:text-6xl md:text-7xl">
             Nicholas
             <br />
             Hernandez

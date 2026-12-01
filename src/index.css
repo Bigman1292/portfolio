@@ -314,21 +314,6 @@
       0 -3px 0 #0b3a8c, 0 3px 0 #0b3a8c, -3px 0 0 #0b3a8c, 3px 0 0 #0b3a8c,
       5px 5px 0 #0b3a8c, 7px 7px 0 #0b3a8c, 9px 9px 0 #0b2a66, 12px 12px 14px rgb(3 11 36 / 0.45);
   }
-  .sticker {
-    display: inline-block;
-    transform: rotate(-2deg);
-    border: 2px solid #ffffff;
-    border-radius: 9999px;
-    background: #ffcc33; /* gold sticker, dark text 11.4:1 */
-    color: #0b1a3a;
-    padding: 0.25rem 0.875rem;
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    box-shadow: 0 4px 0 rgb(11 26 58 / 0.35);
-  }
   /* Lime scrolling ticker. Text is dark on lime (11.4:1 or more). */
   .ticker {
     display: flex;

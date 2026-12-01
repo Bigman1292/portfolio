@@ -31,7 +31,7 @@ Full Y2K **brings back rounded shapes** (bubble buttons, pills, rounded panels).
 
 One framed page (`.site-frame`, max-w-6xl) floating over a sky:
 
-1. **Banner** (`header`): blue gradient with radar rings, the server-rack render standing at the bottom right (hidden on phones), a gold sticker "IT + Cybersecurity @ George Mason", and the name as a chunky outlined, extruded, skewed logo (the page's `h1`).
+1. **Banner** (`header`): blue gradient with radar rings, the server-rack render standing at the bottom right (hidden on phones), and the name as a chunky outlined, extruded, skewed logo (the page's `h1`).
 2. **Ticker:** lime bar with scrolling text (internships, certs, InfraSentry). Pauses on hover and focus, and has a "Pause ticker" button (WCAG 2.2.2). Under reduced motion it does not move and the button is hidden.
 3. **Nav bar:** glossy lime pill links (About, Projects, Skills, Certifications, Experience, Contact, Résumé), aqua on hover, plus the theme toggle. Not sticky (the banner is tall); the old scroll-spy highlight was removed because a non-sticky nav cannot show it.
 4. **Three columns** on large screens (`lg:grid-cols-[14rem_minmax(0,1fr)_15rem]`), stacked on phones. DOM order is main, left rail, right rail, so phones and screen readers get the main content first:
@@ -58,7 +58,7 @@ The theme starts from the visitor's OS setting; the header toggle overrides it a
 | `border` | `#C2CDE6` | `#22346B` | Planned-step dashes |
 | `accent` | `#1D4ED8` | `#7DB4FF` | Links, "Architecture" toggle, focus ring, list markers |
 | `signal` / `signal-foreground` | `#1E40AF` / `#FFFFFF` | `#00E5FF` / `#030B24` | Project number pills |
-| `highlight` / `highlight-foreground` | `#00E5FF` / `#0B1A3A` | `#00E5FF` / `#030B24` | Hero sticker, "In progress" pills, dates, current nav item |
+| `highlight` / `highlight-foreground` | `#00E5FF` / `#0B1A3A` | `#00E5FF` / `#030B24` | "In progress" pills, dates, current nav item |
 | Effects (CSS variables only) | | | `--neon-blue` (`#2F6BFF`), `--neon-cyan`, `--neon-violet`, `--panel`, `--panel-border`, `--blob-*`, `--chrome` |
 
 Buttons and the Contact block are light sky-blue/chrome objects in both themes, so their text is always dark `#0B1A3A` (`--button-ink`).
@@ -83,7 +83,7 @@ Orbitron is very wide, so heading sizes step up per breakpoint; "HERNANDEZ" and 
 - **`site-frame`:** the framed page: 3px light-blue border, white outer ring, 50% white (light) / navy (dark) glass, 20px radius.
 - **`panel` / `panel-title` / `panel-body`:** the 2000s "window": light-blue border and inner white ring, glossy title bar with a hard gel highlight at 50%, Orbitron uppercase title with a sparkle, dashed inner border. Used by every `Section` and widget, so it works in any column.
 - **`subpanel`:** lighter inner box inside a window (project entries, certification items, Experience entries, lightbox).
-- **`banner` / `logo-text` / `sticker`:** blue banner with radar rings; the name in white Orbitron 900 with an 8-direction navy outline and a stepped navy extrusion (text-shadow), skewed 8 degrees; a gold rotated sticker.
+- **`banner` / `logo-text`:** blue banner with radar rings; the name in white Orbitron 900 with an 8-direction navy outline and a stepped navy extrusion (text-shadow), skewed 8 degrees. (The gold sticker above the name was removed at the user's request, 2026-12-01.)
 - **`ticker`:** lime gel bar; `ticker-track` holds the text twice for a seamless loop (the copy is `aria-hidden`).
 - **`navbar` / `nav-pill`:** glossy lime pills with dark text, aqua on hover, at least 36px tall.
 - **Widgets (`Widgets.tsx`):** System status (green "online" light, status, studies, graduation, region), Changelog (real dated entries plus a "Next" line).
@@ -97,9 +97,9 @@ Orbitron is very wide, so heading sizes step up per breakpoint; "HERNANDEZ" and 
 - **Focus:** 3px solid `accent`, offset 3px.
 - **Favicon and link-preview image:** unchanged from `style-y2k`.
 
-**Contrast (checked 2026-12-01 with a script):** light: text on panels 15.2, muted 7.5, links 5.9, title-bar text 6.6, dark text on lime ticker 11.4 and lime pills 13.1, dark text on the gold sticker 11.4, white logo on the banner 4.5 (large, plus a navy outline). Dark: text 13.8, muted 8.7, links 7.2, white title-bar text 6.7.
+**Contrast (checked 2026-12-01 with a script):** light: text on panels 15.2, muted 7.5, links 5.9, title-bar text 6.6, dark text on lime ticker 11.4 and lime pills 13.1, white logo on the banner 4.5 (large, plus a navy outline). Dark: text 13.8, muted 8.7, links 7.2, white title-bar text 6.7.
 
-- **Banner HUD (`Hud` in `Header.tsx`):** a radar beam (`.radar-sweep`, conic gradient) sweeping over the banner's rings, three pulsing blips, white HUD corner brackets, and a coordinate readout "LAT 38.83°N · LON 77.31°W · FAIRFAX, VA · SIGNAL OK" (George Mason's Fairfax campus) on a navy backing (`.hud-readout`, 8:1 or more). All decorative.
+- **Banner HUD (`Hud` in `Header.tsx`):** a radar beam (`.radar-sweep`, conic gradient) sweeping over the banner's rings, three pulsing blips, white HUD corner brackets, and a coordinate readout "LAT 38.83°N · LON 77.31°W · FAIRFAX, VA" (George Mason's Fairfax campus) on a navy backing (`.hud-readout`, 8:1 or more). All decorative.
 - **Spinning models (`.spin-sprite`):** the drone (Welcome window) and satellite (right sky) are 24-frame turntable sprites (`*-spin.webp`, from `SPIN` in `render_models.py`). The strip steps across a one-frame box with CSS `steps(24)`; frame 0 is the chosen angle, shown still under reduced motion. Drone 3s per turn, satellite 9s. Float runs on a wrapper, spin on the strip, so the two transforms never collide.
 - **Mission patches (`MissionPatch.tsx`):** an original embroidered-style patch per project (navy disc, gold rim, stitched rings, name over the top and motto under the bottom on `textPath`, cyan icon). Data in `projects.ts` (`patch: { name, motto, icon }`). Decorative (`aria-hidden`); floated right in each project entry.
 - **Hazard stripes (`.hazard`):** gold and navy diagonal stripes across the top of in-progress projects, marching sideways.
