@@ -44,6 +44,10 @@ def remove_logo(texture):
 
 TEXTURE_FIXES = {"rack": remove_logo}
 
+# Models rendered as turntable sprite sheets instead of stills: name -> (frame width px, frames).
+# The site steps through the frames with CSS (.spin-sprite in index.css), which hardcodes 24 frames.
+SPIN = {"drone": (360, 24), "satellite": (480, 24)}
+
 COMPONENT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 
@@ -155,7 +159,14 @@ def rotation(yaw, pitch, roll):
     return rz @ rx @ ry
 
 
-def render(model, width, yaw, pitch, roll, supersample=3):
+def projected_bounds(pos, yaw, pitch, roll):
+    v = pos @ rotation(yaw, pitch, roll).T
+    flat = v[..., :2].reshape(-1, 2)
+    return flat.min(0), flat.max(0)
+
+
+def render(model, width, yaw, pitch, roll, supersample=3, bounds=None):
+    """bounds=(lo, hi) fixes the framing (spin frames must all share one); otherwise the image is cropped tight."""
     pos, color, tex, uv, textures = model
     v = pos @ rotation(yaw, pitch, roll).T  # view space: x right, y up, z toward the viewer
 
@@ -170,7 +181,7 @@ def render(model, width, yaw, pitch, roll, supersample=3):
     spec = 0.22 * np.clip(n @ half, 0, None) ** 30
 
     # Fit the model into the image with a small margin.
-    lo, hi = v[..., :2].reshape(-1, 2).min(0), v[..., :2].reshape(-1, 2).max(0)
+    lo, hi = bounds if bounds is not None else projected_bounds(pos, yaw, pitch, roll)
     span = hi - lo
     size_w = width * supersample
     scale = size_w * 0.94 / span[0]
@@ -217,11 +228,26 @@ def render(model, width, yaw, pitch, roll, supersample=3):
         alpha[ya:yb, xa:xb][hit] = 1.0
 
     img = Image.fromarray(np.dstack([rgb * 255, alpha * 255]).astype(np.uint8), "RGBA")
-    img = img.crop(img.getbbox())
+    if bounds is None:
+        img = img.crop(img.getbbox())
     # Downscale with premultiplied alpha, so edges do not get dark fringes.
     out_w = width
     out_h = max(1, round(img.height * width / img.width))
     return img.convert("RGBa").resize((out_w, out_h), Image.LANCZOS).convert("RGBA")
+
+
+def spin_sheet(model, frame_width, frames, yaw, pitch, roll):
+    """A turntable sprite: `frames` views 360/frames degrees apart, side by side, all framed alike.
+    Frame 0 is the model's chosen angle, so it doubles as the still image under reduced motion."""
+    angles = [yaw + 360 * i / frames for i in range(frames)]
+    all_bounds = [projected_bounds(model[0], a, pitch, roll) for a in angles]
+    bounds = (np.min([b[0] for b in all_bounds], axis=0), np.max([b[1] for b in all_bounds], axis=0))
+    shots = [render(model, frame_width, a, pitch, roll, supersample=2, bounds=bounds) for a in angles]
+    sheet = Image.new("RGBA", (frame_width * frames, shots[0].height))
+    for i, shot in enumerate(shots):
+        assert shot.size == shots[0].size  # self-check: every frame has the same size
+        sheet.alpha_composite(shot, (i * frame_width, 0))
+    return sheet
 
 
 def main():
@@ -231,6 +257,13 @@ def main():
         model = load_triangles(SOURCES / f"{name}.glb")
         if name in TEXTURE_FIXES:
             model[4][:] = [TEXTURE_FIXES[name](t) for t in model[4]]
+        if name in SPIN and not preview:
+            frame_width, frames = SPIN[name]
+            sheet = spin_sheet(model, frame_width, frames, yaw, pitch, roll)
+            target = OUT / f"{name}-spin.webp"
+            sheet.save(target, "WEBP", quality=82, method=6)
+            print(f"{name}-spin.webp: {frames} frames of {frame_width}x{sheet.height}, {target.stat().st_size // 1024} KB")
+            continue
         if preview:
             shots = [render(model, 300, angle, pitch, roll, supersample=2) for angle in range(0, 360, 45)]
             sheet = Image.new("RGBA", (4 * 310, 2 * 310), (200, 225, 255, 255))

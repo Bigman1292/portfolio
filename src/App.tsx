@@ -1,5 +1,6 @@
 import About from './components/About'
 import Certifications from './components/Certifications'
+import ClickSparkles from './components/ClickSparkles'
 import CodeBackdrop from './components/CodeBackdrop'
 import Contact from './components/Contact'
 import Experience from './components/Experience'
@@ -9,7 +10,7 @@ import Hero from './components/Hero'
 import Projects from './components/Projects'
 import Skills from './components/Skills'
 import SkyDecor from './components/SkyDecor'
-import { Changelog, StatusWidget } from './components/Widgets'
+import { Changelog, StatusWidget, Terminal } from './components/Widgets'
 
 // 2000s homepage layout: one framed page over a sky, with a left rail, the main column, and a right rail.
 // DOM order is main, left rail, right rail, so phones and screen readers get the main content first;
@@ -24,6 +25,7 @@ function App() {
         Skip to content
       </a>
       <CodeBackdrop />
+      <ClickSparkles />
       <SkyDecor />
       <div className="site-frame mx-auto my-4 max-w-6xl md:my-8">
         <Header />
@@ -40,6 +42,7 @@ function App() {
           </aside>
           <aside aria-label="Status and skills" className="space-y-5 lg:col-start-3 lg:row-start-1">
             <StatusWidget />
+            <Terminal />
             <Skills />
             <Changelog />
           </aside>

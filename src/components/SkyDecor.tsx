@@ -1,5 +1,5 @@
 import jet from '../assets/lowpoly/jet.webp'
-import satellite from '../assets/lowpoly/satellite.webp'
+import satelliteSpin from '../assets/lowpoly/satellite-spin.webp'
 
 // Each render fills the sky margin beside the 72rem frame (minus a gap), so it never hides behind the page.
 const margin = 'w-[calc((100vw-72rem)/2-2rem)] max-w-[420px]'
@@ -19,15 +19,12 @@ function SkyDecor() {
         decoding="async"
         className={`sky-float absolute top-[16%] left-4 -rotate-6 ${margin}`}
       />
-      <img
-        src={satellite}
-        alt=""
-        width={900}
-        height={403}
-        loading="lazy"
-        decoding="async"
-        className={`sky-float absolute top-[55%] right-4 rotate-6 [animation-delay:-3s] ${margin}`}
-      />
+      {/* Float on the wrapper, slow spin on the strip inside. */}
+      <div className={`sky-float absolute top-[55%] right-4 [animation-delay:-3s] ${margin}`}>
+        <div className="spin-sprite spin-slow">
+          <img src={satelliteSpin} alt="" width={11520} height={227} loading="lazy" decoding="async" />
+        </div>
+      </div>
     </div>
   )
 }

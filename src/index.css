@@ -138,6 +138,32 @@
     color: #0b1a3a;
   }
 
+  /* Targeting-reticle cursor (public/cursor.svg) for mouse users; the usual cursors where they carry meaning. */
+  @media (pointer: fine) {
+    html {
+      cursor: url("/cursor.svg") 16 16, crosshair;
+    }
+    a,
+    button,
+    summary,
+    label {
+      cursor: pointer;
+    }
+    input,
+    textarea {
+      cursor: text;
+    }
+  }
+
+  /* "Pause animations" button (header): stops every looping animation (WCAG 2.2.2). Scroll reveals are
+     switched off instead of paused, so nothing is left half-hidden. Click sparks finish so they can clean up. */
+  html[data-motion="off"] *:not(.click-spark) {
+    animation-play-state: paused !important;
+  }
+  html[data-motion="off"] .reveal {
+    animation: none !important;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
@@ -170,6 +196,40 @@
 @keyframes ticker {
   to {
     transform: translateX(-50%);
+  }
+}
+@keyframes radar-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes blip {
+  0%,
+  60%,
+  100% {
+    opacity: 0.15;
+    scale: 0.6;
+  }
+  70% {
+    opacity: 1;
+    scale: 1.2;
+  }
+}
+@keyframes sprite {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes hazard {
+  to {
+    background-position: 28.28px 0; /* one stripe period along x (20px / cos 45deg): a seamless loop */
+  }
+}
+@keyframes spark {
+  to {
+    translate: var(--dx) var(--dy);
+    scale: 0.2;
+    opacity: 0;
   }
 }
 @keyframes glow-pulse {
@@ -281,15 +341,6 @@
     width: max-content;
     white-space: nowrap;
   }
-  .ticker-button {
-    flex-shrink: 0;
-    border: 1px solid #4d7c0f;
-    border-radius: 9999px;
-    background: #ffffff;
-    padding: 0.125rem 0.625rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-  }
   .navbar {
     display: flex;
     flex-wrap: wrap;
@@ -328,6 +379,137 @@
     border-radius: 9999px;
     background: #22c55e;
     box-shadow: 0 0 10px #22c55e;
+  }
+
+  /* ---------- Banner radar and HUD ---------- */
+  /* Sweeping beam centered on the banner's rings (80% 55%, see .banner). */
+  .radar-sweep {
+    position: absolute;
+    left: 80%;
+    top: 55%;
+    width: 56rem;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 9999px;
+    background: conic-gradient(
+      transparent 0deg 285deg,
+      rgb(160 255 245 / 0.05) 285deg,
+      rgb(160 255 245 / 0.3) 358deg,
+      rgb(225 255 252 / 0.75) 360deg
+    );
+    mask-image: radial-gradient(circle, black 55%, transparent 71%);
+  }
+  .radar-blip {
+    position: absolute;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px;
+    background: #a0fff5;
+    box-shadow: 0 0 12px #a0fff5;
+  }
+  .hud-corner {
+    position: absolute;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-color: rgb(255 255 255 / 0.75);
+  }
+  /* White text on a navy backing: 8:1 or more over any part of the banner gradient. */
+  .hud-readout {
+    border-radius: 0.25rem;
+    background: rgb(11 26 58 / 0.7);
+    padding: 0.125rem 0.5rem;
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* ---------- Turntable sprites (spinning 3D models) ---------- */
+  /* A box one frame wide; the 24-frame strip inside steps across it. The 24 matches SPIN in
+     scripts/render_models.py. Frame 0 is the model's best angle, shown still under reduced motion. */
+  .spin-sprite {
+    overflow: hidden;
+  }
+  .spin-sprite > img {
+    max-width: none;
+    width: 2400%;
+    height: auto;
+  }
+
+  /* ---------- Hazard stripes (in-progress projects) ---------- */
+  .hazard {
+    height: 0.625rem;
+    background: repeating-linear-gradient(-45deg, #ffcc33 0 10px, #0b1a3a 10px 20px);
+  }
+
+  /* ---------- Mission patches (MissionPatch.tsx) ---------- */
+  .patch-bg {
+    fill: #0b1a3a;
+  }
+  .patch-rim {
+    fill: none;
+    stroke: #ffcc33;
+  }
+  .patch-stitch {
+    fill: none;
+    stroke: #ffe08a;
+    stroke-dasharray: 3 3;
+  }
+  .patch-text {
+    fill: #ffffff;
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  .patch-icon {
+    fill: none;
+    stroke: #00e5ff;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ---------- Visitor terminal (Widgets.tsx) ---------- */
+  /* Light text on deep navy in both themes: 9:1 or more. */
+  .terminal {
+    border-radius: 0.5rem;
+    background: #030b24;
+    color: #d6e8ff;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+  .terminal-prompt {
+    color: #00e5ff;
+  }
+  .terminal a {
+    color: #7db4ff;
+    text-decoration: underline;
+  }
+  .terminal input {
+    background: transparent;
+    color: #ffffff;
+  }
+  .terminal :focus-visible {
+    outline-color: #00e5ff; /* the default blue ring is too dark on navy */
+  }
+
+  /* ---------- Click sparkles (ClickSparkles.tsx) ---------- */
+  .click-spark {
+    position: fixed;
+    z-index: 60;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin: -0.375rem 0 0 -0.375rem;
+    pointer-events: none;
+    background: #00e5ff;
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    animation: spark 650ms ease-out forwards;
+  }
+  .click-spark-1 {
+    background: #2f6bff;
+  }
+  .click-spark-2 {
+    background: #ffcc33;
   }
 
   /* ---------- Y2K pieces carried over ---------- */
@@ -492,14 +674,33 @@
       transform: translateY(-1px);
     }
 
-    /* Ticker scrolls left forever; it pauses on hover, on keyboard focus inside it, or with its button. */
+    /* Ticker scrolls left forever; it pauses on hover and with the header's "Pause animations" button. */
     .ticker-track {
       animation: ticker 40s linear infinite;
     }
-    .ticker:hover .ticker-track,
-    .ticker:focus-within .ticker-track,
-    .ticker[data-paused="true"] .ticker-track {
+    .ticker:hover .ticker-track {
       animation-play-state: paused;
+    }
+
+    /* Banner radar: the beam sweeps, blips flash as it passes. */
+    .radar-sweep {
+      animation: radar-spin 5s linear infinite;
+    }
+    .radar-blip {
+      animation: blip 5s ease-out infinite;
+    }
+
+    /* Spinning 3D models: step through the 24 frames. */
+    .spin-sprite > img {
+      animation: sprite 3s steps(24) infinite;
+    }
+    .spin-slow > img {
+      animation-duration: 9s;
+    }
+
+    /* Hazard stripes march sideways. */
+    .hazard {
+      animation: hazard 1.6s linear infinite;
     }
 
     /* Sparkles twinkle a few times after load, then stay still (no endless blinking). */

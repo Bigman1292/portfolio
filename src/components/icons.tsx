@@ -67,6 +67,18 @@ export const ArrowLeftIcon = () => (
   </Icon>
 )
 
+export const PauseIcon = () => (
+  <Icon>
+    <path d="M8 5v14M16 5v14" />
+  </Icon>
+)
+
+export const PlayIcon = () => (
+  <Icon>
+    <path d="M7 4.5v15l12-7.5Z" />
+  </Icon>
+)
+
 export const ArrowDownIcon = () => (
   <Icon>
     <path d="M12 5v14M19 12l-7 7-7-7" />

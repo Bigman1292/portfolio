@@ -1,6 +1,5 @@
-import { useState } from 'react'
 import rack from '../assets/lowpoly/rack.webp'
-import ThemeToggle from './ThemeToggle'
+import ThemeToggle, { MotionToggle } from './ThemeToggle'
 
 const links = [
   { href: '#about', label: 'About' },
@@ -15,21 +14,36 @@ const links = [
 const tickerText =
   'Welcome to my corner of the web /// Open to Summer 2027 internships /// Security+ · Network+ · A+ · GFACT /// Now building: InfraSentry, signed sensor telemetry in Go /// '
 
-// Scrolling ticker. Moving content needs a way to stop it (WCAG 2.2.2): it pauses on hover and focus,
-// and the button pauses it for good. Under reduced motion it never moves, so the button is hidden.
-function Ticker() {
-  const [paused, setPaused] = useState(false)
+// Banner decoration: a fighter-jet style HUD. Radar beam and blips over the rings, corner brackets,
+// and a coordinate readout (George Mason's Fairfax campus). All decorative.
+function Hud() {
   return (
-    <div className="ticker" data-paused={paused}>
+    <div aria-hidden="true">
+      <div className="radar-sweep" />
+      <span className="radar-blip top-[30%] left-[70%]" />
+      <span className="radar-blip top-[72%] left-[88%] [animation-delay:-2.2s]" />
+      <span className="radar-blip top-[22%] left-[92%] [animation-delay:-3.6s]" />
+      <span className="hud-corner top-3 left-3 border-t-2 border-l-2" />
+      <span className="hud-corner top-3 right-3 border-t-2 border-r-2" />
+      <span className="hud-corner bottom-3 left-3 border-b-2 border-l-2" />
+      <span className="hud-corner right-3 bottom-3 border-r-2 border-b-2" />
+      <p className="hud-readout absolute bottom-4 left-5 hidden sm:block md:left-10">
+        LAT 38.83°N · LON 77.31°W · FAIRFAX, VA · SIGNAL OK
+      </p>
+    </div>
+  )
+}
+
+// Scrolling ticker. It pauses on hover; the header's "Pause animations" button stops it (WCAG 2.2.2).
+function Ticker() {
+  return (
+    <div className="ticker">
       <div className="min-w-0 flex-1 overflow-hidden">
         <p className="ticker-track font-display text-xs font-bold tracking-wider uppercase">
           <span>{tickerText}</span>
           <span aria-hidden="true">{tickerText}</span>
         </p>
       </div>
-      <button type="button" onClick={() => setPaused(!paused)} className="ticker-button motion-reduce:hidden">
-        {paused ? 'Play ticker' : 'Pause ticker'}
-      </button>
     </div>
   )
 }
@@ -38,6 +52,7 @@ function Header() {
   return (
     <header>
       <div className="banner">
+        <Hud />
         {/* Server rack standing at the bottom-right of the banner (decorative). Lazy: phones hide it, so skip the download. */}
         <img
           src={rack}
@@ -48,7 +63,7 @@ function Header() {
           decoding="async"
           className="absolute right-6 bottom-0 hidden h-56 w-auto sm:block md:right-12 md:h-64"
         />
-        <div className="relative px-5 py-8 md:px-10 md:py-12">
+        <div className="relative px-5 pt-8 pb-12 md:px-10 md:pt-12 md:pb-14">
           <p className="sticker">IT + Cybersecurity @ George Mason</p>
           <h1 className="logo-text mt-5 text-4xl sm:text-6xl md:text-7xl">
             Nicholas
@@ -68,7 +83,10 @@ function Header() {
             </li>
           ))}
         </ul>
-        <ThemeToggle />
+        <div className="flex gap-2">
+          <ThemeToggle />
+          <MotionToggle />
+        </div>
       </nav>
     </header>
   )

@@ -6,6 +6,12 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // Build date shown in the footer ("Last updated"). Declared for TypeScript in src/build-info.d.ts.
+  define: {
+    __BUILD_DATE__: JSON.stringify(
+      new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+    ),
+  },
   build: {
     // Two pages: the site, and the 404 page CloudFront serves for missing paths (set up in Phase 3).
     rolldownOptions: {

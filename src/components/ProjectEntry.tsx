@@ -2,11 +2,16 @@ import type { Project } from '../projects'
 import Architecture from './Architecture'
 import Gallery from './Gallery'
 import { Sparkle } from './icons'
+import MissionPatch from './MissionPatch'
 
-// One project as a frosted, glossy Y2K panel.
+// One project as a frosted, glossy Y2K panel: hazard stripes if still in progress, a mission patch on the right.
 function ProjectEntry({ project, index }: { project: Project; index: number }) {
   return (
-    <li className="reveal subpanel p-6 md:p-8">
+    <li className="reveal subpanel flow-root overflow-hidden p-6 md:p-8">
+      {project.status === 'in-progress' && (
+        <div aria-hidden="true" className="hazard -mx-6 -mt-6 mb-5 md:-mx-8 md:-mt-8 md:mb-6" />
+      )}
+      <MissionPatch patch={project.patch} className="float-right mb-3 ml-4 size-20 md:size-24" />
       <div className="flex flex-wrap items-center gap-3">
         <span className="rounded-full bg-signal px-3 py-0.5 font-display text-sm font-bold text-signal-foreground">
           {String(index + 1).padStart(2, '0')}

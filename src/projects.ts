@@ -11,6 +11,9 @@ import boss from './assets/game-server/boss.webp';
 export type FlowStep = { label: string; detail?: string; planned?: boolean };
 export type Flow = { title: string; steps: FlowStep[] };
 // width/height are the thumb file's real pixel size, so the browser reserves the right space (no layout shift).
+export type PatchIcon = 'shield' | 'cloud' | 'server' | 'target' | 'network';
+// Mission patch (MissionPatch.tsx): short name on the top arc, motto on the bottom arc, icon in the middle.
+export type Patch = { name: string; motto: string; icon: PatchIcon };
 export type ProjectImage = { thumb: string; full: string; width: number; height: number; alt: string; caption: string };
 
 export type Project = {
@@ -19,6 +22,7 @@ export type Project = {
   description: string;
   technologies: string[];
   status: 'complete' | 'in-progress';
+  patch: Patch;
   githubUrl?: string;
   liveUrl?: string;
   architecture?: Flow[];
@@ -28,6 +32,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'infrasentry',
+    patch: { name: 'InfraSentry', motto: 'Signed · Verified', icon: 'shield' },
     title: 'InfraSentry',
     // Built vs planned follows the repo's docs/portfolio/diagram.mmd.
     description: 'Secure infrastructure monitoring for server racks. Temperature, humidity, water-leak, door/tamper, and motion sensors are wired and bench-verified on an ESP32-S3. A Go message layer handles Ed25519 signing and verification with replay protection (verified with about 4.9 million fuzz inputs), and the ingest gateway built on it rejects bad messages and fails closed. Next: signing in firmware, TimescaleDB storage, anomaly detection, and alerts.',
@@ -83,6 +88,7 @@ export const projects: Project[] = [
   },
   {
     id: 'portfolio-site',
+    patch: { name: 'Portfolio', motto: 'No stored keys', icon: 'cloud' },
     title: 'Portfolio Website on AWS',
     description: 'A static React and TypeScript site served from a private S3 bucket through CloudFront, with Route 53 DNS and AWS WAF. GitHub Actions deploys it with short-lived OIDC credentials instead of stored access keys, and strict security headers include a Content Security Policy.',
     technologies: ['React', 'TypeScript', 'Amazon S3', 'CloudFront', 'GitHub Actions', 'OIDC'],
@@ -111,6 +117,7 @@ export const projects: Project[] = [
   },
   {
     id: 'game-server',
+    patch: { name: 'Game server', motto: '500+ users', icon: 'server' },
     title: 'Multiplayer Game Server',
     description: 'Administer a Linux-hosted PaperMC server for more than 500 unique users, managing plugins, permissions, and access control. Wrote custom Java plugins backed by MySQL, and resolved latency spikes of up to 5,000 ms using the Spark profiler.',
     technologies: ['Java', 'MySQL', 'PaperMC', 'Linux', 'Spark profiler'],
@@ -129,6 +136,7 @@ export const projects: Project[] = [
   },
   {
     id: 'cyber-lab',
+    patch: { name: 'Home lab', motto: 'Recon · Detect', icon: 'target' },
     title: 'Cybersecurity Home Lab',
     description: 'Two-VM VMware lab (Kali Linux attacker, Ubuntu Server target) on an isolated subnet for reconnaissance and traffic analysis with Nmap and Wireshark. Deployed a Wazuh SIEM and built an SSH brute-force detection mapped to MITRE ATT&CK T1110.',
     technologies: ['VMware', 'Kali Linux', 'Nmap', 'Wireshark', 'Wazuh', 'MITRE ATT&CK'],
@@ -136,6 +144,7 @@ export const projects: Project[] = [
   },
   {
     id: 'cisco-lab',
+    patch: { name: 'Cisco labs', motto: 'Route · Switch', icon: 'network' },
     title: 'Cisco Networking Labs',
     description: 'Two years of Cisco Networking Academy labs (2022–2024) on physical Cisco IOS switches and routers and in Packet Tracer: VLANs, 802.1Q trunking, STP, static routing, NAT, ACLs, DHCP, and DNS. Hardened management access by replacing Telnet with SSH, and earned 14 dual-enrollment college credits.',
     technologies: ['Cisco IOS', 'Packet Tracer', 'VLANs', 'NAT', 'ACLs', 'SSH'],

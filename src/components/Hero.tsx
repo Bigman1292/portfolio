@@ -1,7 +1,7 @@
-import drone from '../assets/lowpoly/drone.webp'
+import droneSpin from '../assets/lowpoly/drone-spin.webp'
 import { Sparkle } from './icons'
 
-// The welcome window at the top of the center column. The low-poly drone is the "mascot".
+// The welcome window at the top of the center column. The spinning low-poly drone is the "mascot".
 function Hero() {
   return (
     <section aria-labelledby="welcome-heading" className="panel">
@@ -10,14 +10,12 @@ function Hero() {
         Welcome to my portfolio!
       </h2>
       <div className="panel-body flow-root">
-        <img
-          src={drone}
-          alt=""
-          width={640}
-          height={318}
-          decoding="async"
-          className="sky-float float-right mb-2 ml-4 w-40 sm:w-56"
-        />
+        {/* Float on the wrapper, spin on the strip inside: two animations, two elements. */}
+        <div aria-hidden="true" className="sky-float float-right mb-2 ml-4 w-40 sm:w-56">
+          <div className="spin-sprite">
+            <img src={droneSpin} alt="" width={8640} height={180} decoding="async" />
+          </div>
+        </div>
         <p className="text-lg leading-relaxed">
           I’m Nicholas, an Information Technology student at George Mason University concentrating in
           Cybersecurity. Security+, Network+, A+, and GFACT certified. Interested in networking, cloud, security,

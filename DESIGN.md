@@ -99,11 +99,23 @@ Orbitron is very wide, so heading sizes step up per breakpoint; "HERNANDEZ" and 
 
 **Contrast (checked 2026-12-01 with a script):** light: text on panels 15.2, muted 7.5, links 5.9, title-bar text 6.6, dark text on lime ticker 11.4 and lime pills 13.1, dark text on the gold sticker 11.4, white logo on the banner 4.5 (large, plus a navy outline). Dark: text 13.8, muted 8.7, links 7.2, white title-bar text 6.7.
 
+- **Banner HUD (`Hud` in `Header.tsx`):** a radar beam (`.radar-sweep`, conic gradient) sweeping over the banner's rings, three pulsing blips, white HUD corner brackets, and a coordinate readout "LAT 38.83°N · LON 77.31°W · FAIRFAX, VA · SIGNAL OK" (George Mason's Fairfax campus) on a navy backing (`.hud-readout`, 8:1 or more). All decorative.
+- **Spinning models (`.spin-sprite`):** the drone (Welcome window) and satellite (right sky) are 24-frame turntable sprites (`*-spin.webp`, from `SPIN` in `render_models.py`). The strip steps across a one-frame box with CSS `steps(24)`; frame 0 is the chosen angle, shown still under reduced motion. Drone 3s per turn, satellite 9s. Float runs on a wrapper, spin on the strip, so the two transforms never collide.
+- **Mission patches (`MissionPatch.tsx`):** an original embroidered-style patch per project (navy disc, gold rim, stitched rings, name over the top and motto under the bottom on `textPath`, cyan icon). Data in `projects.ts` (`patch: { name, motto, icon }`). Decorative (`aria-hidden`); floated right in each project entry.
+- **Hazard stripes (`.hazard`):** gold and navy diagonal stripes across the top of in-progress projects, marching sideways.
+- **Terminal (`Terminal` in `Widgets.tsx`):** visitors type `help`, `whoami`, `ls`, `projects`, `cd <section>`, `contact`, `resume`, `sudo`, `clear`. Output is plain text rendered by React (never HTML), input capped at 64 characters, history capped at 60 lines. `role="log"` announces output; the input has `aria-label="Terminal command"`. Light text on navy (9:1 or more) with a cyan focus ring.
+- **Clock:** System status shows the current Eastern time, updated every 15 seconds.
+- **Reticle cursor:** `public/cursor.svg` (cyan crosshair with a navy outline and gold center) for mouse users (`pointer: fine`); links and buttons keep the pointer, inputs the text cursor.
+- **Click sparkles (`ClickSparkles.tsx`):** six cyan, blue, and gold stars burst from each mouse click and remove themselves when their 650ms animation ends. Created with CSSOM style writes, which a strict CSP allows. Off for keyboard clicks, under reduced motion, and while animations are paused.
+- **Pause animations (`MotionToggle` in `ThemeToggle.tsx`):** button next to the theme toggle; sets `data-motion="off"` on `<html>`, which pauses every looping animation (WCAG 2.2.2) and switches scroll reveals off so nothing stays hidden. Remembered in `localStorage` and applied before first paint by `public/theme.js`. It replaced the ticker's own pause button.
+- **Last updated:** the footer shows the build date, injected by `define: { __BUILD_DATE__ }` in `vite.config.ts` (declared in `src/build-info.d.ts`).
+
 ## Motion
 
 All motion is pure CSS in `index.css`: no animation library. Every animation sits behind `prefers-reduced-motion: no-preference`.
 
-- **Ticker:** scrolls left continuously (40s per loop); pauses on hover, on keyboard focus inside it, or with the "Pause ticker" button. Tested 2026-12-01: moves, the button stops it, reduced motion keeps it still and hides the button.
+- **Ticker:** scrolls left continuously (40s per loop); pauses on hover and with the global "Pause animations" button.
+- **Radar sweep** 5s per turn, **blips** pulse, **spinning models**, **hazard stripes** march: all loop, all stop with "Pause animations" and under reduced motion. Tested 2026-12-01 in Edge: 24 checks pass (spin, radar, pause, reload persistence, terminal commands, typed HTML stays text, sparkles clean up, reduced motion, phone overflow).
 - **Low-poly renders and orbs:** drift slowly up and down (8s).
 - **Buttons:** springy lift with a pulsing blue glow while hovered; nav pills lift 1px.
 - **Sparkles:** twinkle 5 times after load, then stay still.
