@@ -163,6 +163,9 @@
   html[data-motion="off"] .reveal {
     animation: none !important;
   }
+  html[data-motion="off"] .celestial {
+    transition: none !important;
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -422,6 +425,57 @@
     font-family: var(--font-mono);
     font-size: 0.75rem;
     letter-spacing: 0.06em;
+  }
+
+  /* ---------- Sun and moon (SkyDecor.tsx) ---------- */
+  /* Centered in the right-hand sky margin beside the 72rem frame. The theme toggle sets one and raises the
+     other: `transform` carries the sideways drift and `translate` the climb, each with its own easing, so the
+     path curves like a real sunrise. A transition takes its timing from the state it moves *to*. */
+  .celestial {
+    --size: clamp(3.5rem, calc((100vw - 72rem) / 2 - 2.5rem), 6.5rem);
+    position: absolute;
+    top: 6vh;
+    right: calc((100vw - 72rem) / 4 - var(--size) / 2);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 9999px;
+    /* Rising into view: climbs fast, settles slowly, starts just after the other body begins to set.
+       Used only by the motion-safe transition, so reduced motion swaps instantly. */
+    --climb: cubic-bezier(0.2, 0.8, 0.3, 1);
+    --fade: ease-out;
+    --delay: 0.35s;
+  }
+  .celestial-sun {
+    background: radial-gradient(circle at 35% 30%, #fffdf0, #ffe27a 45%, #ffb703 85%);
+    box-shadow:
+      0 0 40px 12px rgb(255 214 90 / 0.55),
+      0 0 120px 40px rgb(255 214 90 / 0.25);
+  }
+  /* Subtle: pale, softly glowing, a few craters, slightly transparent. */
+  .celestial-moon {
+    opacity: 0.85;
+    background:
+      radial-gradient(circle at 62% 38%, rgb(140 160 205 / 0.45) 0 9%, transparent 10%),
+      radial-gradient(circle at 40% 66%, rgb(140 160 205 / 0.35) 0 12%, transparent 13%),
+      radial-gradient(circle at 72% 70%, rgb(140 160 205 / 0.3) 0 6%, transparent 7%),
+      radial-gradient(circle at 35% 30%, #f4f7ff, #cdd8f0 70%, #aebbdc);
+    box-shadow: 0 0 30px 6px rgb(200 220 255 / 0.35);
+  }
+  /* Below the horizon: off the bottom of the screen. The sun waits down-left (it rises from the east),
+     the moon sets down-right (toward the west). Setting accelerates and starts at once. */
+  :root[data-theme="dark"] .celestial-sun,
+  :root:not([data-theme="dark"]) .celestial-moon {
+    translate: 0 95vh;
+    opacity: 0;
+    --climb: cubic-bezier(0.6, 0, 0.85, 0.35);
+    --fade: ease-in;
+    --delay: 0s;
+  }
+  :root[data-theme="dark"] .celestial-sun {
+    transform: translateX(-70%);
+  }
+  :root:not([data-theme="dark"]) .celestial-moon {
+    transform: translateX(70%);
   }
 
   /* ---------- Turntable sprites (spinning 3D models) ---------- */
@@ -701,6 +755,19 @@
     /* Hazard stripes march sideways. */
     .hazard {
       animation: hazard 1.6s linear infinite;
+    }
+
+    /* Theme switch: the sun and moon set and rise, and the whole page cross-fades from night to day
+       (ThemeToggle uses the View Transitions API; browsers without it switch instantly). */
+    .celestial {
+      transition:
+        transform 1.6s linear var(--delay),
+        translate 1.6s var(--climb) var(--delay),
+        opacity 1.6s var(--fade) var(--delay);
+    }
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0.8s;
     }
 
     /* Sparkles twinkle a few times after load, then stay still (no endless blinking). */

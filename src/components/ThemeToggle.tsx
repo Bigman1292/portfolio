@@ -17,7 +17,17 @@ function ThemeToggle() {
   const next = theme === 'dark' ? 'light' : 'dark'
 
   function toggle() {
-    document.documentElement.dataset.theme = next
+    const apply = () => {
+      document.documentElement.dataset.theme = next
+    }
+    // Cross-fade the page from night to day (or back) while the sun and moon move (see .celestial in
+    // index.css). Skipped under reduced motion, while animations are paused, and in browsers without support.
+    const animate =
+      'startViewTransition' in document &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      document.documentElement.dataset.motion !== 'off'
+    if (animate) document.startViewTransition(apply)
+    else apply()
     remember('theme', next)
     setTheme(next)
   }
