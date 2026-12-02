@@ -1,32 +1,39 @@
-# React + TypeScript + Vite
+# Nicholas Hernandez — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+My personal site: projects, certifications, experience, and contact links. I'm an Information Technology
+student at George Mason University (Cybersecurity concentration).
 
-Currently, two official plugins are available:
+**Live site:** coming soon (AWS hosting in progress).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- **Site:** Vite + React + TypeScript + Tailwind CSS. It builds to static files, so there is no server code to attack.
+- **Hosting (in progress):** private S3 bucket behind CloudFront with Origin Access Control, AWS WAF, Route 53,
+  and an ACM certificate. The bucket is never public.
+- **Deploys (planned):** GitHub Actions signs in to AWS with OIDC, so no long-lived AWS keys exist anywhere.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run it locally
 
-## Expanding the Oxlint configuration
+Needs Node.js 20.19+ or 22.12+.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm ci           # install exact dependency versions from package-lock.json
+npm run dev      # dev server at http://localhost:5173
+npm run build    # type-check, then build to dist/
+npm run lint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Layout
+
+| Path | What it holds |
+|------|---------------|
+| `src/components/` | Page sections and widgets |
+| `src/projects.ts` | Project data |
+| `public/` | Files served as-is: résumé PDF, theme script, cursor |
+| `scripts/render_models.py` | Renders the 3D decorations to WebP images (dev only; needs Python with numpy and Pillow) |
+| `DESIGN.md` | Design system and decisions |
+
+## Credits
+
+The drone, satellite, and server-rack models are CC BY 3.0 from Poly Pizza; see
+[`scripts/models/CREDITS.md`](scripts/models/CREDITS.md). They are also credited in the site footer.

@@ -12,9 +12,12 @@ dist
 dist-ssr
 *.local
 
-# AI coding-assistant skill files (not part of the site). Revisit in Phase 2.
+# AI coding-assistant files: local tooling, not part of the site.
 .claude/
 skills-lock.json
+
+# Python bytecode from scripts/
+__pycache__/
 
 # Editor directories and files
 .vscode/*
