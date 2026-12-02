@@ -3,13 +3,13 @@
 My personal site: projects, certifications, experience, and contact links. I'm an Information Technology
 student at George Mason University (Cybersecurity concentration).
 
-**Live site:** coming soon (AWS hosting in progress).
+**Live site:** https://nicholashernandez.dev
 
 ## Stack
 
 - **Site:** Vite + React + TypeScript + Tailwind CSS. It builds to static files, so there is no server code to attack.
-- **Hosting (in progress):** private S3 bucket behind CloudFront with Origin Access Control, AWS WAF, Route 53,
-  and an ACM certificate. The bucket is never public.
+- **Hosting:** private S3 bucket behind CloudFront with Origin Access Control, AWS WAF, and an ACM certificate.
+  DNS is at Cloudflare (DNS only, no proxy). The bucket is never public.
 - **Deploys (planned):** GitHub Actions signs in to AWS with OIDC, so no long-lived AWS keys exist anywhere.
 
 ## Run it locally
