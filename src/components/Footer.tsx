@@ -3,7 +3,6 @@ const year = new Date().getFullYear()
 // CC BY 3.0 asks for the title, author, source, license, and a note of changes. Keep in sync with
 // scripts/models/CREDITS.md.
 const models = [
-  { title: 'Jet', author: 'jeremy', href: 'https://poly.pizza/m/6fyLMORhgGK' },
   { title: 'Drone', author: 'NateGazzard', href: 'https://poly.pizza/m/DNbUoMtG3H' },
   { title: 'Satellite', author: 'AroniaStudios', href: 'https://poly.pizza/m/K7kE2DCBY8' },
   { title: 'Server rack', author: 'Jeremy Eyring', href: 'https://poly.pizza/m/6ijQclm8jxw' },

@@ -19,7 +19,7 @@ function SkyDecor() {
         src={jet}
         alt=""
         width={1000}
-        height={456}
+        height={553}
         loading="lazy"
         decoding="async"
         className={`sky-float absolute top-[16%] left-4 hidden -rotate-6 2xl:block ${margin}`}

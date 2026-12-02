@@ -4,7 +4,7 @@ This file is the single source of truth for how the site looks. Components follo
 
 **Chosen style (2026-12-01):** the user picked this Neocities-style Y2K design over Brutalism, and `main` now holds it. Earlier versions stay in git: tag `style-brutalism` (Brutalism) and branch `style-y2k` (single-column blue Y2K). This design keeps the blue Y2K palette and turns the page into a 2000s Neocities-style homepage, at the user's request, using a personal Neocities site they showed as a reference for the *genre* (sky background, framed page, chunky logo banner, ticker, glossy nav pills, side columns, big low-poly 3D decorations). Nothing is copied from that site: all art and code here are original. The reference's palm tree and characters are replaced with low-poly renders related to defense, cyber, and electronics.
 
-**3D models (2026-12-01):** the first hand-made renders were replaced, at the user's request, with four free models the user picked from Poly Pizza (all CC BY 3.0): a fighter jet, a quadcopter drone, a satellite, and a server rack. Credits are in the site footer and `scripts/models/CREDITS.md`.
+**3D models (2026-12-01):** the first hand-made renders were replaced, at the user's request, with four free models the user picked from Poly Pizza (all CC BY 3.0): a fighter jet, a quadcopter drone, a satellite, and a server rack. Later the same day the Poly Pizza jet was replaced with the user's own F-16-style model (4,996 triangles), painted per part: steel-blue top, pale blue-grey belly, cobalt tail, gold canopy, dark nose cone, white missiles; no markings or text. Credits are in the site footer and `scripts/models/CREDITS.md`.
 
 ## Where this came from
 
@@ -14,7 +14,7 @@ This file is the single source of truth for how the site looks. Components follo
 | Palette | Started with the database's neon pink `#FF69B4`, cyan, silver, and purple. **The user then asked for blue instead of hot pink as the main color** (2026-12-01): the main neon is now electric cobalt `#2F6BFF`, with aqua cyan `#00FFFF`, periwinkle `#A9C8FF`, violet `#6C5CE7`, and chrome silver. Pink was removed entirely. Text colors are darker or lighter versions, so they pass contrast |
 | Font | Orbitron (display, self-hosted with `@fontsource-variable/orbitron`, OFL license) + Trebuchet MS / Verdana (body, ship with Windows and macOS: the classic early-2000s web fonts) |
 | Page pattern | 2000s homepage portal: framed page over a sky, banner + ticker + nav, then three columns (left rail, main, right rail) |
-| Decorations | Poly Pizza models (CC BY 3.0, credited in the footer) rendered by `scripts/render_models.py` (numpy + Pillow, dev-time only) to transparent WebP |
+| Decorations | The user's own jet plus Poly Pizza models (CC BY 3.0, credited in the footer) rendered by `scripts/render_models.py` (numpy + Pillow, dev-time only) to transparent WebP |
 
 What Y2K means here (from the database, with blue in place of pink): neon blue and cyan, chrome and metallic gradients, glossy bubble buttons, iridescent gradients, glow, bubble shapes, sparkles, retro-futurism. Requirements it lists, all kept: 4.5:1 text contrast, keyboard access, visible focus, reduced motion.
 
