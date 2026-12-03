@@ -32,6 +32,11 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
       </ul>
       {project.images && <Gallery images={project.images} />}
       {project.architecture && <Architecture flows={project.architecture} />}
+      {project.liveUrl && (
+        <a href={project.liveUrl} className="link-underline mt-4 mr-6 inline-block font-bold text-accent">
+          Live site
+        </a>
+      )}
       {project.githubUrl && (
         <a href={project.githubUrl} className="link-underline mt-4 inline-block font-bold text-accent">
           Source code

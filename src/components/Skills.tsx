@@ -1,6 +1,6 @@
 import Section from './Section'
 
-// From the résumé's Technical Skills section. Add cloud skills (AWS, GitHub Actions) once this site is deployed.
+// From the résumé's Technical Skills section, plus AWS and GitHub Actions from building this site.
 const groups = [
   {
     name: 'Networking',
@@ -12,7 +12,7 @@ const groups = [
   },
   {
     name: 'Systems and programming',
-    skills: ['Windows administration', 'Linux administration', 'VMware', 'Kali Linux', 'Ubuntu Server', 'PXE imaging', 'Python', 'Go', 'Java', 'MySQL'],
+    skills: ['Windows administration', 'Linux administration', 'VMware', 'Kali Linux', 'Ubuntu Server', 'PXE imaging', 'AWS', 'GitHub Actions', 'Python', 'Go', 'Java', 'MySQL'],
   },
   {
     name: 'Hardware and embedded',

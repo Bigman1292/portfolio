@@ -86,7 +86,8 @@ export const projects: Project[] = [
     title: 'Portfolio Website on AWS',
     description: 'A static React and TypeScript site served from a private S3 bucket through CloudFront, with Cloudflare DNS and AWS WAF. GitHub Actions deploys it with short-lived OIDC credentials instead of stored access keys, and strict security headers include a Content Security Policy.',
     technologies: ['React', 'TypeScript', 'Amazon S3', 'CloudFront', 'GitHub Actions', 'OIDC'],
-    status: 'in-progress',
+    status: 'complete',
+    liveUrl: 'https://nicholashernandez.dev',
     architecture: [
       {
         title: 'Serving a visitor',
