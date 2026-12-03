@@ -10,8 +10,6 @@ function remember(key: string, value: string) {
   }
 }
 
-const iconButton = 'y2k-button y2k-button-chrome size-10 min-h-0 justify-center px-0'
-
 function ThemeToggle() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme ?? 'light')
   const next = theme === 'dark' ? 'light' : 'dark'
@@ -33,7 +31,7 @@ function ThemeToggle() {
   }
 
   return (
-    <button type="button" onClick={toggle} aria-label={`Switch to ${next} theme`} className={iconButton}>
+    <button type="button" onClick={toggle} aria-label={`Switch to ${next} theme`} className="icon-button">
       {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
     </button>
   )
@@ -52,7 +50,7 @@ export function MotionToggle() {
   }
 
   return (
-    <button type="button" onClick={toggle} aria-pressed={paused} aria-label="Pause animations" className={iconButton}>
+    <button type="button" onClick={toggle} aria-pressed={paused} aria-label="Pause animations" className="icon-button">
       {paused ? <PlayIcon /> : <PauseIcon />}
     </button>
   )

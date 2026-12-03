@@ -10,8 +10,8 @@ export function flashSection(id: string) {
   if (!panel?.classList.contains('panel')) return // only the section windows, not #main or #top
 
   const color = getComputedStyle(panel).getPropertyValue('--accent').trim() // theme link color
-  const off = { outlineColor: 'transparent', outlineOffset: '10px' }
-  const on = { outlineColor: color, outlineOffset: '4px' }
+  const off = { outlineColor: 'transparent', outlineOffset: '12px' }
+  const on = { outlineColor: color, outlineOffset: '6px' } // just outside the silver frame, which reaches 5px past the box
   const calm =
     matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off'
 

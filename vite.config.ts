@@ -13,6 +13,8 @@ export default defineConfig({
     ),
   },
   build: {
+    // Never inline small files as data: URLs: the CSP allows images from this site only.
+    assetsInlineLimit: 0,
     // Two pages: the site, and the 404 page CloudFront serves for missing paths (set up in Phase 3).
     rolldownOptions: {
       input: {

@@ -10,7 +10,7 @@ student at George Mason University (Cybersecurity concentration).
 - **Site:** Vite + React + TypeScript + Tailwind CSS. It builds to static files, so there is no server code to attack.
 - **Hosting:** private S3 bucket behind CloudFront with Origin Access Control, AWS WAF, and an ACM certificate.
   DNS is at Cloudflare (DNS only, no proxy). The bucket is never public.
-- **Deploys (planned):** GitHub Actions signs in to AWS with OIDC, so no long-lived AWS keys exist anywhere.
+- **Deploys:** GitHub Actions signs in to AWS with OIDC, so no long-lived AWS keys exist anywhere.
 
 ## Run it locally
 
@@ -37,3 +37,5 @@ npm run lint
 
 The drone, satellite, and server-rack models are CC BY 3.0 from Poly Pizza; see
 [`scripts/models/CREDITS.md`](scripts/models/CREDITS.md). They are also credited in the site footer.
+
+CompTIA logos are trademarks of CompTIA, shown for certifications I hold.

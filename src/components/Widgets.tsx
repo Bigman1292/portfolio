@@ -38,8 +38,8 @@ export function StatusWidget() {
   ]
   return (
     <Widget id="status-heading" title="System status">
-      <p className="flex items-center gap-2 font-display text-xs font-bold tracking-wider uppercase">
-        <span aria-hidden="true" className="status-dot" />
+      <p className="metal-plate">
+        <span aria-hidden="true" className="led led-green" />
         Online
       </p>
       <dl className="mt-3 space-y-2">
@@ -148,14 +148,14 @@ export function Terminal() {
   )
 }
 
-// Site changelog. Dates are real; "Next" items are planned work.
+// Site changelog. Dates are real.
 export function Changelog() {
   const entries = [
     ['12/01/26', 'Built the site in React + TypeScript'],
     ['12/01/26', 'Added InfraSentry bench photos'],
     ['12/01/26', 'Added 3D models: jet, drone, satellite, server rack'],
     ['12/01/26', 'Added a terminal and radar HUD'],
-    ['Next', 'AWS hosting: S3, CloudFront, strict security headers'],
+    ['12/02/26', 'Launched on AWS at nicholashernandez.dev'],
   ]
   return (
     <Widget id="changelog-heading" title="Changelog">

@@ -79,6 +79,12 @@ export const PlayIcon = () => (
   </Icon>
 )
 
+export const ArrowUpIcon = () => (
+  <Icon>
+    <path d="M12 19V5M5 12l7-7 7 7" />
+  </Icon>
+)
+
 export const ArrowDownIcon = () => (
   <Icon>
     <path d="M12 5v14M19 12l-7 7-7-7" />

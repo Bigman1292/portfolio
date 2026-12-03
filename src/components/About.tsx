@@ -1,3 +1,4 @@
+import Divider from './Divider'
 import Section from './Section'
 
 function About() {
@@ -9,6 +10,7 @@ function About() {
           graduating in May 2028. I’m working toward a cybersecurity career in the D.C. region and am most interested in
           network defense, embedded and IoT device security, and infrastructure monitoring.
         </p>
+        <Divider />
         <p>
           I learn best by building. My main project, InfraSentry, is a security-monitoring system I’m developing from
           scratch, from wiring the sensor circuits to writing a Go message layer that signs every reading. I also run a

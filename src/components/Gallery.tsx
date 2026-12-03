@@ -73,7 +73,7 @@ function Gallery({ images }: { images: ProjectImage[] }) {
         {current && (
           <div className="subpanel bg-background p-3 text-foreground md:p-4">
             <div className="mb-4 flex items-center justify-between gap-4">
-              <button type="button" onClick={() => dialogRef.current?.close()} className="y2k-button min-h-11">
+              <button type="button" onClick={() => dialogRef.current?.close()} className="y2k-button">
                 <ArrowLeftIcon />
                 Back
               </button>

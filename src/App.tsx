@@ -42,7 +42,7 @@ function App() {
       <SkyDecor />
       <div className="site-frame mx-auto my-4 max-w-6xl md:my-8">
         <Header />
-        <div className="grid gap-5 p-3 md:p-5 lg:grid-cols-[14rem_minmax(0,1fr)_15rem]">
+        <div className="grid gap-5 p-3 md:p-5 lg:grid-cols-[15rem_minmax(0,1fr)_15rem]">
           <main id="main" className="space-y-5 lg:col-start-2 lg:row-start-1">
             <Hero />
             <About />

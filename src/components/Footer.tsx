@@ -1,3 +1,5 @@
+import { ArrowUpIcon } from './icons'
+
 const year = new Date().getFullYear()
 
 // CC BY 3.0 asks for the title, author, source, license, and a note of changes. Keep in sync with
@@ -15,13 +17,13 @@ function Footer() {
         <p className="font-display text-xs font-bold tracking-wider uppercase">
           © {year} Nicholas Hernandez · Last updated {__BUILD_DATE__}
         </p>
-        <div className="flex gap-6 font-bold">
+        <div className="flex items-center gap-6 font-bold">
           {/* Repo gets this name in Phase 2. */}
           <a href="https://github.com/Bigman1292/portfolio" className="link-underline">
             Source code
           </a>
-          <a href="#top" className="link-underline">
-            Back to top
+          <a href="#top" aria-label="Back to top" className="icon-button">
+            <ArrowUpIcon />
           </a>
         </div>
       </div>

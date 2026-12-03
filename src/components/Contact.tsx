@@ -1,21 +1,23 @@
+import { Fragment } from 'react'
 import { GitHubIcon, LinkedInIcon, MailIcon } from './icons'
 import Section from './Section'
 
+// text: the pieces a long address may be split between lines (see <wbr> below).
 const contacts = [
-  { label: 'School email', text: 'nherna8@gmu.edu', href: 'mailto:nherna8@gmu.edu', Icon: MailIcon },
+  { label: 'School email', text: ['nherna8', '@gmu.edu'], href: 'mailto:nherna8@gmu.edu', Icon: MailIcon },
   {
     label: 'Personal email',
-    text: 'nickpatrickhernandez2918@gmail.com',
+    text: ['nickpatrickhernandez2918', '@gmail.com'],
     href: 'mailto:nickpatrickhernandez2918@gmail.com',
     Icon: MailIcon,
   },
   {
     label: 'LinkedIn',
-    text: 'linkedin.com/in/nicholasphernandez',
+    text: ['linkedin.com/in/', 'nicholasphernandez'],
     href: 'https://www.linkedin.com/in/nicholasphernandez/',
     Icon: LinkedInIcon,
   },
-  { label: 'GitHub', text: 'github.com/Bigman1292', href: 'https://github.com/Bigman1292', Icon: GitHubIcon },
+  { label: 'GitHub', text: ['github.com/', 'Bigman1292'], href: 'https://github.com/Bigman1292', Icon: GitHubIcon },
 ]
 
 // Compact contact list for the narrow left column.
@@ -33,9 +35,14 @@ function Contact() {
               {label}
             </dt>
             <dd>
-              {/* break-all: long emails must wrap inside the narrow column. */}
-              <a href={href} className="link-underline font-bold break-all text-accent">
-                {text}
+              {/* Wrap at the <wbr> first; wrap-anywhere is the fallback for very narrow screens. */}
+              <a href={href} className="link-underline font-bold wrap-anywhere text-accent">
+                {text.map((part, i) => (
+                  <Fragment key={part}>
+                    {i > 0 && <wbr />}
+                    {part}
+                  </Fragment>
+                ))}
               </a>
             </dd>
           </div>

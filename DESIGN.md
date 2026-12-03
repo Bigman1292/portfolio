@@ -6,6 +6,8 @@ This file is the single source of truth for how the site looks. Components follo
 
 **3D models (2026-12-01):** the first hand-made renders were replaced, at the user's request, with four free models the user picked from Poly Pizza (all CC BY 3.0): a fighter jet, a quadcopter drone, a satellite, and a server rack. Later the same day the Poly Pizza jet was replaced with the user's own F-16-style model (4,996 triangles), painted per part: steel-blue top, pale blue-grey belly, cobalt tail, gold canopy, dark nose cone, white missiles; no markings or text. Credits are in the site footer and `scripts/models/CREDITS.md`.
 
+**Silver frames (2026-12-02):** the user supplied a chrome frame image (made with Gemini) and asked for its silver only. One clean corner was mirrored four ways; the background, neon line, and stickers were removed. The user then chose matching pieces (buttons, tabs, icon buttons, project numbers, rivets, status plates, divider, corner brackets) and the thinnest of three border sizes. Not used: metal tags, metal title bar, styled scrollbar.
+
 ## Where this came from
 
 | Part | Source |
@@ -18,7 +20,7 @@ This file is the single source of truth for how the site looks. Components follo
 
 What Y2K means here (from the database, with blue in place of pink): neon blue and cyan, chrome and metallic gradients, glossy bubble buttons, iridescent gradients, glow, bubble shapes, sparkles, retro-futurism. Requirements it lists, all kept: 4.5:1 text contrast, keyboard access, visible focus, reduced motion.
 
-Full Y2K **brings back rounded shapes** (bubble buttons, pills, rounded panels). The no-rounded-corners rule belongs to the Brutalism design on `main`.
+Full Y2K brought back rounded shapes (pills and the page frame keep them; panels, buttons, and tabs are now square inside silver frames). The no-rounded-corners rule belongs to the Brutalism design on `main`.
 
 ## Principles
 
@@ -33,8 +35,8 @@ One framed page (`.site-frame`, max-w-6xl) floating over a sky:
 
 1. **Banner** (`header`): blue gradient with radar rings, the server-rack render standing at the bottom right (hidden on phones), and the name as a chunky outlined, extruded, skewed logo (the page's `h1`).
 2. **Ticker:** lime bar with scrolling text (internships, certs, InfraSentry). Pauses on hover and focus, and has a "Pause ticker" button (WCAG 2.2.2). Under reduced motion it does not move and the button is hidden.
-3. **Nav bar:** glossy lime pill links (About, Projects, Skills, Certifications, Experience, Contact, Résumé), aqua on hover, plus the theme toggle. Not sticky (the banner is tall); the old scroll-spy highlight was removed because a non-sticky nav cannot show it.
-4. **Three columns** on large screens (`lg:grid-cols-[14rem_minmax(0,1fr)_15rem]`), stacked on phones. DOM order is main, left rail, right rail, so phones and screen readers get the main content first:
+3. **Nav bar:** lime gel tabs in small silver frames (About, Projects, Skills, Certifications, Experience, Contact, Résumé), aqua on hover, plus the theme toggle. Not sticky (the banner is tall); the old scroll-spy highlight was removed because a non-sticky nav cannot show it.
+4. **Three columns** on large screens (`lg:grid-cols-[15rem_minmax(0,1fr)_15rem]`), stacked on phones. DOM order is main, left rail, right rail, so phones and screen readers get the main content first:
    - **Main:** Welcome window (intro + low-poly drone "mascot" + buttons), About, Projects, Experience.
    - **Left rail** (`aside`): Contact, Certs and awards.
    - **Right rail** (`aside`): System status, Skills, Changelog.
@@ -57,8 +59,8 @@ The theme starts from the visitor's OS setting; the header toggle overrides it a
 | `muted` / `muted-foreground` | `#E3EBFA` / `#3F4D6B` | `#0E1A3D` / `#B4C3E6` | Hover fills / secondary text |
 | `border` | `#C2CDE6` | `#22346B` | Planned-step dashes |
 | `accent` | `#1D4ED8` | `#7DB4FF` | Links, "Architecture" toggle, focus ring, list markers |
-| `signal` / `signal-foreground` | `#1E40AF` / `#FFFFFF` | `#00E5FF` / `#030B24` | Project number pills |
-| `highlight` / `highlight-foreground` | `#00E5FF` / `#0B1A3A` | `#00E5FF` / `#030B24` | "In progress" pills, dates, current nav item |
+| `signal` / `signal-foreground` | `#1E40AF` / `#FFFFFF` | `#00E5FF` / `#030B24` | Not used since the metal project numbers (2026-12-02) |
+| `highlight` / `highlight-foreground` | `#00E5FF` / `#0B1A3A` | `#00E5FF` / `#030B24` | Dates in Experience, skip link |
 | Effects (CSS variables only) | | | `--neon-blue` (`#2F6BFF`), `--neon-cyan`, `--neon-violet`, `--panel`, `--panel-border`, `--blob-*`, `--chrome` |
 
 Buttons and the Contact block are light sky-blue/chrome objects in both themes, so their text is always dark `#0B1A3A` (`--button-ink`).
@@ -81,17 +83,20 @@ Orbitron is very wide, so heading sizes step up per breakpoint; "HERNANDEZ" and 
 
 - **Sky (`body`):** blue sky gradient with soft white cloud ellipses (light), night sky with stars and faint blue clouds (dark), fixed while scrolling.
 - **`site-frame`:** the framed page: 3px light-blue border, white outer ring, 50% white (light) / navy (dark) glass, 20px radius.
-- **`panel` / `panel-title` / `panel-body`:** the 2000s "window": light-blue border and inner white ring, glossy title bar with a hard gel highlight at 50%, Orbitron uppercase title with a sparkle, dashed inner border. Used by every `Section` and widget, so it works in any column.
-- **`subpanel`:** lighter inner box inside a window (project entries, certification items, Experience entries, lightbox).
+- **`panel` / `panel-title` / `panel-body`:** the 2000s "window": silver frame (`assets/frame/silver.webp`, a 9-slice `border-image`, 11px of metal; sized by `--frame`, `--frame-in`, `--frame-out`), glossy title bar with a hard gel highlight at 50%, Orbitron uppercase title with a sparkle, dashed inner border. Used by every `Section` and widget, so it works in any column.
+- **`subpanel`:** lighter inner box inside a window (project entries, certification items, Experience entries, lightbox, 404), with the frame's corners only (`silver-corners.webp`).
 - **`banner` / `logo-text`:** blue banner with radar rings; the name in white Orbitron 900 with an 8-direction navy outline and a stepped navy extrusion (text-shadow), skewed 8 degrees. (The gold sticker above the name was removed at the user's request, 2026-12-01.)
 - **`ticker`:** lime gel bar; `ticker-track` holds the text twice for a seamless loop (the copy is `aria-hidden`).
-- **`navbar` / `nav-pill`:** glossy lime pills with dark text, aqua on hover, at least 36px tall.
-- **Widgets (`Widgets.tsx`):** System status (green "online" light, status, studies, graduation, region), Changelog (real dated entries plus a "Next" line).
+- **`navbar` / `nav-pill`:** lime gel tabs in a small silver frame (`silver-sm.webp`), dark text, aqua on hover, 46px tall.
+- **Widgets (`Widgets.tsx`):** System status (green "online" light, status, studies, graduation, region), Changelog (real dated entries).
 - **3D renders:** `src/assets/lowpoly/{jet,drone,satellite,rack}.webp` (20-44 KB each), rendered from the `.glb` files in `scripts/models/` by `scripts/render_models.py`: flat per-face lighting (key + fill + a little specular) for the faceted low-poly look, a depth buffer, textures sampled per pixel, 3x supersampling, transparent background. `--preview` writes 8-angle turntables for choosing each model's angle. The rack's texture carried a hosting company's logo, which the script paints out. Placement: rack in the banner, drone in the Welcome window, jet (left) and satellite (right) in `SkyDecor.tsx`, sized to the sky margin beside the frame (`calc((100vw - 72rem)/2 - 2rem)`) and shown from `2xl` (1536px) only. Hidden ones use `loading="lazy"`, so phones download only the drone. All decorative: `alt=""` / `aria-hidden`.
 - **Model credits (footer):** CC BY 3.0 needs title, author, source, license, and a note of changes; the footer lists all four with links, says they were re-rendered, and notes the removed logo.
 - **Code background (`CodeBackdrop.tsx`):** faint fixed layer of this site's own source code, typed out as you scroll down and erased as you scroll up (see the `style-y2k` notes; unchanged here).
-- **`y2k-button` (+ `-chrome`), `y2k-pill`, `y2k-orb`, `y2k-line`:** carried over from the Y2K branch (glossy bubble buttons, skill/tech pills, orb markers, the Experience timeline line).
-- **Links:** `link-underline`: electric-blue wavy underline, neon glow on hover. Long emails use `break-all` to fit the narrow rail.
+- **`y2k-button` (+ `-chrome`):** blue gel or chrome plate in a small silver frame.
+- **Metal pieces:** `icon-button` (octagon: theme, pause, back to top), `metal-number` (hexagon project number), `metal-plate` + `led` (In progress, Complete, Online), `rivet` (blue for certifications and jobs, lime for awards), `metal-divider` (`Divider.tsx`). Shapes are clipped on pseudo-elements, never on the element, so focus rings stay whole. Contrast (checked 2026-12-02 with a script, lowest point of each gradient): buttons 7.1, chrome and plates 8.7, tabs 11.5, icons 9.0, numbers 5.6.
+- **`cert-logo`:** official CompTIA logos, unaltered. CompTIA's rules: full color, on white or `#F4F4F4` only (so a white square in dark mode too), no circle behind, clear space, at least 5/8in (60px) wide. Remove a logo if its certification lapses.
+- **`y2k-pill`, `y2k-line`:** carried over from the Y2K branch (skill/tech pills, the Experience timeline line).
+- **Links:** `link-underline`: electric-blue wavy underline, neon glow on hover. Long addresses split at a `<wbr>` (before the @, after the slash) to fit the narrow rail.
 - **Architecture diagram:** `<details>` with rounded boxes; built steps glossy with a blue glow, planned steps dashed plus the word "(planned)".
 - **Icons:** SVG only, never emoji, inlined in `components/icons.tsx` (Lucide paths, ISC license). Decorative icons get `aria-hidden="true"`.
 - **Focus:** 3px solid `accent`, offset 3px.
@@ -117,8 +122,8 @@ All motion is pure CSS in `index.css`: no animation library. Every animation sit
 
 - **Ticker:** scrolls left continuously (40s per loop); pauses on hover and with the global "Pause animations" button.
 - **Radar sweep** 5s per turn, **blips** pulse, **spinning models**, **hazard stripes** march: all loop, all stop with "Pause animations" and under reduced motion. Tested 2026-12-01 in Edge: 24 checks pass (spin, radar, pause, reload persistence, terminal commands, typed HTML stays text, sparkles clean up, reduced motion, phone overflow).
-- **Low-poly renders and orbs:** drift slowly up and down (8s).
-- **Buttons:** springy lift with a pulsing blue glow while hovered; nav pills lift 1px.
+- **Low-poly renders:** drift slowly up and down (8s).
+- **Buttons:** springy lift with a pulsing blue glow while hovered; nav tabs lift 1px.
 - **Sparkles:** twinkle 5 times after load, then stay still.
 - **Scroll:** windows fade and rise in as they enter the viewport (`reveal`, scroll-driven).
 - **Photos:** the lightbox pops open with a springy zoom and reverses on close. The full-size image uses `decoding="async"` so decoding does not stall the animation. Measured 2026-12-01 on this layout: about 128 fps, fully open in about 310ms.

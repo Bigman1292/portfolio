@@ -30,6 +30,16 @@
   /* "Dark chrome" for large display text on pale backgrounds (every stop 3.2:1 or more). */
   --chrome: linear-gradient(180deg, #1b2a4f 0%, #5b6e99 38%, #0b1a3a 52%, #7088c0 76%, #1b2a4f 100%);
 
+  /* Silver frame size: see .panel. */
+  --frame: 33.85px;
+  --frame-in: 6px;
+  --frame-out: 5px;
+  /* Silver metal (both themes). Text on these is always --button-ink. */
+  --plate: linear-gradient(180deg, #fbfcff 0%, #d6dae4 24%, #b3b8c6 47%, #e6e9f1 53%, #c3c8d4 80%, #f2f4f9 100%);
+  --ring: conic-gradient(from 22deg, #f8f9fd, #7d828f 8%, #e9ebf3 14%, #5a5f6c 22%, #c6cad6 30%, #fbfcff 38%, #6b707d 47%, #d9dce6 55%, #4c515d 63%, #b9bdca 72%, #f3f5fa 82%, #7a7f8c 91%, #f8f9fd);
+  --gel-blue: linear-gradient(180deg, #d9e9ff 0%, #9cc4ff 49%, #6fa8ff 50%, #7df0ff 100%);
+  --gel-lime: linear-gradient(180deg, #f1ffd2 0%, #c9f57a 49%, #a9e63f 50%, #d2f98c 100%);
+
   /* Sky, frame, and window panels */
   --sky: linear-gradient(180deg, #4aa8ff 0%, #9bd4ff 45%, #e6f6ff 100%);
   --cloud: rgb(255 255 255 / 0.92);
@@ -237,10 +247,7 @@
 }
 @keyframes glow-pulse {
   50% {
-    box-shadow:
-      inset 0 -3px 6px rgb(0 0 0 / 0.12),
-      0 0 26px 2px var(--neon-blue),
-      0 0 0 1px rgb(11 26 58 / 0.15);
+    filter: drop-shadow(0 0 9px var(--neon-blue));
   }
 }
 
@@ -256,13 +263,12 @@
     backdrop-filter: blur(6px);
     overflow: hidden;
   }
+  /* Silver frame: a 9-slice image. The metal is 0.325 x --frame thick: --frame-out of it sits outside the box
+     (in the grid gap) and the rest, --frame-in, is the border. The background stops at the padding edge. */
   .panel {
-    border: 2px solid var(--win-border);
-    border-radius: 0.875rem;
-    background: var(--win-bg);
-    box-shadow:
-      inset 0 0 0 3px rgb(255 255 255 / 0.5),
-      0 6px 18px -10px rgb(11 26 58 / 0.5);
+    border: var(--frame-in) solid transparent;
+    border-image: url("./assets/frame/silver.webp") 160 / var(--frame) / var(--frame-out) stretch;
+    background: var(--win-bg) padding-box;
     overflow: hidden;
   }
   /* Glossy title bar (the hard stop at 50% is the classic early-2000s "gel" highlight). */
@@ -286,10 +292,12 @@
     outline: 1px dashed color-mix(in srgb, var(--win-border) 75%, transparent);
     outline-offset: -0.5rem;
   }
+  /* Inner card: the frame's corners only, so small boxes do not look crowded. */
   .subpanel {
-    border: 1.5px solid color-mix(in srgb, var(--win-border) 70%, transparent);
-    border-radius: 0.75rem;
-    background: var(--sub-bg);
+    border: 7px solid transparent;
+    border-image: url("./assets/frame/silver-corners.webp") 64 / 22px / 0 stretch;
+    background: var(--sub-bg) padding-box;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--win-border) 65%, transparent);
   }
 
   /* ---------- Header: banner logo, ticker, nav ---------- */
@@ -339,34 +347,21 @@
     border-bottom: 3px solid var(--win-border);
     background: var(--title-bg);
   }
-  /* Glossy lime pill buttons; aqua on hover. Dark text on every state (11:1 or more). */
+  /* Lime gel tabs in a small silver frame; aqua on hover. */
   .nav-pill {
     display: inline-flex;
     align-items: center;
-    min-height: 2.25rem;
-    padding: 0 0.9rem;
-    border: 1px solid #4d7c0f;
-    border-radius: 9999px;
-    background: linear-gradient(180deg, #f7fee7 0%, #d9f99d 50%, #bef264 51%, #d9f99d 100%);
-    color: #0b1a3a;
+    min-height: 2.9rem;
+    padding: 0 0.8rem;
+    border: 7.5px solid transparent;
+    border-image: url("./assets/frame/silver-sm.webp") 64 / 23.2px / 0 stretch;
+    background: var(--gel-lime) padding-box;
+    color: var(--button-ink);
     font-size: 0.875rem;
     font-weight: 700;
-    box-shadow:
-      inset 0 1px 0 #ffffff,
-      0 2px 4px rgb(11 26 58 / 0.25);
   }
   .nav-pill:hover {
-    border-color: #0e7490;
-    background: linear-gradient(180deg, #ecfeff 0%, #a5f3fc 50%, #67e8f9 51%, #a5f3fc 100%);
-  }
-
-  /* Glowing green "online" light in the status widget. Decorative: the word "Online" carries the meaning. */
-  .status-dot {
-    width: 0.75rem;
-    height: 0.75rem;
-    border-radius: 9999px;
-    background: #22c55e;
-    box-shadow: 0 0 10px #22c55e;
+    background: linear-gradient(180deg, #ecfeff 0%, #a5f3fc 49%, #67e8f9 50%, #a5f3fc 100%) padding-box;
   }
 
   /* ---------- Banner radar and HUD ---------- */
@@ -547,41 +542,172 @@
     }
   }
 
-  /* Glossy bubble button: sky-to-aqua gradient, white gloss on the top half, blue glow. Text is always dark. */
+  /* Button: blue gel (or chrome) in a small silver frame. No clip-path here, so focus rings stay whole. */
   .y2k-button {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    min-height: 3rem;
-    padding: 0 1.5rem;
-    border-radius: 9999px;
-    border: 1px solid rgb(255 255 255 / 0.95);
+    min-height: 3.5rem;
+    padding: 0 1.35rem;
+    border: 9px solid transparent;
+    border-image: url("./assets/frame/silver-sm.webp") 64 / 28px / 0 stretch;
+    background: var(--gel-blue) padding-box;
     color: var(--button-ink);
     font-weight: 700;
-    background: linear-gradient(135deg, #6fa8ff 0%, #a9c8ff 50%, #7df9ff 100%);
-    box-shadow:
-      inset 0 -3px 6px rgb(0 0 0 / 0.12),
-      0 8px 20px -8px var(--neon-blue),
-      0 0 0 1px rgb(11 26 58 / 0.15);
   }
-  .y2k-button::before {
+  .y2k-button-chrome {
+    background: var(--plate) padding-box;
+  }
+
+  /* ---------- Faceted metal pieces that match the silver frame ---------- */
+  /* Shapes are clipped on ::before/::after, never on the element, so focus rings and text are not cut. */
+  .icon-button,
+  .metal-number,
+  .metal-plate {
+    position: relative;
+    isolation: isolate;
+  }
+  .icon-button::before,
+  .icon-button::after,
+  .metal-number::before,
+  .metal-number::after,
+  .metal-plate::before,
+  .metal-plate::after {
     content: "";
     position: absolute;
     z-index: -1;
-    inset: 2px 6px 50% 6px;
-    border-radius: 9999px;
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.15));
+    inset: 0;
   }
-  /* Silver chrome variant. */
-  .y2k-button-chrome {
-    background: linear-gradient(180deg, #ffffff 0%, #dcdce6 45%, #b6b6c8 55%, #f0f0f6 100%);
+  /* Octagon icon button. */
+  .icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    color: var(--button-ink);
+  }
+  .icon-button::before,
+  .icon-button::after {
+    clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+    background: var(--ring);
+  }
+  .icon-button::after {
+    inset: 5px;
+    background: linear-gradient(180deg, #ffffff, #d4d9e6 49%, #b5bccd 50%, #e8ecf5);
+  }
+  .icon-button:hover {
+    filter: drop-shadow(0 0 6px var(--neon-cyan));
+  }
+  /* Hexagon project number: white on blue in both themes. */
+  .metal-number {
+    display: inline-grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+  .metal-number::before,
+  .metal-number::after {
+    clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+    background: conic-gradient(#fbfcff 0 60deg, #8b909d 0 120deg, #4f5461 0 180deg, #73788a 0 240deg, #c9cdd9 0 300deg, #eef0f6 0);
+  }
+  .metal-number::after {
+    inset: 5px;
+    background: linear-gradient(180deg, #2f5fd8, #12287a);
+  }
+  /* Status plate: same shape as the raised plate on the frame's edges. */
+  .metal-plate {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1.6rem;
+    color: var(--button-ink);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .metal-plate::before,
+  .metal-plate::after {
+    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+    background: linear-gradient(90deg, #4f5461, #f3f5fa 18%, #8b909d 50%, #fbfcff 82%, #4f5461);
+  }
+  .metal-plate::after {
+    inset: 2px 4px;
+    background: var(--plate);
+  }
+  /* Indicator light. Decorative: the word beside it carries the meaning. */
+  .led {
+    --led: #00c8e6;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #ffffff, var(--led) 60%);
     box-shadow:
-      inset 0 -3px 6px rgb(0 0 0 / 0.1),
-      0 8px 20px -8px var(--neon-cyan),
-      0 0 0 1px rgb(11 26 58 / 0.18);
+      0 0 0 1px rgb(11 26 58 / 0.45),
+      0 0 6px var(--led);
+  }
+  .led-amber {
+    --led: #ffa000;
+  }
+  .led-green {
+    --led: #2fb52f;
+  }
+  /* Rivet bullet: a metal ring around a blue (or lime) stone. Decorative. */
+  .rivet {
+    position: relative;
+    border-radius: 9999px;
+    background: var(--ring);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  }
+  .rivet::after {
+    content: "";
+    position: absolute;
+    inset: 17%;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 28%, #ffffff 0 8%, #7db4ff 26%, #1d4ed8 62%, #0b1a3a);
+  }
+  .rivet-lime::after {
+    background: radial-gradient(circle at 35% 28%, #ffffff 0 8%, #d6ff8a 26%, #6fb51c 62%, #23480a);
+  }
+  /* Official CompTIA logo, unaltered. CompTIA's rules: full color on white or #f4f4f4 only (so white in dark mode too),
+     no circle behind it, clear space around it, and the logo at least 5/8in (60px) wide. Here it is about 65px. */
+  .cert-logo {
+    flex: none;
+    width: 80px;
+    height: 80px;
+    padding: 4px;
+    object-fit: contain;
+    background: #ffffff;
+  }
+  /* Divider cut from the frame's raised plate, with a tapered bar on each side. */
+  .metal-divider {
+    display: flex;
+    align-items: center;
+    height: 20px;
+  }
+  .metal-divider::before,
+  .metal-divider::after {
+    content: "";
+    flex: 1;
+    height: 4px;
+    margin-right: -32px;
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+    background: linear-gradient(180deg, #f7f8fc, #8b909d 45%, #3f434e 55%, #c3c8d4);
+  }
+  .metal-divider::after {
+    margin: 0 0 0 -32px;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  .metal-divider > span {
+    z-index: 1;
+    width: 115px;
+    height: 20px;
+    background: url("./assets/frame/divider.webp") center / 100% 100% no-repeat;
   }
 
   /* Small glossy pill for tech and skill names. */
@@ -597,16 +723,6 @@
     padding: 0.125rem 0.75rem;
     font-size: 0.8125rem;
     color: var(--foreground);
-  }
-
-  /* Iridescent orb (decorative bubble). */
-  .y2k-orb {
-    border-radius: 9999px;
-    background:
-      radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.95), transparent 28%),
-      radial-gradient(circle at 70% 75%, rgb(0 255 255 / 0.55), transparent 55%),
-      radial-gradient(circle at 50% 50%, #7db4ff, #2f3fd8 75%);
-    box-shadow: inset -6px -10px 20px rgb(11 26 58 / 0.3), 0 0 30px rgb(47 107 255 / 0.45);
   }
 
   /* Gradient line (timeline). */
@@ -671,7 +787,6 @@
     .y2k-button {
       transition:
         transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
-        box-shadow 200ms ease-out,
         filter 200ms ease-out;
     }
     .y2k-button:hover {
@@ -741,8 +856,7 @@
       animation-delay: 1.6s;
     }
 
-    /* Low-poly renders and orbs drift slowly up and down. */
-    .y2k-orb,
+    /* Low-poly renders drift slowly up and down. */
     .sky-float {
       animation: float 8s ease-in-out infinite;
     }
