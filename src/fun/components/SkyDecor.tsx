@@ -1,5 +1,5 @@
-import jet from '../assets/lowpoly/jet.webp'
-import satelliteSpin from '../assets/lowpoly/satellite-spin.webp'
+import jet from '../../assets/lowpoly/jet.webp'
+import satelliteSpin from '../../assets/lowpoly/satellite-spin.webp'
 
 // Each render fills the sky margin beside the 72rem frame (minus a gap), so it never hides behind the page.
 const margin = 'w-[calc((100vw-72rem)/2-2rem)] max-w-[420px]'

@@ -1,38 +1,28 @@
-import droneSpin from '../assets/lowpoly/drone-spin.webp'
-import { Sparkle } from './icons'
-
-// The welcome window at the top of the center column. The spinning low-poly drone is the "mascot".
+// The statement: the name as large as the screen allows, and one short paragraph.
+// The name comes first in the page order (and on phones); wide screens place it at the bottom.
 function Hero() {
   return (
-    <section aria-labelledby="welcome-heading" className="panel">
-      <h2 id="welcome-heading" className="panel-title">
-        <Sparkle className="size-4 shrink-0" />
-        Welcome to my portfolio!
-      </h2>
-      <div className="panel-body flow-root">
-        {/* Float on the wrapper, spin on the strip inside: two animations, two elements. */}
-        <div aria-hidden="true" className="sky-float float-right mb-2 ml-4 w-40 sm:w-56">
-          <div className="spin-sprite">
-            <img src={droneSpin} alt="" width={8640} height={180} decoding="async" />
-          </div>
-        </div>
-        <p className="text-lg leading-relaxed">
-          I’m Nicholas, an Information Technology student at George Mason University concentrating in
-          Cybersecurity. Security+, Network+, A+, and GFACT certified. Interested in networking, cloud, security,
-          IT, and embedded systems.
+    <section
+      aria-labelledby="name"
+      className="wrap flex flex-col justify-between gap-16 pt-8 pb-[clamp(2rem,5vw,5rem)] md:min-h-[calc(100svh-4.5rem)]"
+    >
+      <h1 id="name" className="giant md:order-last">
+        Nicholas
+        <br />
+        Hernandez<span className="text-accent">.</span>
+      </h1>
+      <div className="lg:ml-auto lg:max-w-xl">
+        <p className="lead">
+          Information Technology student at George Mason University concentrating in Cybersecurity.{' '}
+          <span className="text-accent">Open to Summer 2027 internships.</span>
         </p>
-        <p className="mt-3 leading-relaxed text-muted-foreground">
-          Have a look around: projects are below, and my contact links are in the left column.
+        <p className="mt-5 text-muted-foreground">
+          Security+, Network+, A+, and GFACT certified. Interested in networking, cloud, security, IT, and embedded
+          systems.
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a href="#projects" className="y2k-button">
-            <Sparkle className="size-4" />
-            View projects
-          </a>
-          <a href="#contact" className="y2k-button y2k-button-chrome">
-            Contact me
-          </a>
-        </div>
+        <a href="/Nicholas_Hernandez_Resume.pdf" className="button mt-7">
+          Résumé (PDF)
+        </a>
       </div>
     </section>
   )

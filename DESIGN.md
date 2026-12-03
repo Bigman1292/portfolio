@@ -1,5 +1,22 @@
 # Design System: Nicholas's Portfolio
 
+The site has two versions. They share their text (`src/content.ts`, `src/projects.ts`) and the terminal (`src/components/Terminal.tsx`).
+
+- **Main version** (`index.html`, `src/components/`, `src/index.css`): Exaggerated Minimalism, described here.
+- **Fun version** (`secret.html`, `src/fun/`): the silver Y2K design. Typing `secret` in the terminal opens it, and goes back. It is `noindex`, and the main version loads none of its files. Everything below "Fun version" describes it.
+
+## Main version: Exaggerated Minimalism (2026-12-03)
+
+Chosen by the user from ui-ux-pro-max (style ID `exaggerated-minimalism`), toned down so recruiters can skim it: headings about a third smaller, less empty space, certs right after About, a résumé button on the first screen.
+
+- **Color:** black, white, and one blue accent. Light: `#000000` on `#FFFFFF`, muted `#595959` (7.0:1), accent `#0033FF` (7.2:1). Dark: `#FFFFFF` on `#000000`, muted `#A6A6A6` (8.6:1), accent `#4070FF` (5.0:1). Contact is the one solid block: white on `#0033FF` (7.2:1) in both themes.
+- **Type:** Archivo Variable (self-hosted, OFL). `giant` (the name and 404), `display` (section headings), `title` (projects, certs, jobs): weight 900, -0.05em tracking. `lead`: weight 600.
+- **Page:** text menu (stays at the top from 768px), name, About + terminal, Certs and awards, Projects, Skills, Experience, Contact.
+- **No decorations:** no boxes, pills, shadows, icons, gradients, or looping animation. Links are always underlined; hover makes the line thicker.
+- **CompTIA logos:** same rules as below (unaltered, white square, 60px or wider).
+
+# Fun version
+
 This file is the single source of truth for how the site looks. Components follow it; changes to it are deliberate.
 
 **Chosen style (2026-12-01):** the user picked this Neocities-style Y2K design over Brutalism, and `main` now holds it. Earlier versions stay in git: tag `style-brutalism` (Brutalism) and branch `style-y2k` (single-column blue Y2K). This design keeps the blue Y2K palette and turns the page into a 2000s Neocities-style homepage, at the user's request, using a personal Neocities site they showed as a reference for the *genre* (sky background, framed page, chunky logo banner, ticker, glossy nav pills, side columns, big low-poly 3D decorations). Nothing is copied from that site: all art and code here are original. The reference's palm tree and characters are replaced with low-poly renders related to defense, cyber, and electronics.

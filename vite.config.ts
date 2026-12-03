@@ -15,11 +15,13 @@ export default defineConfig({
   build: {
     // Never inline small files as data: URLs: the CSP allows images from this site only.
     assetsInlineLimit: 0,
-    // Two pages: the site, and the 404 page CloudFront serves for missing paths (set up in Phase 3).
+    // Three pages: the site, the fun version (opened by `secret` in the terminal), and the 404 page CloudFront
+    // serves for missing paths (set up in Phase 3).
     rolldownOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         notFound: resolve(import.meta.dirname, '404.html'),
+        secret: resolve(import.meta.dirname, 'secret.html'),
       },
     },
   },

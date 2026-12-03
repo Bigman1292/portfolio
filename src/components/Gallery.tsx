@@ -34,7 +34,7 @@ function Gallery({ images }: { images: ProjectImage[] }) {
 
   return (
     <>
-      <ul className={grid ? 'mt-6 grid grid-cols-2 gap-5 sm:grid-cols-4' : 'mt-6 max-w-xl'}>
+      <ul className={grid ? 'mt-10 grid grid-cols-2 gap-6 lg:grid-cols-4' : 'mt-10 max-w-3xl'}>
         {images.map((image) => (
           <li key={image.full}>
             <figure>
@@ -42,7 +42,7 @@ function Gallery({ images }: { images: ProjectImage[] }) {
                 href={image.full}
                 aria-haspopup="dialog"
                 onClick={(event) => open(event, image)}
-                className="group block cursor-zoom-in overflow-hidden rounded-2xl border-2 border-(--panel-border) shadow-[0_10px_24px_-12px_var(--neon-violet)] transition hover:shadow-[0_0_26px_var(--neon-blue)] motion-safe:hover:-translate-y-1"
+                className="block cursor-zoom-in hover:opacity-80"
               >
                 <img
                   src={image.thumb}
@@ -51,10 +51,10 @@ function Gallery({ images }: { images: ProjectImage[] }) {
                   height={image.height}
                   loading="lazy"
                   decoding="async"
-                  className={`w-full transition duration-300 motion-safe:group-hover:scale-105 ${grid ? 'aspect-4/3 object-cover' : 'h-auto'}`}
+                  className={`w-full ${grid ? 'aspect-4/3 object-cover' : 'h-auto'}`}
                 />
               </a>
-              <figcaption className="mt-2 text-sm text-muted-foreground">{image.caption}</figcaption>
+              <figcaption className="small mt-3 text-muted-foreground">{image.caption}</figcaption>
             </figure>
           </li>
         ))}
@@ -71,13 +71,13 @@ function Gallery({ images }: { images: ProjectImage[] }) {
         }}
       >
         {current && (
-          <div className="subpanel bg-background p-3 text-foreground md:p-4">
+          <div className="bg-background p-4 text-foreground">
             <div className="mb-4 flex items-center justify-between gap-4">
-              <button type="button" onClick={() => dialogRef.current?.close()} className="y2k-button">
+              <button type="button" onClick={() => dialogRef.current?.close()} className="nav-link gap-2">
                 <ArrowLeftIcon />
                 Back
               </button>
-              <p className="text-right font-display text-xs font-bold tracking-wider uppercase">{current.caption}</p>
+              <p className="small text-right font-bold">{current.caption}</p>
             </div>
             <img
               src={current.full}
@@ -85,7 +85,7 @@ function Gallery({ images }: { images: ProjectImage[] }) {
               width={current.width}
               height={current.height}
               decoding="async" // decode the big image off the main thread so the open animation stays smooth
-              className="mx-auto block rounded-2xl"
+              className="mx-auto block"
             />
           </div>
         )}

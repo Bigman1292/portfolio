@@ -1,0 +1,909 @@
+@import "tailwindcss";
+@import "@fontsource-variable/orbitron";
+
+/* Only scan the site's own files for class names, not the AI skill docs in .claude/. */
+@source not "../../.claude";
+
+/* Design tokens: Y2K "Neocities portal" in electric blue: a sky background, a framed page of glossy window
+   panels, lime nav pills, and low-poly 3D renders (jet, satellite, drone, chip).
+   Values and contrast checks are documented in DESIGN.md: change both together. */
+:root {
+  --background: #e8f7ff;
+  --foreground: #0b1a3a;
+  --muted: #e3ebfa;
+  --muted-foreground: #3f4d6b;
+  --border: #c2cde6;
+  --primary: #0b1a3a;
+  --primary-foreground: #ffffff;
+  --accent: #1d4ed8; /* deep blue: links, 5.9:1 on panels */
+  --status-progress: #1e40af;
+  --signal: #1e40af; /* royal blue: number pills */
+  --signal-foreground: #ffffff;
+  --highlight: #00e5ff; /* cyan stickers */
+  --highlight-foreground: #0b1a3a;
+
+  /* Y2K effects (decorative, not text colors) */
+  --neon-blue: #2f6bff;
+  --neon-cyan: #00ffff;
+  --neon-violet: #6c5ce7;
+  --button-ink: #0b1a3a; /* text on the light glossy buttons, both themes */
+  /* "Dark chrome" for large display text on pale backgrounds (every stop 3.2:1 or more). */
+  --chrome: linear-gradient(180deg, #1b2a4f 0%, #5b6e99 38%, #0b1a3a 52%, #7088c0 76%, #1b2a4f 100%);
+
+  /* Silver frame size: see .panel. */
+  --frame: 33.85px;
+  --frame-in: 6px;
+  --frame-out: 5px;
+  /* Silver metal (both themes). Text on these is always --button-ink. */
+  --plate: linear-gradient(180deg, #fbfcff 0%, #d6dae4 24%, #b3b8c6 47%, #e6e9f1 53%, #c3c8d4 80%, #f2f4f9 100%);
+  --ring: conic-gradient(from 22deg, #f8f9fd, #7d828f 8%, #e9ebf3 14%, #5a5f6c 22%, #c6cad6 30%, #fbfcff 38%, #6b707d 47%, #d9dce6 55%, #4c515d 63%, #b9bdca 72%, #f3f5fa 82%, #7a7f8c 91%, #f8f9fd);
+  --gel-blue: linear-gradient(180deg, #d9e9ff 0%, #9cc4ff 49%, #6fa8ff 50%, #7df0ff 100%);
+  --gel-lime: linear-gradient(180deg, #f1ffd2 0%, #c9f57a 49%, #a9e63f 50%, #d2f98c 100%);
+
+  /* Sky, frame, and window panels */
+  --sky: linear-gradient(180deg, #4aa8ff 0%, #9bd4ff 45%, #e6f6ff 100%);
+  --cloud: rgb(255 255 255 / 0.92);
+  --stars: none;
+  --frame-bg: rgb(255 255 255 / 0.5);
+  --win-bg: linear-gradient(180deg, #f3faff, #e4f3ff);
+  --win-border: #8ecbff;
+  --title-bg: linear-gradient(180deg, #eef8ff 0%, #c6e6ff 50%, #9fd3ff 51%, #c3e5ff 100%);
+  --title-text: #0b3a8c;
+  --sub-bg: rgb(255 255 255 / 0.65);
+}
+
+/* public/theme.js sets data-theme before first paint: the visitor's saved choice, else their OS setting. */
+:root[data-theme="dark"] {
+  --background: #030b24;
+  --foreground: #eef4ff;
+  --muted: #0e1a3d;
+  --muted-foreground: #b4c3e6;
+  --border: #22346b;
+  --primary: #eef4ff;
+  --primary-foreground: #030b24;
+  --accent: #7db4ff; /* bright sky blue, 7.2:1 on panels */
+  --status-progress: #00e5ff;
+  --signal: #00e5ff;
+  --signal-foreground: #030b24;
+  --highlight: #00e5ff;
+  --highlight-foreground: #030b24;
+  /* Classic bright chrome on dark backgrounds. */
+  --chrome: linear-gradient(180deg, #ffffff 0%, #c0c0c0 38%, #7f8fa6 52%, #e6e6f0 76%, #ffffff 100%);
+
+  /* Night sky with stars */
+  --sky: linear-gradient(180deg, #020617 0%, #0b1f4a 60%, #13306e 100%);
+  --cloud: rgb(125 180 255 / 0.07);
+  --stars:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 62%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 47% 9%, #cfe4ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 37%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 81% 72%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 92% 24%, #cfe4ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 84%, #fff 50%, transparent 51%);
+  --frame-bg: rgb(3 11 36 / 0.55);
+  --win-bg: linear-gradient(180deg, #0b1a3d, #0e2350);
+  --win-border: #2f6bff;
+  --title-bg: linear-gradient(180deg, #3a6ae0 0%, #2556d8 50%, #1740b8 51%, #2050d0 100%);
+  --title-text: #ffffff;
+  --sub-bg: rgb(255 255 255 / 0.05);
+}
+
+/* Exposes the tokens as Tailwind utilities: bg-background, text-muted-foreground, bg-signal, ... */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-status-progress: var(--status-progress);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+}
+
+@theme {
+  /* Early-2000s web body font (ships with Windows and macOS), Orbitron for display. */
+  --font-sans: "Trebuchet MS", Verdana, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Orbitron Variable", "Trebuchet MS", ui-sans-serif, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 1rem;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  /* Sky with soft clouds (light) or stars (dark), fixed while the page scrolls. */
+  body {
+    color: var(--foreground);
+    background:
+      var(--stars),
+      radial-gradient(ellipse 24rem 7rem at 10% 20%, var(--cloud), transparent 70%),
+      radial-gradient(ellipse 16rem 5rem at 18% 16%, var(--cloud), transparent 70%),
+      radial-gradient(ellipse 30rem 8rem at 88% 14%, var(--cloud), transparent 70%),
+      radial-gradient(ellipse 26rem 7rem at 75% 58%, var(--cloud), transparent 70%),
+      radial-gradient(ellipse 24rem 7rem at 14% 78%, var(--cloud), transparent 70%),
+      radial-gradient(ellipse 40rem 10rem at 50% 102%, var(--cloud), transparent 70%),
+      var(--sky);
+    background-attachment: fixed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Periwinkle highlight with dark text (10.1:1). */
+  ::selection {
+    background: #a9c8ff;
+    color: #0b1a3a;
+  }
+
+  /* Targeting-reticle cursor (public/cursor.svg) for mouse users; the usual cursors where they carry meaning. */
+  @media (pointer: fine) {
+    html {
+      cursor: url("/cursor.svg") 10 10, crosshair; /* 20x20 image, hotspot at its center */
+    }
+    a,
+    button,
+    summary,
+    label {
+      cursor: pointer;
+    }
+    input,
+    textarea {
+      cursor: text;
+    }
+  }
+
+  /* "Pause animations" button (header): stops every looping animation (WCAG 2.2.2). Scroll reveals are
+     switched off instead of paused, so nothing is left half-hidden. Click sparks finish so they can clean up. */
+  html[data-motion="off"] *:not(.click-spark) {
+    animation-play-state: paused !important;
+  }
+  html[data-motion="off"] .reveal {
+    animation: none !important;
+  }
+  html[data-motion="off"] .celestial {
+    transition: none !important;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem) scale(0.97);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.6) rotate(45deg);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes radar-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes blip {
+  0%,
+  60%,
+  100% {
+    opacity: 0.15;
+    scale: 0.6;
+  }
+  70% {
+    opacity: 1;
+    scale: 1.2;
+  }
+}
+@keyframes sprite {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes hazard {
+  to {
+    background-position: 28.28px 0; /* one stripe period along x (20px / cos 45deg): a seamless loop */
+  }
+}
+@keyframes spark {
+  to {
+    translate: var(--dx) var(--dy);
+    scale: 0.2;
+    opacity: 0;
+  }
+}
+@keyframes glow-pulse {
+  50% {
+    filter: drop-shadow(0 0 9px var(--neon-blue));
+  }
+}
+
+@layer components {
+  /* ---------- Page frame and window panels ---------- */
+  .site-frame {
+    border: 3px solid var(--win-border);
+    border-radius: 1.25rem;
+    background: var(--frame-bg);
+    box-shadow:
+      0 0 0 4px rgb(255 255 255 / 0.45),
+      0 24px 60px -24px rgb(11 26 58 / 0.55);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+  }
+  /* Silver frame: a 9-slice image. The metal is 0.325 x --frame thick: --frame-out of it sits outside the box
+     (in the grid gap) and the rest, --frame-in, is the border. The background stops at the padding edge. */
+  .panel {
+    border: var(--frame-in) solid transparent;
+    border-image: url("../assets/frame/silver.webp") 160 / var(--frame) / var(--frame-out) stretch;
+    background: var(--win-bg) padding-box;
+    overflow: hidden;
+  }
+  /* Glossy title bar (the hard stop at 50% is the classic early-2000s "gel" highlight). */
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-bottom: 2px solid var(--win-border);
+    background: var(--title-bg);
+    color: var(--title-text);
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  /* Dashed inner border, like a 2000s homepage box. */
+  .panel-body {
+    padding: 1.25rem;
+    outline: 1px dashed color-mix(in srgb, var(--win-border) 75%, transparent);
+    outline-offset: -0.5rem;
+  }
+  /* Inner card: the frame's corners only, so small boxes do not look crowded. */
+  .subpanel {
+    border: 7px solid transparent;
+    border-image: url("../assets/frame/silver-corners.webp") 64 / 22px / 0 stretch;
+    background: var(--sub-bg) padding-box;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--win-border) 65%, transparent);
+  }
+
+  /* ---------- Header: banner logo, ticker, nav ---------- */
+  .banner {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid var(--win-border);
+    background:
+      repeating-radial-gradient(circle at 80% 55%, rgb(255 255 255 / 0.16) 0 2px, transparent 3px 30px),
+      linear-gradient(135deg, #1740b8 0%, #2f6bff 45%, #5cc8ff 100%);
+  }
+  /* Chunky outlined, extruded logo text. White fill, navy outline and 3D drop (readable on every banner color). */
+  .logo-text {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: #ffffff;
+    transform: skewX(-8deg);
+    text-shadow:
+      -3px -3px 0 #0b3a8c, 3px -3px 0 #0b3a8c, -3px 3px 0 #0b3a8c, 3px 3px 0 #0b3a8c,
+      0 -3px 0 #0b3a8c, 0 3px 0 #0b3a8c, -3px 0 0 #0b3a8c, 3px 0 0 #0b3a8c,
+      5px 5px 0 #0b3a8c, 7px 7px 0 #0b3a8c, 9px 9px 0 #0b2a66, 12px 12px 14px rgb(3 11 36 / 0.45);
+  }
+  /* Lime scrolling ticker. Text is dark on lime (11.4:1 or more). */
+  .ticker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.375rem 0.75rem;
+    border-bottom: 3px solid var(--win-border);
+    background: linear-gradient(180deg, #f7fee7 0%, #d9f99d 50%, #bef264 51%, #a3e635 100%);
+    color: #0b1a3a;
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    white-space: nowrap;
+  }
+  .navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    border-bottom: 3px solid var(--win-border);
+    background: var(--title-bg);
+  }
+  /* Lime gel tabs in a small silver frame; aqua on hover. */
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.9rem;
+    padding: 0 0.8rem;
+    border: 7.5px solid transparent;
+    border-image: url("../assets/frame/silver-sm.webp") 64 / 23.2px / 0 stretch;
+    background: var(--gel-lime) padding-box;
+    color: var(--button-ink);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .nav-pill:hover {
+    background: linear-gradient(180deg, #ecfeff 0%, #a5f3fc 49%, #67e8f9 50%, #a5f3fc 100%) padding-box;
+  }
+
+  /* ---------- Banner radar and HUD ---------- */
+  /* Sweeping beam centered on the banner's rings (80% 55%, see .banner). */
+  .radar-sweep {
+    position: absolute;
+    left: 80%;
+    top: 55%;
+    width: 56rem;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 9999px;
+    background: conic-gradient(
+      transparent 0deg 285deg,
+      rgb(160 255 245 / 0.05) 285deg,
+      rgb(160 255 245 / 0.3) 358deg,
+      rgb(225 255 252 / 0.75) 360deg
+    );
+    mask-image: radial-gradient(circle, black 55%, transparent 71%);
+  }
+  .radar-blip {
+    position: absolute;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px;
+    background: #a0fff5;
+    box-shadow: 0 0 12px #a0fff5;
+  }
+  .hud-corner {
+    position: absolute;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-color: rgb(255 255 255 / 0.75);
+  }
+  /* White text on a navy backing: 8:1 or more over any part of the banner gradient. */
+  .hud-readout {
+    border-radius: 0.25rem;
+    background: rgb(11 26 58 / 0.7);
+    padding: 0.125rem 0.5rem;
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* ---------- Sun and moon (SkyDecor.tsx) ---------- */
+  /* Top right of the sky margin beside the 72rem frame. The theme toggle sets one and raises the
+     other: `transform` carries the sideways drift and `translate` the climb, each with its own easing, so the
+     path curves like a real sunrise. A transition takes its timing from the state it moves *to*. */
+  .celestial {
+    --size: clamp(3.5rem, calc((100vw - 72rem) / 2 - 2.5rem), 6.5rem);
+    position: absolute;
+    top: 2.5vh;
+    /* 3rem right of the margin's middle, but never closer than 1rem to the screen edge. */
+    right: max(1rem, calc((100vw - 72rem) / 4 - var(--size) / 2 - 3rem));
+    width: var(--size);
+    height: var(--size);
+    border-radius: 9999px;
+    /* Rising into view: climbs fast, settles slowly, starts just after the other body begins to set.
+       Used only by the motion-safe transition, so reduced motion swaps instantly. */
+    --climb: cubic-bezier(0.2, 0.8, 0.3, 1);
+    --fade: ease-out;
+    --delay: 0.35s;
+  }
+  .celestial-sun {
+    background: radial-gradient(circle at 35% 30%, #fffdf0, #ffe27a 45%, #ffb703 85%);
+    box-shadow:
+      0 0 40px 12px rgb(255 214 90 / 0.55),
+      0 0 120px 40px rgb(255 214 90 / 0.25);
+  }
+  /* Subtle: pale, softly glowing, a few craters, slightly transparent. */
+  .celestial-moon {
+    opacity: 0.85;
+    background:
+      radial-gradient(circle at 62% 38%, rgb(140 160 205 / 0.45) 0 9%, transparent 10%),
+      radial-gradient(circle at 40% 66%, rgb(140 160 205 / 0.35) 0 12%, transparent 13%),
+      radial-gradient(circle at 72% 70%, rgb(140 160 205 / 0.3) 0 6%, transparent 7%),
+      radial-gradient(circle at 35% 30%, #f4f7ff, #cdd8f0 70%, #aebbdc);
+    box-shadow: 0 0 30px 6px rgb(200 220 255 / 0.35);
+  }
+  /* Below the horizon: off the bottom of the screen. The sun waits down-left (it rises from the east),
+     the moon sets down-right (toward the west). Setting accelerates and starts at once. */
+  :root[data-theme="dark"] .celestial-sun,
+  :root:not([data-theme="dark"]) .celestial-moon {
+    translate: 0 95vh;
+    opacity: 0;
+    --climb: cubic-bezier(0.6, 0, 0.85, 0.35);
+    --fade: ease-in;
+    --delay: 0s;
+  }
+  :root[data-theme="dark"] .celestial-sun {
+    transform: translateX(-70%);
+  }
+  :root:not([data-theme="dark"]) .celestial-moon {
+    transform: translateX(70%);
+  }
+
+  /* ---------- Turntable sprites (spinning 3D models) ---------- */
+  /* A box one frame wide; the 24-frame strip inside steps across it. The 24 matches SPIN in
+     scripts/render_models.py. Frame 0 is the model's best angle, shown still under reduced motion. */
+  .spin-sprite {
+    overflow: hidden;
+  }
+  .spin-sprite > img {
+    max-width: none;
+    width: 2400%;
+    height: auto;
+  }
+
+  /* ---------- Hazard stripes (in-progress projects) ---------- */
+  .hazard {
+    height: 0.625rem;
+    background: repeating-linear-gradient(-45deg, #ffcc33 0 10px, #0b1a3a 10px 20px);
+  }
+
+  /* ---------- Visitor terminal (Widgets.tsx) ---------- */
+  /* Light text on deep navy in both themes: 9:1 or more. */
+  .terminal {
+    border-radius: 0.5rem;
+    background: #030b24;
+    color: #d6e8ff;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+  .terminal-prompt {
+    color: #00e5ff;
+  }
+  .terminal a {
+    color: #7db4ff;
+    text-decoration: underline;
+  }
+  .terminal input {
+    background: transparent;
+    color: #ffffff;
+  }
+  .terminal :focus-visible {
+    outline-color: #00e5ff; /* the default blue ring is too dark on navy */
+  }
+
+  /* ---------- Click sparkles (ClickSparkles.tsx) ---------- */
+  .click-spark {
+    position: fixed;
+    z-index: 60;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin: -0.375rem 0 0 -0.375rem;
+    pointer-events: none;
+    background: #00e5ff;
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    animation: spark 650ms ease-out forwards;
+  }
+  .click-spark-1 {
+    background: #2f6bff;
+  }
+  .click-spark-2 {
+    background: #ffcc33;
+  }
+
+  /* ---------- Y2K pieces carried over ---------- */
+  /* Chrome / metallic display text (404 page). */
+  .chrome-text {
+    background: var(--chrome);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--neon-blue) 45%, transparent));
+  }
+  /* Windows High Contrast: drop the effects so text uses the system color. */
+  @media (forced-colors: active) {
+    .chrome-text {
+      background: none;
+      color: CanvasText;
+      filter: none;
+    }
+    .logo-text {
+      text-shadow: none;
+    }
+  }
+
+  /* Button: blue gel (or chrome) in a small silver frame. No clip-path here, so focus rings stay whole. */
+  .y2k-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3.5rem;
+    padding: 0 1.35rem;
+    border: 9px solid transparent;
+    border-image: url("../assets/frame/silver-sm.webp") 64 / 28px / 0 stretch;
+    background: var(--gel-blue) padding-box;
+    color: var(--button-ink);
+    font-weight: 700;
+  }
+  .y2k-button-chrome {
+    background: var(--plate) padding-box;
+  }
+
+  /* ---------- Faceted metal pieces that match the silver frame ---------- */
+  /* Shapes are clipped on ::before/::after, never on the element, so focus rings and text are not cut. */
+  .icon-button,
+  .metal-number,
+  .metal-plate {
+    position: relative;
+    isolation: isolate;
+  }
+  .icon-button::before,
+  .icon-button::after,
+  .metal-number::before,
+  .metal-number::after,
+  .metal-plate::before,
+  .metal-plate::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+  }
+  /* Octagon icon button. */
+  .icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    color: var(--button-ink);
+  }
+  .icon-button::before,
+  .icon-button::after {
+    clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+    background: var(--ring);
+  }
+  .icon-button::after {
+    inset: 5px;
+    background: linear-gradient(180deg, #ffffff, #d4d9e6 49%, #b5bccd 50%, #e8ecf5);
+  }
+  .icon-button:hover {
+    filter: drop-shadow(0 0 6px var(--neon-cyan));
+  }
+  /* Hexagon project number: white on blue in both themes. */
+  .metal-number {
+    display: inline-grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+  .metal-number::before,
+  .metal-number::after {
+    clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+    background: conic-gradient(#fbfcff 0 60deg, #8b909d 0 120deg, #4f5461 0 180deg, #73788a 0 240deg, #c9cdd9 0 300deg, #eef0f6 0);
+  }
+  .metal-number::after {
+    inset: 5px;
+    background: linear-gradient(180deg, #2f5fd8, #12287a);
+  }
+  /* Status plate: same shape as the raised plate on the frame's edges. */
+  .metal-plate {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1.6rem;
+    color: var(--button-ink);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .metal-plate::before,
+  .metal-plate::after {
+    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+    background: linear-gradient(90deg, #4f5461, #f3f5fa 18%, #8b909d 50%, #fbfcff 82%, #4f5461);
+  }
+  .metal-plate::after {
+    inset: 2px 4px;
+    background: var(--plate);
+  }
+  /* Indicator light. Decorative: the word beside it carries the meaning. */
+  .led {
+    --led: #00c8e6;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #ffffff, var(--led) 60%);
+    box-shadow:
+      0 0 0 1px rgb(11 26 58 / 0.45),
+      0 0 6px var(--led);
+  }
+  .led-amber {
+    --led: #ffa000;
+  }
+  .led-green {
+    --led: #2fb52f;
+  }
+  /* Rivet bullet: a metal ring around a blue (or lime) stone. Decorative. */
+  .rivet {
+    position: relative;
+    border-radius: 9999px;
+    background: var(--ring);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  }
+  .rivet::after {
+    content: "";
+    position: absolute;
+    inset: 17%;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 28%, #ffffff 0 8%, #7db4ff 26%, #1d4ed8 62%, #0b1a3a);
+  }
+  .rivet-lime::after {
+    background: radial-gradient(circle at 35% 28%, #ffffff 0 8%, #d6ff8a 26%, #6fb51c 62%, #23480a);
+  }
+  /* Official CompTIA logo, unaltered. CompTIA's rules: full color on white or #f4f4f4 only (so white in dark mode too),
+     no circle behind it, clear space around it, and the logo at least 5/8in (60px) wide. Here it is about 65px. */
+  .cert-logo {
+    flex: none;
+    width: 80px;
+    height: 80px;
+    padding: 4px;
+    object-fit: contain;
+    background: #ffffff;
+  }
+  /* Divider cut from the frame's raised plate, with a tapered bar on each side. */
+  .metal-divider {
+    display: flex;
+    align-items: center;
+    height: 20px;
+  }
+  .metal-divider::before,
+  .metal-divider::after {
+    content: "";
+    flex: 1;
+    height: 4px;
+    margin-right: -32px;
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+    background: linear-gradient(180deg, #f7f8fc, #8b909d 45%, #3f434e 55%, #c3c8d4);
+  }
+  .metal-divider::after {
+    margin: 0 0 0 -32px;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  .metal-divider > span {
+    z-index: 1;
+    width: 115px;
+    height: 20px;
+    background: url("../assets/frame/divider.webp") center / 100% 100% no-repeat;
+  }
+
+  /* Small glossy pill for tech and skill names. */
+  .y2k-pill {
+    display: inline-block;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--win-border) 80%, transparent);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--neon-blue) 16%, transparent),
+      color-mix(in srgb, var(--neon-cyan) 16%, transparent)
+    );
+    padding: 0.125rem 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--foreground);
+  }
+
+  /* Gradient line (timeline). */
+  .y2k-line {
+    background: linear-gradient(180deg, var(--neon-blue), var(--neon-violet), var(--neon-cyan));
+  }
+
+  /* Links: electric-blue wavy underline, neon glow on hover. Never color alone. */
+  .link-underline {
+    text-decoration: underline wavy;
+    text-decoration-color: var(--neon-blue);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+  .link-underline:hover {
+    text-shadow: 0 0 10px var(--neon-blue);
+  }
+
+  /* Lightbox for project photos (native <dialog>, see Gallery.tsx). */
+  .lightbox {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: min(72rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: visible;
+  }
+  .lightbox::backdrop {
+    background-color: rgb(3 11 36 / 0.8);
+  }
+  .lightbox img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 9rem); /* leaves room for the Back bar */
+  }
+  /* Stop the page behind the lightbox from scrolling. */
+  html:has(.lightbox[open]) {
+    overflow: hidden;
+  }
+
+  /* Scroll-typed source code behind the page (CodeBackdrop.tsx). Decorative: faint, and faded at the
+     top and bottom edges so it never competes with the content. */
+  .code-backdrop {
+    color: var(--neon-blue);
+    opacity: 0.11;
+    mask-image: linear-gradient(transparent, black 18%, black 82%, transparent);
+  }
+  :root[data-theme="dark"] .code-backdrop {
+    opacity: 0.17;
+  }
+  .code-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    vertical-align: -0.2em;
+    background: currentColor;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .y2k-button {
+      transition:
+        transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        filter 200ms ease-out;
+    }
+    .y2k-button:hover {
+      transform: translateY(-2px) scale(1.03);
+      animation: glow-pulse 1.6s ease-in-out infinite;
+    }
+    .y2k-button:active {
+      transform: scale(0.97);
+    }
+    .nav-pill {
+      transition: transform 150ms ease-out;
+    }
+    .nav-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Ticker scrolls left forever; it pauses on hover and with the header's "Pause animations" button. */
+    .ticker-track {
+      animation: ticker 40s linear infinite;
+    }
+    .ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    /* Banner radar: the beam sweeps, blips flash as it passes. */
+    .radar-sweep {
+      animation: radar-spin 5s linear infinite;
+    }
+    .radar-blip {
+      animation: blip 5s ease-out infinite;
+    }
+
+    /* Spinning 3D models: step through the 24 frames. */
+    .spin-sprite > img {
+      animation: sprite 3s steps(24) infinite;
+    }
+    .spin-slow > img {
+      animation-duration: 9s;
+    }
+
+    /* Hazard stripes march sideways. */
+    .hazard {
+      animation: hazard 1.6s linear infinite;
+    }
+
+    /* Theme switch: the sun and moon set and rise, and the whole page cross-fades from night to day
+       (ThemeToggle uses the View Transitions API; browsers without it switch instantly). */
+    .celestial {
+      transition:
+        transform 1.6s linear var(--delay),
+        translate 1.6s var(--climb) var(--delay),
+        opacity 1.6s var(--fade) var(--delay);
+    }
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0.8s;
+    }
+
+    /* Sparkles twinkle a few times after load, then stay still (no endless blinking). */
+    .sparkle {
+      animation: twinkle 2.4s ease-in-out 5;
+    }
+    .sparkle:nth-of-type(2n) {
+      animation-delay: 0.8s;
+    }
+    .sparkle:nth-of-type(3n) {
+      animation-delay: 1.6s;
+    }
+
+    /* Low-poly renders drift slowly up and down. */
+    .sky-float {
+      animation: float 8s ease-in-out infinite;
+    }
+
+    /* Lightbox pops open with a springy zoom and reverses on close.
+       @starting-style gives the "before open" values; allow-discrete keeps the dialog visible while it
+       animates out. Browsers without support just open and close instantly. */
+    .lightbox,
+    .lightbox::backdrop {
+      transition:
+        opacity 280ms ease-out,
+        transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 280ms ease-out,
+        overlay 320ms allow-discrete,
+        display 320ms allow-discrete;
+    }
+    .lightbox:not([open]) {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+    .lightbox:not([open])::backdrop {
+      background-color: rgb(3 11 36 / 0);
+    }
+    @starting-style {
+      .lightbox[open] {
+        opacity: 0;
+        transform: scale(0.85);
+      }
+      .lightbox[open]::backdrop {
+        background-color: rgb(3 11 36 / 0);
+      }
+    }
+
+    /* Scroll reveal tied to scroll position. Browsers without support simply show the content. */
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: enter linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+    }
+  }
+
+  /* Printing (or saving as PDF) has no scrolling, so unrevealed content would print blank. */
+  @media print {
+    .reveal {
+      animation: none;
+    }
+  }
+}

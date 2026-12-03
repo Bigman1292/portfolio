@@ -1,42 +1,21 @@
 import { Fragment } from 'react'
-import { GitHubIcon, LinkedInIcon, MailIcon } from './icons'
-import Section from './Section'
+import { contacts } from '../content'
 
-// text: the pieces a long address may be split between lines (see <wbr> below).
-const contacts = [
-  { label: 'School email', text: ['nherna8', '@gmu.edu'], href: 'mailto:nherna8@gmu.edu', Icon: MailIcon },
-  {
-    label: 'Personal email',
-    text: ['nickpatrickhernandez2918', '@gmail.com'],
-    href: 'mailto:nickpatrickhernandez2918@gmail.com',
-    Icon: MailIcon,
-  },
-  {
-    label: 'LinkedIn',
-    text: ['linkedin.com/in/', 'nicholasphernandez'],
-    href: 'https://www.linkedin.com/in/nicholasphernandez/',
-    Icon: LinkedInIcon,
-  },
-  { label: 'GitHub', text: ['github.com/', 'Bigman1292'], href: 'https://github.com/Bigman1292', Icon: GitHubIcon },
-]
-
-// Compact contact list for the narrow left column.
+// The one block of solid color on the page.
 function Contact() {
   return (
-    <Section id="contact" title="Contact">
-      <p className="text-sm leading-relaxed">
-        <strong>Looking for Summer 2027 internships.</strong> Email is the best way to reach me.
-      </p>
-      <dl className="mt-4 space-y-3 text-sm">
-        {contacts.map(({ label, text, href, Icon }) => (
+    <section id="contact" aria-labelledby="contact-heading" className="contact-block wrap huge-space">
+      <h2 id="contact-heading" className="display mb-[0.6em]">
+        Contact
+      </h2>
+      <p className="lead max-w-[24em]">Looking for Summer 2027 internships. Email is the best way to reach me.</p>
+      <dl className="mt-[clamp(2.5rem,4vw,4rem)] grid gap-8 lg:grid-cols-2">
+        {contacts.map(({ label, text, href }) => (
           <div key={label}>
-            <dt className="flex items-center gap-2 font-display text-xs font-bold tracking-wider uppercase">
-              <Icon />
-              {label}
-            </dt>
-            <dd>
+            <dt className="font-bold">{label}</dt>
+            <dd className="lead mt-1">
               {/* Wrap at the <wbr> first; wrap-anywhere is the fallback for very narrow screens. */}
-              <a href={href} className="link-underline font-bold wrap-anywhere text-accent">
+              <a href={href} className="link wrap-anywhere">
                 {text.map((part, i) => (
                   <Fragment key={part}>
                     {i > 0 && <wbr />}
@@ -48,7 +27,7 @@ function Contact() {
           </div>
         ))}
       </dl>
-    </Section>
+    </section>
   )
 }
 

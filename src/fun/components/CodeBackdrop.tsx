@@ -6,9 +6,9 @@ import selfCode from './CodeBackdrop.tsx?raw'
 // Faint background of this site's own source code (imported as plain text at build time).
 // It types out as you scroll down and erases as you scroll back up: scroll progress = how much is typed.
 const code = [
-  ['src/components/Header.tsx', headerCode],
-  ['src/components/Gallery.tsx', galleryCode],
-  ['src/components/CodeBackdrop.tsx', selfCode],
+  ['src/fun/components/Header.tsx', headerCode],
+  ['src/fun/components/Gallery.tsx', galleryCode],
+  ['src/fun/components/CodeBackdrop.tsx', selfCode],
 ]
   .map(([file, source]) => `// ${file}\n${source}`)
   .join('\n')
