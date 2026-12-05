@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo";
+@import "./post.css";
 
 /* Only scan the site's own files for class names, not the AI skill docs in .claude/. */
 @source not "../.claude";

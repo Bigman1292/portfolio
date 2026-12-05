@@ -10,7 +10,8 @@ const models = [
   { title: 'Server rack', author: 'Jeremy Eyring', href: 'https://poly.pizza/m/6ijQclm8jxw' },
 ]
 
-function Footer() {
+// mainHref: the same page in the main version.
+function Footer({ mainHref = '/' }: { mainHref?: string }) {
   return (
     <footer className="border-t-3 border-(--win-border) bg-(--title-bg) text-(--title-text)">
       <div className="flex flex-wrap items-center justify-between gap-4 px-5 pt-4 text-sm">
@@ -19,7 +20,7 @@ function Footer() {
         </p>
         <div className="flex items-center gap-6 font-bold">
           {/* Repo gets this name in Phase 2. */}
-          <a href="/" className="link-underline">
+          <a href={mainHref} className="link-underline">
             Main version
           </a>
           <a href="https://github.com/Bigman1292/portfolio" className="link-underline">

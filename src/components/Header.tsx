@@ -7,6 +7,7 @@ const links = [
   { href: '#skills', label: 'Skills' },
   { href: '#experience', label: 'Experience' },
   { href: '#contact', label: 'Contact' },
+  { href: '/blog.html', label: 'Blog' },
   { href: '/Nicholas_Hernandez_Resume.pdf', label: 'Résumé' },
 ]
 

@@ -1,0 +1,75 @@
+/* Blog post text, shared by both looks (main: src/index.css, silver: src/fun/index.css). */
+@layer components {
+  /* Markdown turned into HTML by blog.ts. Readable line length; headings heavy like the rest. */
+  .post {
+    max-width: 42rem;
+  }
+  .post > * + * {
+    margin-top: 1.25em;
+  }
+  .post h2 {
+    margin-top: 2.25em;
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .post h3 {
+    margin-top: 2em;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+  .post a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .post a:hover {
+    text-decoration-thickness: 5px;
+  }
+  .post strong {
+    font-weight: 700;
+  }
+  .post ul {
+    list-style: square;
+    padding-left: 1.25em;
+  }
+  .post ol {
+    list-style: decimal;
+    padding-left: 1.5em;
+  }
+  .post li + li {
+    margin-top: 0.5em;
+  }
+  .post li::marker {
+    color: var(--accent);
+  }
+  .post blockquote {
+    border-left: 4px solid var(--accent);
+    padding-left: 1.25em;
+  }
+  .post code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+  .post :not(pre) > code {
+    padding: 0.1em 0.3em;
+    background: color-mix(in srgb, var(--foreground) 9%, transparent);
+  }
+  /* Code blocks: white on black in both themes, like the terminal. Long lines wrap so nothing is hidden. */
+  .post pre {
+    padding: 1.25rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    border: 2px solid var(--foreground);
+    background: #000000;
+    color: #ffffff;
+    line-height: 1.6;
+  }
+  .post img {
+    height: auto;
+  }
+  .post hr {
+    border-top: 2px solid;
+  }
+}

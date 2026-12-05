@@ -8,6 +8,7 @@ const links = [
   { href: '#certifications', label: 'Certifications' },
   { href: '#experience', label: 'Experience' },
   { href: '#contact', label: 'Contact' },
+  { href: '/secret/blog.html', label: 'Blog' },
   { href: '/Nicholas_Hernandez_Resume.pdf', label: 'Résumé' },
 ]
 
@@ -48,7 +49,17 @@ function Ticker() {
   )
 }
 
-function Header() {
+// home: on the blog pages, "/secret.html", so the section links lead back to the homepage and the name links home.
+// There the post title is the page's h1, so the name becomes a plain paragraph.
+function Header({ home }: { home?: string }) {
+  const Name = home ? 'p' : 'h1'
+  const name = (
+    <>
+      Nicholas
+      <br />
+      Hernandez
+    </>
+  )
   return (
     <header>
       <div className="banner">
@@ -64,11 +75,7 @@ function Header() {
           className="absolute right-6 bottom-0 hidden h-44 w-auto sm:block md:right-12 md:h-56"
         />
         <div className="relative px-5 pt-8 pb-12 md:px-10 md:pt-12 md:pb-14">
-          <h1 className="logo-text text-4xl sm:text-6xl md:text-7xl">
-            Nicholas
-            <br />
-            Hernandez
-          </h1>
+          <Name className="logo-text text-4xl sm:text-6xl md:text-7xl">{home ? <a href={home}>{name}</a> : name}</Name>
         </div>
       </div>
       <Ticker />
@@ -76,7 +83,7 @@ function Header() {
         <ul className="flex flex-wrap justify-center gap-2">
           {links.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className="nav-pill">
+              <a href={link.href.startsWith('#') && home ? home + link.href : link.href} className="nav-pill">
                 {link.label}
               </a>
             </li>

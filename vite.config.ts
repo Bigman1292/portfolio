@@ -2,10 +2,11 @@ import { resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import blog from './blog.ts'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), blog()],
   // Build date shown in the footer ("Last updated"). Declared for TypeScript in src/build-info.d.ts.
   define: {
     __BUILD_DATE__: JSON.stringify(
@@ -16,7 +17,7 @@ export default defineConfig({
     // Never inline small files as data: URLs: the CSP allows images from this site only.
     assetsInlineLimit: 0,
     // Three pages: the site, the fun version (opened by `secret` in the terminal), and the 404 page CloudFront
-    // serves for missing paths (set up in Phase 3).
+    // serves for missing paths (set up in Phase 3). blog.ts adds the blog pages.
     rolldownOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
